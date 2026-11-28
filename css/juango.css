@@ -1,0 +1,28 @@
+/* 捲字 JuanGo 介紹頁。顏色取自 App 內建的「松針」主題（Core.swift 的 AppTheme）：
+   主色 #2F6B4F、頁面 #E8F9F1、區塊 #CDE9DC，其餘是同色系深淺。導覽列和頁尾維持全站樣式。
+   重新指定全站的 --y、--k、--r，頁面裡的卡片和示意圖就會一起換色。 */
+.pg-juango { background: #f3fbf7; }
+.pg-juango main, .pg-juango .subnav {
+  --y: #9ccdb4; --k: #16241d; --r: #2f6b4f;
+  --canvas: #f3fbf7; --tint: #e4f4ec; --butter: #cde9dc; --blush: #d7efe3; --stone: #d5e3dc; --pill: #d5eadf;
+  --ink: #1f2d26; --ink-80: #394a41; --gray: #647a6f; --muted: #50645a; --hairline: #cbe1d5; --link: #2f6b4f;
+  color: var(--ink);
+}
+.pg-juango .subnav { background: rgba(243, 251, 247, .86); border-bottom-color: rgba(22, 36, 29, .12); }
+/* 標題底色 = App 圖示裡前面那張字卡的松針綠 */
+.pg-juango .heroband { background: #2f6b4f; color: #fff; }
+.pg-juango .heroband h1::after { background: #9ccdb4; }
+
+.pg-juango .t-yellow { --g: #2f6b4f; --fgc: #fff; --tile: #e8f9f1; --tile-ink: #2f6b4f; --hi: #16241d; --on-hi: #fff; --sf: #f3fbf7; --sf-ink: #1f2d26; --hi2: #2f6b4f; --on-hi2: #fff; --sf2: #cde9dc; }
+.pg-juango .t-ink { --g: #16241d; --fgc: #eef7f2; --tile: #9ccdb4; --tile-ink: #16241d; --hi: #9ccdb4; --on-hi: #16241d; --sf: #24362d; --sf-ink: #eef7f2; --hi2: #9ccdb4; --on-hi2: #16241d; --sf2: #31473b; }
+.pg-juango .t-red { --g: #1d4533; --fgc: #eef9f3; --tile: #9ccdb4; --tile-ink: #16241d; --hi: #9ccdb4; --on-hi: #16241d; --sf: #f3fbf7; --sf-ink: #1f2d26; --hi2: #2f6b4f; --on-hi2: #fff; --sf2: #3d745a; }
+.pg-juango .t-butter { --g: #cde9dc; --fgc: #1f2d26; --tile: #2f6b4f; --tile-ink: #fff; --hi: #2f6b4f; --on-hi: #fff; --sf: #f3fbf7; --sf-ink: #1f2d26; --hi2: #2f6b4f; --on-hi2: #fff; --sf2: #b4dcc9; }
+.pg-juango .t-blush { --g: #b2dbc6; --fgc: #16241d; --tile: #2f6b4f; --tile-ink: #fff; --hi: #245a41; --on-hi: #fff; --sf: #f3fbf7; --sf-ink: #1f2d26; --hi2: #2f6b4f; --on-hi2: #fff; --sf2: #98ccb2; }
+.pg-juango .t-stone { --g: #d5e3dc; --fgc: #1f2d26; --tile: #16241d; --tile-ink: #9ccdb4; --hi: #2f6b4f; --on-hi: #fff; --sf: #f3fbf7; --sf-ink: #1f2d26; --hi2: #2f6b4f; --on-hi2: #fff; --sf2: #c0d4ca; }
+.pg-juango .t-paper { --g: #fcfffd; --fgc: #1f2d26; --tile: #2f6b4f; --tile-ink: #fff; --hi: #2f6b4f; --on-hi: #fff; --sf: #e4f4ec; --sf-ink: #1f2d26; --hi2: #2f6b4f; --on-hi2: #fff; --sf2: #d5eadf; }
+
+.pg-juango .btn:hover { background: #24553e; }
+.pg-juango .filters button:hover { background: #bfdccd; }
+.pg-juango .panel, .pg-juango .tweak .note { color: #eef7f2; }
+/* 示意圖裡原本固定的米白紙面 */
+.pg-juango .lk, .pg-juango .pg-c, .pg-juango .sc-gate span:not(.no) { background: #f8fdfa; }

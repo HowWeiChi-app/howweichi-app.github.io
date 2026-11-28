@@ -1,0 +1,61 @@
+/* 零記 LinGo 介紹頁。顏色取自 App 的 Theme.swift；導覽列和頁尾維持全站樣式 */
+.pg-lingo { background: #fbf5f5; }
+.pg-lingo main, .pg-lingo .subnav {
+  --canvas: #fbf5f5; --tint: #f2e4e3; --ink: #3d2a2e; --ink-80: #5a4145; --gray: #86696d; --muted: #6f5357; --hairline: #e2cccc;
+  --r: #a13d4a; --link: #a13d4a; --pill: #f2e4e3;
+}
+.pg-lingo .subnav { background: rgba(251, 245, 245, .86); border-bottom-color: rgba(61, 42, 46, .12); }
+/* 標題底色 = App 圖示裡主要圖形（錢包）的莓紅；游標方塊用圖示底色的淺玫瑰 */
+.pg-lingo .heroband { background: #a13d4a; color: #fff; }
+.pg-lingo .heroband h1::after { background: #cfaeae; }
+/* 「尚未推出」用 .btn 的超圓角裁切（site.css），只是不能按。--cap 跟著高度走 */
+.btn.lg-badge, .btn.lg-badge:hover { background: #3d2a2e; color: #fbf3f0; font-weight: 600; white-space: nowrap; cursor: default; }
+.btn.lg-badge:active { transform: none; }
+.lg-nw { white-space: nowrap; }
+
+.pg-lingo .t-lrose, .pg-lingo .t-lpaper, .pg-lingo .t-ldeep, .pg-lingo .t-lred { background: var(--g); color: var(--fgc); }
+.t-lrose { --g: #cfaeae; --fgc: #3d2a2e; --tile: #3d2a2e; --tile-ink: #fbf3f0; --hi: #3d2a2e; --on-hi: #fbf3f0; }
+.t-lpaper { --g: #fffdfd; --fgc: #3d2a2e; --tile: #a13d4a; --tile-ink: #fff; }
+.t-ldeep { --g: #3d2a2e; --fgc: #fbf3f0; --tile: #f5c97a; --tile-ink: #3d2a2e; --hi: #cfaeae; --on-hi: #3d2a2e; }
+.t-lred { --g: #a13d4a; --fgc: #fff; --tile: #fbf3f0; --tile-ink: #a13d4a; --hi: #fbf3f0; --on-hi: #a13d4a; }
+
+.pg-lingo .round { background: #3d2a2e; color: #fbf3f0; }
+
+/* 「搶先看」大卡裡的手機：整支放進卡片，不切邊 */
+.lg-ph .device { position: absolute; --w: 200px; left: calc(50% - var(--w) / 2); top: 0; }
+.kcard--lead .lg-ph .device { --w: 255px; top: 36px; }
+/* 步驟接在重點卡片後面 */
+.pg-lingo #allowance { padding-top: 0; }
+
+/* 畫面卡片：手機完整放在卡片裡 */
+.lg-shot { display: flex; flex: 1; align-items: flex-end; justify-content: center; min-height: 0; padding-top: 24px; }
+.lg-shot .device { --w: 230px; }
+
+.pg-lingo .soon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pg-lingo .soon__card .glyph { --tile: #a13d4a; --tile-ink: #fff; }
+.pg-lingo .soon__card h3 { margin-top: 20px; }
+
+.pg-lingo .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.pg-lingo .facts > div { padding: 28px; background: var(--tint); }
+.pg-lingo .sec--tint .facts > div { background: var(--canvas); }
+.pg-lingo .facts b { font: 600 19px/1.25 var(--font-display); }
+.pg-lingo .facts p { margin-top: 8px; color: var(--ink-80); font-size: 15px; line-height: 1.5; }
+.pg-lingo .sec .step { background: var(--tint); }
+.pg-lingo .faq a { text-decoration: underline; text-underline-offset: 3px; }
+
+.pg-lingo .close { background: #a13d4a; color: #fff; }
+.pg-lingo .close .btn { background: #fbf3f0; color: #a13d4a; }
+.pg-lingo .close .btn:hover { background: #fff; }
+
+@media (max-width: 1068px) {
+  .pg-lingo .soon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 734px) {
+  .pg-lingo .soon, .pg-lingo .facts { grid-template-columns: 1fr; }
+  .lg-shot { padding-top: 16px; }
+  .lg-shot .device { --w: 198px; }
+}
+@media (max-width: 833px) {
+  .kcard--lead .gcard__vis:has(.lg-ph) { flex: none; height: 490px; }
+  .kcard--lead .lg-ph .device { --w: 210px; top: 0; }
+}
