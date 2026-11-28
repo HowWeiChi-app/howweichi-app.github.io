@@ -78,8 +78,18 @@
   const appliedEmail = email => mine().some(x => x.email === String(email || '').trim().toLowerCase());
   const appliedPost = post => mine().some(x => x.post === post);
 
-  // ---------------------------------------------------------------- Turnstile：隱形模式，每次送出前拿一個新的 token
-  let widget = null, waiting = null;
+  // ---------------------------------------------------------------- Turnstile：平常看不到，需要使用者點一下時才出現在畫面下方。每次送出前拿一個新的 token
+  let widget = null, waiting = null, timer = 0;
+  // 結束這次等待：有 token 就成功，沒有就帶著原因失敗
+  function settle(token, why) {
+    clearTimeout(timer);
+    if (!waiting) return;
+    if (token) waiting.resolve(token);
+    else waiting.reject(new Error(`沒有通過機器人檢查，請重新整理再試一次。（${why}）`));
+    waiting = null;
+  }
+  // 一直沒有回應就放棄，表單不會停在「送出中」
+  function limit(ms) { clearTimeout(timer); timer = setTimeout(() => settle(null, 'client-timeout'), ms); }
   function turnstileToken() {
     if (!C.turnstileSiteKey) return Promise.resolve('');
     return new Promise((resolve, reject) => {
@@ -91,19 +101,25 @@
       })();
       function go() {
         waiting = { resolve, reject };
-        if (widget === null) {
-          const box = document.createElement('div');
-          box.className = 'tf__ts';
-          document.body.append(box);
-          widget = turnstile.render(box, {
-            sitekey: C.turnstileSiteKey, size: 'invisible', execution: 'execute', appearance: 'interaction-only',
-            callback: t => { waiting && waiting.resolve(t); waiting = null; },
-            'error-callback': () => { waiting && waiting.reject(new Error('沒有通過機器人檢查，請重新整理再試一次。')); waiting = null; },
-          });
-        } else {
-          turnstile.reset(widget);
-        }
-        turnstile.execute(widget);
+        limit(20000);
+        try {
+          if (widget === null) {
+            const box = document.createElement('div');
+            box.className = 'tf__ts';
+            document.body.append(box);
+            widget = turnstile.render(box, {
+              sitekey: C.turnstileSiteKey, execution: 'execute', appearance: 'interaction-only',
+              callback: t => settle(t),
+              'error-callback': code => { settle(null, code); return true; },
+              'timeout-callback': () => settle(null, 'interaction-timeout'),
+              'unsupported-callback': () => settle(null, 'unsupported-browser'),
+              'before-interactive-callback': () => limit(120000),   // 要使用者點選：多等一下
+            });
+          } else {
+            turnstile.reset(widget);
+          }
+          turnstile.execute(widget);
+        } catch (e) { settle(null, e.message); }
       }
     });
   }

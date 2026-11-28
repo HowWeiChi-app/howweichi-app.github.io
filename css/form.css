@@ -96,7 +96,8 @@ button.btn:disabled { opacity: .55; cursor: default; }
 .tf__check { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 20px; border-radius: 50%; background: var(--r); color: #fff; font-size: 30px; font-weight: 700; }
 
 .tf__nav { position: absolute; right: 28px; bottom: 24px; display: flex; gap: 8px; }
-.tf__ts { position: fixed; left: -9999px; bottom: 0; }
+/* 驗證元件：沒事的時候是空的；需要點選時蓋在全螢幕表單上面。不能移到畫面外，否則點不到、有些瀏覽器也不會跑 */
+.tf__ts { position: fixed; z-index: 60; left: 50%; bottom: 16px; transform: translateX(-50%); }
 
 @media (prefers-color-scheme: dark) {
   .tf__num, .tf__left b, .tf__file .tlink, .tf__review .tlink { color: var(--y); }

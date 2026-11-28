@@ -77,7 +77,8 @@
       } catch {}
       return;
     }
-    const turnstile = await P.turnstileToken().catch(() => '');
+    // 瀏覽器端拿不到驗證碼就直接顯示原因，不用送出（也不佔每小時的次數）
+    const turnstile = await P.turnstileToken().catch(e => { throw new P.ApiError('bot', e.message); });
     let res;
     try {
       res = await fetch(`${C.functionsUrl}/contact-send`, {
