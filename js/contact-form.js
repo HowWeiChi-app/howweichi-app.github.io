@@ -17,7 +17,7 @@
   }
 
   const TOPICS = [['bug', '回報問題'], ['idea', '功能建議'], ['account', '帳號或刪除資料'], ['billing', '訂閱和付款'], ['news', '校網公告有錯'], ['other', '合作或其他']];
-  const APPS = [['juango', '捲字'], ['bango', '校板'], ['web', '這個網站'], ['other', '其他或不確定']];
+  const APPS = [['juango', '捲字'], ['lingo', '零記'], ['web', '這個網站'], ['other', '其他或不確定']];
   const NAME_MAX = 20, MESSAGE_MIN = 5, MESSAGE_MAX = 1000;
   // 訊息那一題的說明跟著主題換
   const MESSAGE_HINT = {

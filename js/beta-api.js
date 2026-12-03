@@ -7,8 +7,8 @@
   const C = P.config;
   const preview = !C.functionsUrl;
   const BETA = C.beta || {};
-  // 校板下載表單的後端已在 2026-11-27 上線。改回 false 的話校板表單一律用假後端，不會把資料送出去
-  const BANGO_READY = true;
+  // 校板還沒上架，下載表單用假後端，不會把資料送出去；上架時改成 true 並改回後端的 app 名稱
+  const BANGO_READY = false;
 
   // ---------------------------------------------------------------- 檢查規則（supabase/functions/beta-signup 也照這些再檢查一次）
   // 「你在哪裡知道捲字的？」的選項。改這裡的話，Edge Function 的 SOURCES 也要一起改

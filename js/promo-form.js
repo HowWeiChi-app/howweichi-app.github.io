@@ -27,11 +27,11 @@
     { id: 'views', type: 'number', title: '目前有幾次瀏覽？', hint: `在貼文的洞察報告或後台可以看到。${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽，達到一個就可以。`, required: true,
       validate: (v, a) => P.checkCount(v) || (P.reached(a.likes, v) ? '' : `還沒達到門檻（${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽），達到後再來申請。`) },
     { id: 'app', type: 'choice', title: '想要哪個 App 的 Pro？', hint: '送的是這個 App 的 Pro 一年。', required: true,
-      options: [['juango', '捲字 JuanGo'], ['bango', '校板 BanGo']] },
+      options: [['juango', '捲字 JuanGo']] },
     { id: 'device', type: 'choice', title: '你用哪一種手機？', hint: '兌換碼要對應手機的商店。', required: true,
       options: [['ios', 'iPhone'], ['android', 'Android']] },
     { id: 'agree', type: 'checkbox', title: '最後確認一下。', hint: '審核時我們會打開連結確認。', required: true,
-      label: '我的貼文是公開的一般貼文、內文有官網連結；IG 和 Threads 有標記 @howweichi.co，其他平台有提到 HowWeiChi、捲字或校板，而且我已閱讀<a href="../promo-terms/" target="_blank">活動辦法</a>。',
+      label: '我的貼文是公開的一般貼文、內文有官網連結；IG 和 Threads 有標記 @howweichi.co，其他平台有提到 HowWeiChi、捲字，而且我已閱讀<a href="../promo-terms/" target="_blank">活動辦法</a>。',
       validate: v => (v === true ? '' : '請先勾選，確認貼文符合規則。') },
     { id: 'proof', type: 'file', title: '洞察報告截圖', hint: '選填，可以略過。別人看不到瀏覽數的話，附上截圖比較好審核。只收 JPG、PNG 或 HEIC，5MB 以內。', required: false,
       validate: (_, a, f) => P.checkProof(f) },
@@ -82,7 +82,7 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，�
         : over
         ? `<h2 class="tf__title tf__title--lg">活動已結束。</h2><p class="tf__hint">名額都送完了，謝謝大家幫忙介紹。之後有新活動會在 <a href="${esc(C.instagram)}">Instagram</a> 公告。</p>`
         : `<h2 class="tf__title tf__title--lg">發一篇文，免費用一年。</h2>
-<ul class="tf__rules"><li>在任何平台發一則<b>公開的一般貼文</b>，限動不算</li><li>內文附上官網連結；IG 和 Threads 標記 <b>@howweichi.co</b>，其他平台提到捲字或校板</li>
+<ul class="tf__rules"><li>在任何平台發一則<b>公開的一般貼文</b>，限動不算</li><li>內文附上官網連結；IG 和 Threads 標記 <b>@howweichi.co</b>，其他平台提到捲字</li>
 <li>同一篇達到 <b>${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽</b></li><li>大約 1 分鐘填完，審核通過後寄啟用連結</li></ul>
 <p class="tf__left" aria-live="polite">${remaining == null ? '讀取剩餘名額…' : `還剩 <b>${fmt(remaining)}</b> 名`}</p>
 <div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始'}</button>${enter}</div>`;

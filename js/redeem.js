@@ -55,7 +55,7 @@
     set(`<h2 class="rd__h">${r.already ? '這是你之前拿到的代碼。' : '拿到了！'}</h2>
 <div class="rd__code"><code id="rd-code">${esc(r.code)}</code><button class="btn" type="button" data-copy>複製</button></div>
 ${url ? `<a class="btn btn--lg" href="${esc(url)}" data-store>前往 ${store} 兌換</a>` : `<p>打開 ${store} 的兌換頁，貼上這組代碼。</p>`}
-<ol class="rd__steps"><li>兌換前先在 App 裡登入，這樣捲字和校板都能用，換手機也不會不見。</li>
+<ol class="rd__steps"><li>兌換前先在 App 裡登入，這樣捲字就能用，換手機也不會不見。</li>
 <li>也可以在 App 的 設定 › Pro › 有兌換碼？ 輸入這組代碼。</li>
 <li>${r.platform === 'ios' ? 'iPhone 的代碼只能在 App Store 兌換' : 'Android 的代碼只能在 Google Play 兌換'}，一個連結只能拿一組。</li></ol>`, auto && url ? '[data-store]' : 'h2');
     if (auto && url && r.platform === guess) setTimeout(() => { location.href = url; }, 1500);
