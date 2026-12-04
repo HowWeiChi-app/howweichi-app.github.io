@@ -49,7 +49,9 @@ html.tf-lock, html.tf-lock body { overflow: hidden; }
 
 button.btn { border: 0; cursor: pointer; }
 button.btn:disabled { opacity: .55; cursor: default; }
-.tf__act { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.tf__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+/* 按鈕字不折行，放不下就整顆換到下一列 */
+.tf__act .btn { white-space: nowrap; }
 .tf__enter { color: var(--muted); font-size: 13px; }
 .tf__keys { margin-top: 14px; color: var(--muted); font-size: 13px; }
 

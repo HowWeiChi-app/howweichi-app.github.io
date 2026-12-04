@@ -38,6 +38,8 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // 從 beta-download 被轉回來時帶 ?link=used|expired|invalid|error；顯示一次後從網址拿掉
+  // 捲字的 iPhone 版走 TestFlight 公開連結，不用填表；表單只給 Android
+  const TESTFLIGHT = APP === 'juango' ? 'https://testflight.apple.com/join/Wwah5fEA' : '';
   const LINK = new URLSearchParams(location.search).get('link') || '';
   if (LINK) history.replaceState(null, '', location.pathname);
 
@@ -50,7 +52,7 @@
     { id: 'os', type: 'choice', title: '你用哪一種手機？', hint: `會下載對應的安裝檔。iPhone 需要 iOS ${V.minIos || 26} 以上。${T.osNote || ''}`, required: true, options: B.OS },
     { id: 'review', type: 'review', title: '確認一下。', hint: '沒問題就按下載，要改的話按「修改」。' },
     { id: 'done', type: 'done' },
-  ];
+  ].filter(q => !(TESTFLIGHT && q.id === 'os'));
   const ASK = QUESTIONS.filter(q => !['welcome', 'review', 'done'].includes(q.type));
   const LABELS = { source: '在哪裡知道', email: 'Email', nickname: '暱稱', os: '手機' };
   const indexOf = id => QUESTIONS.findIndex(q => q.id === id);
@@ -61,6 +63,7 @@
     const s = JSON.parse(sessionStorage.getItem(KEY));
     if (s && s.a) { a = s.a; i = Math.min(Math.max(+s.i || 0, 0), indexOf('review')); }
   } catch {}
+  if (TESTFLIGHT) a.os = 'android';
   if (!a.os) { const g = B.guessOs(); if (g) { a.os = g; a.osGuessed = true; } }
   // 表單關著的時候 i 是 0（開頭畫面），停在哪一題記在 resume；重新整理後也從開頭畫面按「繼續」接著填
   if (i > 0) { resume = i; i = 0; }
@@ -112,7 +115,16 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料
       el.setAttribute('aria-label', '下載說明');
       const why = { used: '這個下載連結已經用過了，每個連結只能下載一次。', expired: '這個下載連結過期了（30 分鐘內有效）。',
                     invalid: '這不是有效的下載連結，可能是被轉傳或複製錯了。', error: '下載時出了一點問題，連結還可以再用。' }[LINK] || '';
-      el.innerHTML = `${why ? `<p class="tf__note" role="status">${why}重新填一次，就能拿到新的下載連結。</p>` : ''}<h2 class="tf__title tf__title--lg">回答 4 個問題就能下載。</h2>
+      const note = why ? `<p class="tf__note" role="status">${why}重新填一次，就能拿到新的下載連結。</p>` : '';
+      if (TESTFLIGHT) {
+        el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">下載捲字測試版。</h2>
+<ul class="tf__rules"><li><b>iPhone</b>：用 Apple 的 TestFlight 直接加入，不用填表</li>
+<li><b>Android</b>：回答 3 個問題，拿到你專屬的一次性 APK 下載連結</li></ul>
+<div class="tf__act"><a class="btn btn--lg" href="${TESTFLIGHT}">iPhone：加入 TestFlight</a><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? 'Android：繼續填寫' : 'Android：開始填寫'}</button></div>
+<p class="tf__fine">Android 表單送出的資料只用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
+        return el;
+      }
+      el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">回答 4 個問題就能下載。</h2>
 <ul class="tf__rules"><li>大約 <b>30 秒</b>填完</li><li>${T.emailRule}</li>
 <li>填完拿到<b>你專屬的一次性下載連結</b>：iPhone 是 IPA，Android 是 APK</li></ul>
 <div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始'}</button>${enter}</div>
@@ -340,7 +352,7 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
     else if (b.dataset.edit) { editing = true; go(indexOf(b.dataset.edit)); }
     else if (b.dataset.dl !== undefined) download();
     else if (b.dataset.again !== undefined) again(b);
-    else if (b.dataset.restart !== undefined) { const keep = { email: a.email, nickname: a.nickname, source: a.source }; a = keep; editing = true; go(indexOf('os')); }
+    else if (b.dataset.restart !== undefined) { const keep = { email: a.email, nickname: a.nickname, source: a.source }; a = keep; editing = true; if (TESTFLIGHT) { a.os = 'android'; go(indexOf('email')); } else go(indexOf('os')); }
     else if (b.dataset.value) pick(b);
   });
   function pick(b) {
