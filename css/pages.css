@@ -74,12 +74,12 @@
 .bk__title { margin-top: 18px; font: 700 26px/1.2 Georgia, "Times New Roman", serif; }
 .bk__text { margin-top: 12px; font: 400 18px/1.7 Georgia, "Times New Roman", serif; }
 .bk__hit { padding: 1px 3px; border-radius: 4px; background: #ffcf00; }
-.bk__fix { text-decoration: underline wavy #2f6b4f; text-underline-offset: 4px; }
+.bk__fix { text-decoration: underline wavy #7f1f36; text-underline-offset: 4px; }
 .bk__pop { position: relative; display: inline-grid; margin-top: 22px; gap: 2px; min-width: 190px; padding: 12px 14px; border-radius: 14px; background: #262421; color: #fff9e5; font-size: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
 .bk__pop b { font: 600 18px/1.2 Georgia, serif; }
 .bk__pop i { margin-top: 6px; color: #ffcf00; font-style: normal; font-weight: 600; }
 .bk__pop::before { content: ""; position: absolute; left: 36px; top: -7px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); }
-.bk__chip { display: table; margin-top: 14px; padding: 7px 12px; border-radius: 999px; background: #e3efe8; color: #2f6b4f; font-size: 13px; font-weight: 600; }
+.bk__chip { display: table; margin-top: 14px; padding: 7px 12px; border-radius: 999px; background: #f6e2e5; color: #7f1f36; font-size: 13px; font-weight: 600; }
 
 .free { padding: 36px 40px; background: var(--butter); }
 .free b { display: block; font: 600 28px/1.25 var(--font-display); }

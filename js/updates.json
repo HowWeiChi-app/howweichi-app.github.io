@@ -2,6 +2,7 @@
   "note": "首頁「最新進度」。新的放最上面；kind 是 發布、更新、進度、公告、活動 其中一個；href 是相對於網站根目錄的網址或完整網址；slug 是內文頁的名稱（news/<slug>/），新增一則要在 tools/news_articles.py 寫內文，再執行 python3 tools/news.py；date 用 YYYY-MM-DD。首頁只顯示前 show 則。",
   "show": 6,
   "items": [
+    {"slug": "juango-1-0-0-testflight", "kind": "發布", "title": "捲字 JuanGo 1.0.0(14)：iPhone 版上線 TestFlight", "href": "news/juango-1-0-0-testflight/", "date": "2026-12-04"},
     {"slug": "juango-0-2-1", "kind": "發布", "title": "捲字 JuanGo 0.2.1(14)：更新簽名並修復已知錯誤", "href": "news/juango-0-2-1/", "date": "2026-11-23"},
     {"slug": "juango-android-signing", "kind": "公告", "title": "捲字 0.2.1(14) Android 版改用正式簽名，建議刪除舊版並重新安裝", "href": "news/juango-android-signing/", "date": "2026-11-25"},
     {"slug": "juango-in-app-update", "kind": "更新", "title": "捲字雙平台皆可在 App 內更新", "href": "news/juango-in-app-update/", "date": "2026-11-23"},
