@@ -1,8 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /bango/
 Disallow: /lingo/
-Disallow: /download/bango/
-Disallow: /news/bango-0-1-0/
 
 Sitemap: https://howweichi.me/sitemap.xml

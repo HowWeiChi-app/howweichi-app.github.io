@@ -33,3 +33,16 @@
 .pg-juango .newgrid--text .gcard__txt { padding-bottom: 56px; }
 .pg-juango .newgrid--text .gcard__txt { width: 100%; max-width: none; align-items: center; text-align: center; padding-inline: 40px; }
 .pg-juango .newgrid--text .kcopy { margin-inline: auto; }
+
+/* 對比度 */
+.pg-juango .scene { --mid: color-mix(in srgb, currentColor 76%, transparent); }
+.pg-juango .scene .ring { isolation: isolate; }
+.pg-juango .newgrid .kcard.t-yellow .kicker { background: #eec5cd; color: #2a1218; }
+.pg-juango .cmp__mark { color: #7f1f36; }
+.pg-juango .cmp__cell--off { opacity: .66; }
+/* AI 卡：單支大手機，下緣停在相似字詞；大小依卡片剩下的高度算，上緣才不會被切 */
+.pg-juango .newgrid .ph-solo { position: absolute; inset: 0; display: block; padding: 0; container-type: size; }
+.pg-juango .newgrid .ph-solo .pair2__a { --pw: min(330px, 80cqw, (100cqh - 14px) / 1.35); position: absolute; left: 50%; bottom: calc(var(--pw) * -.74); width: var(--pw); margin-left: calc(var(--pw) / -2); }
+.pg-juango .newgrid .ph-solo .device { --w: min(330px, 80cqw, (100cqh - 14px) / 1.35); }
+@media (max-width: 734px) { .pg-juango .newgrid .kcard .gcard__vis:has(.ph-solo) { flex: none; height: 360px; min-height: 0; margin-top: 28px; } }
+@media (max-width: 734px) { .pg-juango .newgrid .kcard:has(.ph-solo) { min-height: 0; height: auto; padding-bottom: 0; } }

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>資料來源與授權：捲字 JuanGo 和校板 BanGo</title>
-<meta name="description" content="捲字的字庫和考古題、校板的校網公告從哪裡來，以及用到的開源套件、程式碼授權和商標說明。">
+<title>資料來源與授權：捲字 JuanGo</title>
+<meta name="description" content="捲字的字庫和考古題從哪裡來，以及用到的開源套件、程式碼授權和商標說明。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HowWeiChi">
-<meta property="og:title" content="資料來源與授權：捲字 JuanGo 和校板 BanGo">
-<meta property="og:description" content="捲字的字庫和考古題、校板的校網公告從哪裡來，以及用到的開源套件、程式碼授權和商標說明。">
+<meta property="og:title" content="資料來源與授權：捲字 JuanGo">
+<meta property="og:description" content="捲字的字庫和考古題從哪裡來，以及用到的開源套件、程式碼授權和商標說明。">
 <meta property="og:url" content="https://howweichi.me/sources/">
 <meta property="og:image" content="https://howweichi.me/img/og/home.png?v=660b9901f6">
 <meta property="og:image:width" content="2400">
@@ -36,7 +36,7 @@
 
 <main id="main">
 <div class="heroband"><section class="wrap hero"><div><h1>資料來源與授權</h1></div><p class="hero__copy">字庫和公告從哪裡來<br>用了哪些開源軟體</p></section></div>
-<section class="sec"><div class="wrap doc"><nav class="toc" aria-label="目錄"><p class="label">目錄</p><ol><li><a href="#juango">捲字的字庫和考古題</a></li><li><a href="#bango">校板的公告</a></li><li><a href="#packages">開源套件</a></li><li><a href="#site">這個網站</a></li><li><a href="#code">程式碼和內容授權</a></li><li><a href="#marks">商標</a></li></ol></nav><div class="doc__body"><section id="juango"><h2>捲字的字庫和考古題</h2><ul>
+<section class="sec"><div class="wrap doc"><nav class="toc" aria-label="目錄"><p class="label">目錄</p><ol><li><a href="#juango">捲字的字庫和考古題</a></li><li><a href="#packages">開源套件</a></li><li><a href="#site">這個網站</a></li><li><a href="#code">程式碼和內容授權</a></li><li><a href="#marks">商標</a></li></ol></nav><div class="doc__body"><section id="juango"><h2>捲字的字庫和考古題</h2><ul>
 <li><b>大考詞彙與分級</b>：<a href="https://www.ceec.edu.tw" target="_blank" rel="noopener">大考中心</a>《高中英文參考詞彙表》（111 學年度起適用），僅供非營利學習使用。</li>
 <li><b>學測英文考古題</b>：<a href="https://www.ceec.edu.tw" target="_blank" rel="noopener">大考中心</a>公布的 113 到 115 學年度學科能力測驗英文考科試題與參考答案，僅供學習使用。</li>
 <li><b>國中小 1200</b>：教育部《十二年國民基本教育課程綱要 語文領域－英語文》附錄五表一「基本 1,200 字」。</li>
@@ -45,14 +45,14 @@
 <li><b>例句和翻譯</b>：多數是事先用 Apple Intelligence 產生，少數由支援的 iPhone 在手機上補上。</li>
 <li><b>相似字詞</b>：從字典裡中文意思相同的字，和 Apple 英文詞向量找出的相近字整理。</li>
 </ul>
-<p>大考詞彙、分級和學測考古題永遠免費，不受任何付費限制；捲字 Pro 收的是 App 功能的費用。內容可能有誤，可以在單字頁自己修改，也歡迎<a href="/contact/">告訴我們</a>。</p></section><section id="bango"><h2>校板的公告</h2><p>校板的公告來自下面五所高中校網公開的 RSS，大約每 10 分鐘檢查一次，只抓跟學生有關的分類。</p><div class="tbl"><div class="tbl__in"><table><thead><tr><th scope="col">學校</th><th scope="col">抓取的分類</th></tr></thead><tbody><tr><th scope="row"><a href="https://www.hs.ntnu.edu.tw" target="_blank" rel="noopener">師大附中</a></th><td>重要公告、學生、來文公告、行事曆</td></tr><tr><th scope="row"><a href="https://www.ck.tp.edu.tw" target="_blank" rel="noopener">建國中學</a></th><td>重要公告、最新消息</td></tr><tr><th scope="row"><a href="https://www.fg.tp.edu.tw" target="_blank" rel="noopener">北一女中</a></th><td>最新消息、學生園地、來文宣導</td></tr><tr><th scope="row"><a href="https://www.cksh.tp.edu.tw" target="_blank" rel="noopener">成功高中</a></th><td>行政公告、活動競賽、升學訊息、獎助學金</td></tr><tr><th scope="row"><a href="https://www.csghs.tp.edu.tw" target="_blank" rel="noopener">中山女高</a></th><td>最新消息、學生專區</td></tr></tbody></table></div></div><p>公告的著作權屬於各校和原作者。考試、繳費和報名期限請以校網原文為準。校方想更正或下架內容，請用<a href="/contact/">聯絡表單</a>告訴我們。</p></section><section id="packages"><h2>開源套件</h2><p>iPhone 版的捲字和校板只用 Apple 的系統框架，沒有第三方套件。Android 版用 Flutter 製作，直接使用的套件如下；它們依賴的套件也會一起打包。</p><ul>
-<li><b>捲字和校板</b>：Flutter、material_ui、http、shared_preferences、url_launcher、share_plus（BSD-3-Clause）</li>
+<p>大考詞彙、分級和學測考古題永遠免費，不受任何付費限制；捲字 Pro 收的是 App 功能的費用。內容可能有誤，可以在單字頁自己修改，也歡迎<a href="/contact/">告訴我們</a>。</p></section><section id="packages"><h2>開源套件</h2><p>iPhone 版的捲字只用 Apple 的系統框架，沒有第三方套件。Android 版用 Flutter 製作，直接使用的套件如下；它們依賴的套件也會一起打包。</p><ul>
+<li><b>捲字</b>：Flutter、material_ui、http、shared_preferences、url_launcher、share_plus（BSD-3-Clause）</li>
 <li><b>只有捲字</b>：path_provider、flutter_local_notifications、flutter_secure_storage、qr（BSD-3-Clause）；timezone（BSD-2-Clause）；app_links（Apache-2.0）；flutter_tts、file_picker、image、pdfx、google_mlkit_text_recognition、google_mlkit_document_scanner（MIT）。後兩個底下的 <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">Google ML Kit</a> 依 Google 的條款。</li>
-<li><b>只有校板</b>：pdfrx（MIT），內含的 PDFium 依它自己的授權。</li>
+
 </ul><p>圖示：iPhone 版用 Apple SF Symbols，Android 版用 Material Icons（Apache-2.0）。字型用手機的系統字型。</p></section><section id="site"><h2>這個網站</h2><p>網站放在 GitHub Pages，字型用你裝置上的系統字型，沒有使用第三方的程式套件和追蹤碼。表單用 <a href="https://www.cloudflare.com/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a> 檢查是不是機器人。</p></section><section id="code"><h2>程式碼和內容授權</h2><ul>
-<li><b>捲字和校板</b>：程式碼公開在 GitHub（<a href="https://github.com/HowWeiChi-app/JuanGo" target="_blank" rel="noopener">捲字</a>、<a href="https://github.com/HowWeiChi-app/BanGo" target="_blank" rel="noopener">校板</a>），都以 PolyForm Noncommercial 1.0.0 授權（<a href="https://github.com/HowWeiChi-app/JuanGo/blob/main/LICENSE" target="_blank" rel="noopener">捲字授權檔</a>、<a href="https://github.com/HowWeiChi-app/BanGo/blob/main/LICENSE" target="_blank" rel="noopener">校板授權檔</a>）：非商業用途可以使用、修改和散布，商業用途要先取得我們同意。字庫、考古題和校網公告依上面各自的條件。</li>
+<li><b>捲字</b>：程式碼公開在 GitHub（<a href="https://github.com/HowWeiChi-app/JuanGo" target="_blank" rel="noopener">捲字</a>），都以 PolyForm Noncommercial 1.0.0 授權（<a href="https://github.com/HowWeiChi-app/JuanGo/blob/main/LICENSE" target="_blank" rel="noopener">捲字授權檔</a>）：非商業用途可以使用、修改和散布，商業用途要先取得我們同意。字庫和考古題依上面各自的條件。</li>
 <li><b>名稱、圖示和網站內容</b>：© 2026 HowWeiChi。</li>
-</ul></section><section id="marks"><h2>商標</h2><p>TOEIC 和 TOEFL 是 ETS 的註冊商標；IELTS 是 British Council、IDP 和 Cambridge 的商標。Apple、iPhone、App Store 和 Apple Intelligence 是 Apple Inc. 的商標；Android 和 Google Play 是 Google LLC 的商標。捲字和校板與這些單位沒有關係，也沒有經過它們認可。</p></section><p class="note">最後更新：2026 年 11 月 28 日</p></div></div></section>
+</ul></section><section id="marks"><h2>商標</h2><p>TOEIC 和 TOEFL 是 ETS 的註冊商標；IELTS 是 British Council、IDP 和 Cambridge 的商標。Apple、iPhone、App Store 和 Apple Intelligence 是 Apple Inc. 的商標；Android 和 Google Play 是 Google LLC 的商標。捲字與這些單位沒有關係，也沒有經過它們認可。</p></section><p class="note">最後更新：2026 年 11 月 28 日</p></div></div></section>
 </main>
 <footer class="foot"><div class="foot__in">
   <div class="foot__cols">
