@@ -1,4 +1,6 @@
 User-agent: *
+Disallow: /bango/
+Disallow: /download/bango/
 Allow: /
 Disallow: /lingo/
 
