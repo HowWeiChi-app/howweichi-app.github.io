@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /bango/
 Disallow: /download/bango/
+Disallow: /news/bango-0-1-0/
 Allow: /
 Disallow: /lingo/
 
