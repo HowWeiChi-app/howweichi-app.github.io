@@ -31,3 +31,5 @@
 /* Beta 頁的新功能卡只有文字：高度跟著內容走 */
 .pg-juango .newgrid--text .gcard { height: auto; min-height: 0; }
 .pg-juango .newgrid--text .gcard__txt { padding-bottom: 56px; }
+.pg-juango .newgrid--text .gcard__txt { width: 100%; max-width: none; align-items: center; text-align: center; padding-inline: 40px; }
+.pg-juango .newgrid--text .kcopy { margin-inline: auto; }
