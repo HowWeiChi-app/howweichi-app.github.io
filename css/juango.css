@@ -26,3 +26,8 @@
 .pg-juango .panel, .pg-juango .tweak .note { color: #fbeef0; }
 /* 示意圖裡原本固定的米白紙面 */
 .pg-juango .lk, .pg-juango .pg-c, .pg-juango .sc-gate span:not(.no) { background: #fffafb; }
+/* 正式版和 Beta 頁互相切換的小按鈕 */
+.pg-juango .subnav .btn--alt { background: color-mix(in srgb, var(--r) 14%, transparent); color: var(--r); }
+/* Beta 頁的新功能卡只有文字：高度跟著內容走 */
+.pg-juango .newgrid--text .gcard { height: auto; min-height: 0; }
+.pg-juango .newgrid--text .gcard__txt { padding-bottom: 56px; }

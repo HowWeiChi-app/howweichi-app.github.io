@@ -75,7 +75,7 @@ a:active, button:active, summary:active, [role="button"]:active, [role="radio"]:
 
 /* ------------------------------------------------ navigation */
 .gnav { position: relative; z-index: 20; height: 44px; background: var(--k); color: #fff9e5; font-size: 12px; line-height: 1; transition: background .3s ease, color .3s ease; }
-.gnav__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1024px; height: 100%; margin: auto; padding: 0 22px; }
+.gnav__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(87.5%, 1260px); height: 100%; margin: auto; }
 .gnav a { color: inherit; opacity: .82; display: inline-flex; align-items: center; min-height: 44px; }
 .gnav a:hover, .gnav a[aria-current] { opacity: 1; text-decoration: none; }
 .gnav a[aria-current] { color: var(--y); }
