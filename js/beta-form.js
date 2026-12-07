@@ -40,6 +40,8 @@
   // 從 beta-download 被轉回來時帶 ?link=used|expired|invalid|error；顯示一次後從網址拿掉
   // 捲字的 iPhone 版走 TestFlight 公開連結，不用填表；表單只給 Android
   const TESTFLIGHT = APP === 'juango' ? 'https://testflight.apple.com/join/Wwah5fEA' : '';
+  // 捲字的 Android 版還沒開放：表單照收，但不發 APK 下載連結
+  const NOFILE = !!TESTFLIGHT;
   const LINK = new URLSearchParams(location.search).get('link') || '';
   if (LINK) history.replaceState(null, '', location.pathname);
 
@@ -119,8 +121,8 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料
       if (TESTFLIGHT) {
         el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">下載捲字測試版。</h2>
 <ul class="tf__rules"><li><b>iPhone</b>：用 Apple 的 TestFlight 直接加入，不用填表</li>
-<li><b>Android</b>：回答 3 個問題，拿到你專屬的一次性 APK 下載連結</li></ul>
-<div class="tf__act"><a class="btn btn--lg" href="${TESTFLIGHT}">iPhone：加入 TestFlight</a><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? 'Android：繼續填寫' : 'Android：開始填寫'}</button></div>
+<li><b>Android</b>：回答 3 個問題，我們看過後會回信，寄給你封測連結</li></ul>
+<div class="tf__act"><a class="btn btn--lg" href="${TESTFLIGHT}">iPhone：加入 TestFlight</a><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? 'Android：繼續填寫' : 'Android：申請封測'}</button></div>
 <p class="tf__fine">Android 表單送出的資料只用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
         return el;
       }
@@ -129,6 +131,13 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料
 <li>填完拿到<b>你專屬的一次性下載連結</b>：iPhone 是 IPA，Android 是 APK</li></ul>
 <div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始'}</button>${enter}</div>
 <p class="tf__fine">送出的資料只用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
+      return el;
+    }
+    if (q.type === 'done' && NOFILE) {
+      el.setAttribute('aria-label', '已送出');
+      el.innerHTML = `<div class="tf__check" aria-hidden="true">✓</div><h2 class="tf__title tf__title--lg" tabindex="-1">${esc(a.nickname)}，申請收到了。</h2>
+<p class="tf__hint">我們會回信到 <b>${esc(a.email)}</b>，把封測連結寄給你。</p>
+<p class="tf__fine"><button class="tlink tlink--sm" type="button" data-restart>用另一個 Email 再填一次</button>・<a href="${T.page}">回到${T.name}介紹</a></p>`;
       return el;
     }
     if (q.type === 'done') {
@@ -167,7 +176,7 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
       field = `<dl class="tf__review">${ASK.map(x => `<div><dt>${LABELS[x.id]}</dt><dd>${esc(show(x))}</dd>
 <dd><button class="tlink tlink--sm" type="button" data-edit="${x.id}" aria-label="修改${LABELS[x.id]}">修改</button></dd></div>`).join('')}</dl>
 <p class="tf__err" id="tf-e-review" role="alert" hidden></p>
-<div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-submit>${a.os === 'android' ? '送出並下載 APK' : '送出並下載 IPA'}</button>${enter}</div>`;
+<div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-submit>${NOFILE ? '送出' : a.os === 'android' ? '送出並下載 APK' : '送出並下載 IPA'}</button>${enter}</div>`;
     }
     el.innerHTML = `${head(q, n)}${field}`;
     return el;
@@ -278,11 +287,11 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
     used = false;
     try { sessionStorage.removeItem(KEY); } catch {}
     go(indexOf('done'));
-    setTimeout(download, still.matches ? 300 : 900);
+    if (!NOFILE) setTimeout(download, still.matches ? 300 : 900);
   }
   // 用一次性連結下載：beta-download 標成已用後轉到 60 秒有效的簽名網址（Content-Disposition: attachment，瀏覽器會下載而不是離開這頁）
   function download() {
-    if (used || !token) return;
+    if (NOFILE || used || !token) return;
     if (T.preview) {
       const r = B.api.previewUse(token, APP);
       used = true;
