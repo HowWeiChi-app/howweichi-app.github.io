@@ -19,7 +19,7 @@
 .nr-cover--icon img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: auto; height: 52%; box-shadow: var(--product-shadow); }
 .nr-word { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3cqw; padding: 0 5cqw; text-align: center; }
 .nr-word b { font: 700 14cqw/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; }
-.nr-word span { font: 600 6cqw/1.3 var(--font-display); opacity: .92; }
+.nr-word span { font: 600 6cqw/1.3 var(--font-display); opacity: .92; text-wrap: balance; }
 .nr-cover--code b { display: grid; grid-template-columns: repeat(4, 13cqw); gap: 2cqw; }
 .nr-cover--code i { display: grid; place-items: center; height: 15cqw; border-radius: 3cqw; background: var(--sf); color: var(--r); font: 700 8cqw/1 ui-monospace, "SF Mono", Menlo, monospace; box-shadow: 0 2px 8px rgba(38, 36, 33, .14); }
 .nr-text { display: flex; flex: 1; flex-direction: column; padding: clamp(16px, 6cqw, 26px); }
@@ -30,19 +30,27 @@
 
 /* 平板以上：兩欄起最新一則橫跨整排、圖文並排 */
 @container nrbox (min-width: 700px) {
-  .nr-card--lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .nr-card--lead { grid-column: 1 / -1; display: grid; grid-template-columns: calc((100% - clamp(20px, 2.6cqw, 28px)) / 2) minmax(0, 1fr); }
   .nr-card--lead .nr-cover { aspect-ratio: auto; min-height: 360px; }
   .nr-card--lead .nr-focus--top .device { width: auto; height: 120%; }
   .nr-card--lead .nr-word b { font-size: min(14cqw, 76px); }
   .nr-card--lead .nr-word span { font-size: min(6cqw, 28px); }
   .nr-card--lead .nr-text { justify-content: center; padding: clamp(28px, 4cqw, 48px); }
-  .nr-card--lead h2 { font-size: clamp(28px, 7cqw, 40px); line-height: 1.2; }
+  .nr-card--lead h2 { font-size: clamp(26px, 3.4cqw, 36px); line-height: 1.3; text-wrap: balance; }
   .nr-card--lead .nr-sum { font-size: 17px; }
   .nr-card--lead time { margin-top: 0; }
+}
+/* 大卡的左右分割對齊下面的欄位：兩欄時各半（上面），三欄時圖佔兩欄 */
+@container nrbox (min-width: 957px) {
+  .nr-card--lead { grid-template-columns: calc((100% - 2 * clamp(20px, 2.6cqw, 28px)) / 3 * 2 + clamp(20px, 2.6cqw, 28px)) minmax(0, 1fr); }
+  .nr-card--lead .nr-text { padding: 28px; }
+  .nr-card--lead h2 { font-size: clamp(23px, 2.3cqw, 30px); }
 }
 /* 手機和窄視窗：第一則維持大卡，其他改成左圖右文，一個畫面看得到更多則 */
 /* 要指定 nrbox：每張卡片自己也是容器，不指定的話桌面版的小卡也會套到手機樣式 */
 @container nrbox (max-width: 699px) {
+  /* 這個寬度一定要單欄：620–699px 排得下兩欄，左圖右文的卡會被大卡撐高 */
+  .nr-grid { grid-template-columns: minmax(0, 1fr); }
   .nr-grid .nr-card:not(.nr-card--lead) { flex-direction: row; }
   .nr-grid .nr-card:not(.nr-card--lead) .nr-cover { flex: 0 0 31%; aspect-ratio: auto; min-height: 148px; }
   .nr-grid .nr-card:not(.nr-card--lead) .nr-focus--top .device { width: 76%; }
