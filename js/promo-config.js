@@ -10,8 +10,8 @@ window.PROMO_CONFIG = {
   "likes": 100,
   "views": 10000,
   "reviewDays": 3,
-  "startsAt": "2026-12-20T00:00:00+08:00",
-  "startLabel": "2026 年 12 月 20 日",
+  "startsAt": "2027-01-01T00:00:00+08:00",
+  "startLabel": "2027 年 1 月 1 日",
   "contactEmail": "contact@howweichi.me",
   "instagram": "https://www.instagram.com/howweichi.co",
   "beta": {
