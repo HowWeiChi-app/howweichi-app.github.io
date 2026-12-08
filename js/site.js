@@ -169,3 +169,20 @@
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }));
 })();
+
+// 膠囊圓角規範：--cap = 半高 × 1.349（和 site.css 的按鈕同一套）
+(() => {
+  const pills = '.fc, .yr span, .scan-o span, .fl-a span, .cz-o, .ls-s, .ls-s span, .pa-t, .sc-lights span, .ct-c span, .sc-gate span, .m-tg, .tf__preview, .bk__chip, .plan__flag, .tbl em, .newgrid .kcard .kicker, .newgrid .kcard .ktag, .sc-today .td';
+  const seen = new WeakSet();
+  const ro = new ResizeObserver(list => list.forEach(({ target: el }) => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    if (!w || !h) return;
+    el.style.setProperty('--cap', `${(h * .6745).toFixed(2)}px`);
+    el.classList.toggle('cap', w >= h * 1.35);
+  }));
+  const scan = () => document.querySelectorAll(pills).forEach(el => {
+    if (!seen.has(el)) { seen.add(el); ro.observe(el, { box: 'border-box' }); }
+  });
+  scan();
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+})();

@@ -20,6 +20,7 @@
         t.textContent = x.title;
         d.dateTime = x.date;
         d.textContent = fmt(x.date);
+        if (x.beta) { const p = document.createElement('i'); p.className = 'nr-beta'; p.textContent = 'Beta'; k.append(' ', p); }
         a.append(k, t, d);
         return a;
       }));

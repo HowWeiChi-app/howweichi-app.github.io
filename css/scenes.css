@@ -439,7 +439,7 @@
 }
 
 /* 所有方形圖示都用 iOS App 圖示的裁切。放在最後，蓋過前面各處的圓角 */
-.glyph, .medal, .m-merge i, .gnav__logo img, .hero__icon, .gcard__icon, .close__icon, .ring::before, .sy-o::before, .sy-o::after {
+.glyph, .medal, .m-merge i, .ring::before, .sy-o::before, .sy-o::after {
   border-radius: 0; corner-shape: round; -webkit-mask-box-image: none; mask-border: none;
   -webkit-mask: var(--ios-icon) center / 100% 100% no-repeat; mask: var(--ios-icon) center / 100% 100% no-repeat;
 }
