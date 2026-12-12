@@ -25,8 +25,8 @@
 
 /* 按鈕：小顆膠囊，一顆實心、一顆外框 */
 .hm-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 16px; padding-inline: 12px; }
-.hm-cta a { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 13px; border: 0; border-radius: 980px; background: color-mix(in srgb, var(--r) 12%, transparent); font-size: 14px; line-height: 1.2; color: var(--r); text-decoration: none; }
-.hm-hero .hm-cta a { min-height: 44px; padding: 10px 16px; font-size: 17px; }
+.hm-cta a { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 15px; border: 0; border-radius: 980px; background: color-mix(in srgb, var(--r) 12%, transparent); font-size: 14px; line-height: 1.2; color: var(--r); text-decoration: none; }
+.hm-hero .hm-cta a { min-height: 44px; padding: 10px 18px; font-size: 17px; }
 .hm-cta a:first-child { background: var(--r); color: #fff; }
 .hm-cta a:hover { background: var(--r); color: #fff; }
 .hm-cta a:first-child:hover { background: #7b0a1e; }
@@ -139,7 +139,7 @@
   .hm-copy p.hm-note { margin-top: calc(14 * var(--u)); font-size: calc(14 * var(--u)); }
   .hm-copy .hm-app { width: calc(72 * var(--u)); height: calc(72 * var(--u)); margin-bottom: calc(14 * var(--u)); }
   .hm-copy .hm-cta { justify-content: flex-start; margin-top: calc(16 * var(--u)); padding: 0; gap: calc(14 * var(--u)); font-size: calc(var(--b) * var(--u)); }
-  .hm-copy .hm-cta a { min-height: 2.6em; padding: .55em .93em; font-size: 1em; --cap: 1.754em; }
+  .hm-copy .hm-cta a { min-height: 2.6em; padding: .55em 1.07em; font-size: 1em; --cap: 1.754em; }
   .lay-split .hm-copy { left: calc(132 * var(--u)); top: 50%; translate: 0 -50%; width: calc(600 * var(--u)); }
   .lay-flip .hm-copy { left: calc(920 * var(--u)); top: 50%; translate: 0 -50%; width: calc(380 * var(--u)); }
   .lay-fan .hm-copy { left: calc(100 * var(--u)); top: 50%; translate: 0 -50%; width: calc(480 * var(--u)); }
