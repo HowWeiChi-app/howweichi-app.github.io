@@ -19,7 +19,7 @@ HowWeiChi 開發者官網介紹捲字 JuanGo 和校板 BanGo，並提供下載�
 | `sources/` | 資料來源與授權。字庫來源要跟捲字 App 的「關於與授權」一致；校板的學校清單要跟爬蟲的 `schools.py` 一致 |
 | `404.html` | 找不到頁面時顯示（GitHub Pages 自動使用），裡面的路徑都要從 `/` 開始 |
 | `news/` | 最新消息列表和內文頁，由上一層的 `tools/news.py` 產生（內文在 `tools/news_articles.py`），不要直接改 |
-| `js/updates.json` | 首頁「最新進度」和最新消息頁的資料；改完要執行 `python3 tools/news.py` |
+| `js/updates.json` | 最新消息頁的資料（首頁不再列消息）；改完要執行 `python3 tools/news.py` |
 | `img/og/` | 社群分享預覽圖（1200×630，由上一層的 `tools/og_images.swift` 產生） |
 | `css/` | 網站樣式 |
 | `js/` | 卡片列、輪播和裝置篩選 |

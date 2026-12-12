@@ -1,0 +1,192 @@
+/* 首頁專用：照 Apple 官網首頁的版型。一塊磚只講一件事、放一張大圖，圖從底部裁出去。 */
+.pg-home { --gap: 12px; }
+.hm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 導覽列：淺色、整排置中 */
+.pg-home .gnav { background: var(--canvas); color: var(--k); }
+.pg-home .gnav a[aria-current] { color: var(--r); }
+.js .pg-home .gnav__sheet { background: var(--canvas); }
+.js .pg-home .gnav .is-open .gnav__sheet { background: var(--y); }
+
+/* 磚 */
+.hm-tiles, .hm-grid { display: grid; gap: var(--gap); }
+.hm-tiles { padding-bottom: var(--gap); }
+.hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: var(--gap); }
+.hm-tile { display: flex; flex-direction: column; align-items: center; overflow: hidden; height: 600px; padding-top: 52px; background: var(--tint); color: var(--ink); text-align: center; }
+.hm-hero { height: 720px; }
+.hm-tile :is(h2, h3) { padding-inline: 16px; font: 600 40px/1.1 var(--font-display); }
+.hm-hero h2 { font-size: 56px; line-height: 1.07; }
+.hm-tile p { margin-top: 6px; padding-inline: 20px; font: 400 21px/1.38 var(--font-display); }
+.hm-hero p { font-size: 28px; line-height: 1.22; }
+.hm-blush { background: var(--blush); }
+.hm-butter { background: var(--butter); }
+.hm-dark { background: #000; color: #f5f5f7; }
+.hm-app { width: 72px; height: 72px; margin-bottom: 14px; -webkit-mask: var(--ios-icon) center / 100% 100%; mask: var(--ios-icon) center / 100% 100%; }
+
+/* 按鈕：小顆膠囊，一顆實心、一顆外框 */
+.hm-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 16px; padding-inline: 12px; }
+.hm-cta a { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 13px; border: 0; border-radius: 980px; background: color-mix(in srgb, var(--r) 12%, transparent); font-size: 14px; line-height: 1.2; color: var(--r); text-decoration: none; }
+.hm-hero .hm-cta a { min-height: 44px; padding: 10px 16px; font-size: 17px; }
+.hm-cta a:first-child { background: var(--r); color: #fff; }
+.hm-cta a:hover { background: var(--r); color: #fff; }
+.hm-cta a:first-child:hover { background: #7b0a1e; }
+.hm-dark .hm-cta a:first-child { color: #fff; }
+.hm-note { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 700; }
+
+/* 一支大手機，下半部裁掉 */
+.hm-shot { display: flex; flex: 1; align-self: stretch; justify-content: center; align-items: flex-start; min-height: 0; margin-top: 40px; }
+.hm-shot .device { --w: 320px; }
+.hm-grid .hm-shot .device { --w: 300px; }
+
+/* 頁尾：淺色小字（只改首頁，結構不動，news.py 會照抄） */
+.pg-home .foot { background: var(--tint); color: var(--muted); }
+.pg-home .foot h2 { color: var(--ink); }
+.pg-home .foot a { color: var(--ink-80); }
+.pg-home .foot__in { width: min(87.5%, 980px); }
+.pg-home .foot__legal { border-top-color: var(--hairline); }
+
+@media (max-width: 1068px) {
+  .hm-hero { height: 660px; }
+  .hm-hero h2 { font-size: 48px; }
+  .hm-hero p { font-size: 24px; }
+  .hm-tile { height: 540px; }
+  .hm-tile h3 { font-size: 32px; }
+  .hm-tile p { font-size: 18px; }
+  .hm-shot .device { --w: 290px; }
+  .hm-grid .hm-shot .device { --w: min(250px, 34vw); }
+}
+@media (max-width: 734px) {
+  .hm-grid { grid-template-columns: minmax(0, 1fr); }
+  .hm-hero { height: 600px; padding-top: 40px; }
+  .hm-hero h2 { font-size: 36px; }
+  .hm-hero p { font-size: 19px; }
+  .hm-tile { height: 520px; padding-top: 36px; }
+  .hm-tile h3 { font-size: 28px; }
+  .hm-app { width: 60px; height: 60px; }
+  .hm-shot { margin-top: 28px; }
+  .hm-shot .device, .hm-grid .hm-shot .device { --w: min(250px, 68vw); }
+}
+
+.hm-tile p.hm-note { margin-top: 14px; font: 700 14px/1.4 var(--font-text); }
+.hm-teal { background: #e2eeea; }
+.hm-tile p.hm-kicker { margin: 0 0 6px; color: var(--r); font: 700 15px/1.3 var(--font-text); }
+
+/* 資料・程式碼・關於：不放手機的小磚 */
+.hm-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hm-info { height: 420px; justify-content: center; padding: 0 8px; }
+.hm-info h3 { font-size: 32px; }
+.hm-info p { font-size: 19px; }
+/* 最新進度 */
+.hm-news { max-width: 980px; margin: 0 auto; padding: 88px 22px 72px; }
+.hm-news h2 { font: 600 40px/1.1 var(--font-display); color: var(--ink); }
+.hm-news h2 b { margin-right: .35em; }
+.hm-news h2 { color: var(--muted); }
+.hm-news h2 b { color: var(--ink); }
+.hm-newslist { margin-top: 36px; border-top: 1px solid rgba(38, 36, 33, .15); }
+.hm-newslist a { display: grid; grid-template-columns: 110px 1fr auto; gap: 8px 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(38, 36, 33, .15); color: var(--ink); text-decoration: none; }
+.hm-newslist a:hover b { color: var(--r); }
+.hm-newslist small { color: var(--muted); font: 700 14px/1.3 var(--font-text); }
+.hm-newslist b { font: 600 19px/1.35 var(--font-display); }
+.hm-newslist time { color: var(--muted); font: 400 14px/1.3 var(--font-text); white-space: nowrap; }
+.nr-beta { margin-left: 4px; padding: 1px 6px; border-radius: 980px; background: var(--y); color: var(--k); font: 700 11px/1.4 var(--font-text); font-style: normal; }
+.hm-newsmore { margin-top: 24px; }
+.hm-newsmore a { color: var(--r); font: 600 17px/1.3 var(--font-text); text-decoration: none; }
+.hm-newsmore a:hover { text-decoration: underline; }
+@media (max-width: 1068px) { .hm-grid3 { grid-template-columns: minmax(0, 1fr); } .hm-info { height: 380px; } }
+@media (max-width: 734px) {
+  .hm-info { height: auto; min-height: 320px; padding: 44px 8px; }
+  .hm-news { padding: 56px 20px 48px; }
+  .hm-news h2 { font-size: 30px; }
+  .hm-newslist a { grid-template-columns: 1fr auto; }
+  .hm-newslist small { grid-column: 1 / -1; }
+}
+.hm-ico { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 14px; -webkit-mask: var(--ios-icon) center / 100% 100%; mask: var(--ios-icon) center / 100% 100%; }
+.hm-ico svg { width: 44px; height: 44px; }
+.hm-ico--ink { background: var(--k); color: var(--y); }
+.hm-ico--yellow { background: var(--y); color: var(--k); }
+.hm-cta a:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+
+/* 每塊底色不重複：各取自該 App 的主題色 */
+.hm-sky { background: #e4eaf4; }
+.hm-peach { background: #fbe5d3; }
+.hm-lav { background: #ece6f4; }
+.hm-sage { background: #e6eedb; }
+
+/* ===== 版型 v5：每塊是一張固定構圖，整張等比例縮放（和 Apple 一樣，相對位置固定） =====
+   座標都是「參考寬度」下的像素：--ref 是參考寬度，--u 是一個參考像素在目前磚上的實際長度。 */
+.hm-copy { display: flex; flex-direction: column; align-items: center; }
+.hm-shots { position: relative; align-self: stretch; flex: 1; min-height: 0; }
+.hm-ph { position: absolute; }
+.hm-bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding-inline: var(--gap); }
+.hm-bento .w2 { grid-column: span 2; }
+.hm-info { align-items: flex-start; justify-content: flex-end; padding: 44px 36px; text-align: left; height: 460px; }
+.hm-info :is(h3, p) { padding-inline: 0; }
+.hm-info .hm-cta { justify-content: flex-start; padding-inline: 0; }
+.hm-info .hm-app, .hm-info .hm-ico { margin-bottom: auto; }
+
+@media all {
+  :is(.lay-split, .lay-flip, .lay-fan, .lay-wide, .lay-edge, .lay-rev) { position: relative; display: block; height: auto; padding: 0; container-type: inline-size; text-align: left; }
+  :is(.lay-split, .lay-flip) { --ref: 1440; --h: 56; --p: 28; --b: 17; aspect-ratio: 1440 / 660; }
+  .lay-fan { --ref: 1440; --h: 56; --p: 28; --b: 17; aspect-ratio: 1440 / 700; }
+  .lay-wide { --ref: 940; --h: 40; --p: 21; --b: 14; aspect-ratio: 940 / 600; }
+  :is(.lay-edge, .lay-rev) { --ref: 464; --h: 40; --p: 21; --b: 14; aspect-ratio: 464 / 600; }
+  .hm-shots { position: absolute; inset: 0; overflow: hidden; }
+  .hm-ph { left: calc(var(--x) * 100cqw / var(--ref)); top: calc(var(--y) * 100cqw / var(--ref)); --w: calc(var(--wn) * 100cqw / var(--ref)); }
+  .hm-copy { --u: calc(100cqw / var(--ref)); position: absolute; z-index: 2; align-items: flex-start; }
+  .hm-copy :is(h2, h3) { padding: 0; font-size: calc(var(--h) * var(--u)); }
+  .hm-copy p { padding: 0; margin-top: calc(6 * var(--u)); font-size: calc(var(--p) * var(--u)); }
+  .hm-copy p.hm-kicker { margin: 0 0 calc(6 * var(--u)); font-size: calc(15 * var(--u)); }
+  .hm-copy p.hm-note { margin-top: calc(14 * var(--u)); font-size: calc(14 * var(--u)); }
+  .hm-copy .hm-app { width: calc(72 * var(--u)); height: calc(72 * var(--u)); margin-bottom: calc(14 * var(--u)); }
+  .hm-copy .hm-cta { justify-content: flex-start; margin-top: calc(16 * var(--u)); padding: 0; gap: calc(14 * var(--u)); font-size: calc(var(--b) * var(--u)); }
+  .hm-copy .hm-cta a { min-height: 2.6em; padding: .55em .93em; font-size: 1em; --cap: 1.754em; }
+  .lay-split .hm-copy { left: calc(132 * var(--u)); top: 50%; translate: 0 -50%; width: calc(600 * var(--u)); }
+  .lay-flip .hm-copy { left: calc(920 * var(--u)); top: 50%; translate: 0 -50%; width: calc(380 * var(--u)); }
+  .lay-fan .hm-copy { left: calc(100 * var(--u)); top: 50%; translate: 0 -50%; width: calc(480 * var(--u)); }
+  .lay-fan .hm-ph:nth-child(3) { z-index: 1; }
+  .hm-peach.lay-wide .hm-copy { left: 0; top: calc(56 * var(--u)); translate: none; width: 100%; align-items: center; text-align: center; }
+  .hm-peach.lay-wide .hm-cta { justify-content: center; }
+  .hm-sage.lay-wide .hm-copy { left: calc(630 * var(--u)); width: calc(250 * var(--u)); }
+  .lay-wide .hm-copy { left: calc(72 * var(--u)); top: 50%; translate: 0 -50%; width: calc(390 * var(--u)); }
+  .lay-edge .hm-copy { left: calc(36 * var(--u)); top: calc(48 * var(--u)); width: calc(392 * var(--u)); }
+  .lay-rev .hm-shots { inset: 0 0 auto 0; height: calc(330 * 100cqw / var(--ref)); }
+  .lay-rev .hm-shots::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(to bottom, rgba(236, 230, 244, 0), #ece6f4); }
+
+  .lay-rev .hm-copy { left: calc(32 * var(--u)); top: calc(356 * var(--u)); width: calc(400 * var(--u)); align-items: center; text-align: center; }
+  .lay-rev .hm-cta { justify-content: center; }
+}
+
+/* 構圖不隨視窗寬度改變，只等比例縮放；只有三塊小磚在窄螢幕改單欄 */
+@media (max-width: 1068px) {
+  .hm-info { height: auto; min-height: 340px; padding: 40px 28px; }
+  .hm-info .hm-app, .hm-info .hm-ico { margin-bottom: 20px; }
+}
+
+/* 窄螢幕：圖片彼此的排法不變，只改成文字在上、圖片在下上下填滿；每塊只取圖片所在的範圍放大 */
+@media (max-width: 734px) {
+  .hm-bento { grid-template-columns: minmax(0, 1fr); }
+  .hm-bento .w2 { grid-column: auto; }
+  :is(.lay-split, .lay-flip, .lay-fan, .lay-wide, .lay-edge, .lay-rev) { display: flex; flex-direction: column; align-items: center; aspect-ratio: auto; height: auto; padding: 44px 0 0; text-align: center; }
+  :is(.lay-split, .lay-flip, .lay-fan, .lay-wide, .lay-edge, .lay-rev) .hm-copy { position: static; translate: none; width: auto; padding-inline: 20px; align-items: center; text-align: center; --u: 1px; --h: 36; --p: 19; --b: 15; }
+  :is(.lay-split, .lay-flip, .lay-fan, .lay-wide, .lay-edge, .lay-rev) .hm-cta { justify-content: center; }
+  :is(.lay-split, .lay-flip, .lay-fan, .lay-wide, .lay-edge, .lay-rev) .hm-shots { position: relative; inset: auto; align-self: stretch; flex: none; order: 0; height: calc(var(--sh) * 100cqw / var(--ref)); margin-top: 28px; overflow: hidden; }
+  .lay-rev .hm-shots::after { display: none; }
+  .hm-ph { left: calc((var(--x) - var(--xo)) * 100cqw / var(--ref)); top: calc((var(--y) - var(--y0)) * 100cqw / var(--ref)); }
+  :is(.lay-split, .lay-flip) { --y0: 60; --sh: 520; }
+  .lay-split { --xo: 672; --ref: 684; --y0: 20; --sh: 620; }
+  .lay-flip { --xo: 252; --ref: 495; --y0: 90; --sh: 520; }
+  .lay-fan { --xo: 569; --ref: 943; --y0: 110; --sh: 520; }
+  .lay-wide { --y0: 80; --sh: 430; }
+  .hm-peach.lay-wide { --xo: 170; --ref: 601; --y0: 270; --sh: 420; }
+  .hm-sage.lay-wide { --xo: -6; --ref: 613; --y0: 100; --sh: 460; }
+  .lay-edge { --xo: 68; --ref: 465; --y0: 245; --sh: 360; }
+  .lay-rev { --xo: 85; --ref: 295; --y0: 26; --sh: 330; }
+}
+
+.hm-stone { background: #e9e5de; }
+
+/* 不放手機外框的截圖卡片：只取畫面裡的一塊 */
+.hm-card { width: var(--w); aspect-ratio: 1 / var(--hr); overflow: hidden; border-radius: calc(var(--w) * .065); background: #fff; box-shadow: 0 2px 6px rgba(38, 36, 33, .12), 0 18px 48px rgba(38, 36, 33, .2); }
+.hm-card img { display: block; width: 100%; height: auto; margin-top: calc(var(--w) * var(--off) * -1); }
+
+.hm-ph { rotate: var(--rot, 0deg); }

@@ -1,5 +1,5 @@
 // 捲字和校板測試版下載引導（/download/juango/、/download/bango/），用 data-beta-form="bango" 切換；兩邊不同的文字在 APPS。
-// 一次一題，按 Enter 下一題，單選題可以按字母鍵；填完用一次性連結下載 IPA 或 APK，不用到 GitHub。
+// 一次一題，按 Enter 下一題，單選題可按字母鍵；填完用一次性連結下載 IPA 或 APK，無須到 GitHub。
 // 改題目只要改 QUESTIONS；檢查規則在 beta-api.js（Edge Function beta-signup 也照同樣的規則再檢查一次）。
 (() => {
   const root = document.querySelector('[data-beta-form]');
@@ -12,47 +12,47 @@
       name: '捲字', file: 'JuanGo', version: V.version || '', key: 'beta-form-v1', page: '/juango/', privacy: '/privacy/#beta',
       preview: B.preview,
       emailTitle: '之後登入捲字要用的 Email？',
-      emailHint: '我們會把 Pro 開在用這個 Email 登入的帳號，也會寄通知到這裡。請填你等一下要在 App 裡登入的 Email。',
-      emailRule: '填你之後要<b>登入捲字的 Email</b>，我們會把 Pro 開在這個帳號',
-      use: '開 Pro 和聯絡你',
-      doneHint: email => `我們幫你開好 Pro 後，會寄信到 <b>${email}</b>。`,
+      emailHint: '我們會把 Pro 開在用這個 Email 登入的帳號，也會寄通知到這裡。請填您等一下要在 App 裡登入的 Email。',
+      emailRule: '填您之後要<b>登入捲字的 Email</b>，我們會把 Pro 開在這個帳號',
+      use: '開 Pro 和聯絡您',
+      doneHint: email => `我們幫您開好 Pro 後，會寄信到 <b>${email}</b>。`,
     },
     bango: {
       name: '校板', file: 'BanGo', version: '0.1.0', key: 'beta-form-bango-v1', page: '/bango/', privacy: '/privacy/#beta-bango',
       preview: B.preview || !B.bangoReady,
       osNote: 'Android 需要 64 位元（arm64）手機。',
-      emailTitle: '你的聯絡 Email？',
-      emailHint: '方便我們聯絡你。校板目前不用登入就能使用。',
-      emailRule: '填一個<b>聯絡用的 Email</b>，校板本身不用登入',
-      use: '聯絡你',
+      emailTitle: '您的聯絡 Email？',
+      emailHint: '方便我們聯絡您。校板目前無須登入即可使用。',
+      emailRule: '填一個<b>聯絡用的 Email</b>，校板本身無須登入',
+      use: '聯絡您',
       doneHint: () => '安裝步驟在下面。',
     },
   };
   const T = APPS[APP];
-  // 校板後端還沒好：正式網站上不顯示假表單，直接給 GitHub 的下載頁
+  // 校板後端尚未好：正式網站上不顯示假表單，直接給 GitHub 的下載頁
   if (APP === 'bango' && T.preview && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-    root.innerHTML = '<div class="tf__stage"><div class="tf__q"><h2 class="tf__title tf__title--lg">下載表單還沒開放。</h2><p class="tf__hint">目前請到 GitHub 下載校板測試版。</p><div class="tf__act"><a class="btn btn--lg" href="https://github.com/HowWeiChi-app/BanGo/releases">前往下載</a></div></div></div>';
+    root.innerHTML = '<div class="tf__stage"><div class="tf__q"><h2 class="tf__title tf__title--lg">下載表單尚未開放。</h2><p class="tf__hint">目前請到 GitHub 下載校板測試版。</p><div class="tf__act"><a class="btn btn--lg" href="https://github.com/HowWeiChi-app/BanGo/releases">前往下載</a></div></div></div>';
     return;
   }
   const KEY = T.key;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // 從 beta-download 被轉回來時帶 ?link=used|expired|invalid|error；顯示一次後從網址拿掉
-  // 捲字的 iPhone 版走 TestFlight 公開連結，不用填表；表單只給 Android
+  // 捲字的 iPhone 版走 TestFlight 公開連結，無須填表；表單只給 Android
   const TESTFLIGHT = APP === 'juango' ? 'https://testflight.apple.com/join/Wwah5fEA' : '';
-  // 捲字的 Android 版還沒開放：表單照收，但不發 APK 下載連結
+  // 捲字的 Android 版尚未開放：表單照收，但不發 APK 下載連結
   const NOFILE = !!TESTFLIGHT;
   const LINK = new URLSearchParams(location.search).get('link') || '';
   if (LINK) history.replaceState(null, '', location.pathname);
 
   const QUESTIONS = [
     { id: 'welcome', type: 'welcome' },
-    { id: 'source', type: 'choice', title: `你在哪裡知道${T.name}的？`, hint: '選最接近的一個就好。', required: true, options: B.SOURCES },
+    { id: 'source', type: 'choice', title: `您在哪裡知道${T.name}的？`, hint: '選最接近的一個就好。', required: true, options: B.SOURCES },
     { id: 'email', type: 'email', title: T.emailTitle, hint: T.emailHint, required: true,
       validate: v => B.checkEmail(v) },
-    { id: 'nickname', type: 'text', title: '怎麼稱呼你？', hint: `暱稱就好，${B.NAME_MAX} 個字以內。`, required: true, validate: v => B.checkName(v) },
-    { id: 'os', type: 'choice', title: '你用哪一種手機？', hint: `會下載對應的安裝檔。iPhone 需要 iOS ${V.minIos || 26} 以上。${T.osNote || ''}`, required: true, options: B.OS },
-    { id: 'review', type: 'review', title: '確認一下。', hint: '沒問題就按下載，要改的話按「修改」。' },
+    { id: 'nickname', type: 'text', title: '如何稱呼您？', hint: `暱稱就好，${B.NAME_MAX} 個字以內。`, required: true, validate: v => B.checkName(v) },
+    { id: 'os', type: 'choice', title: '您用哪一種手機？', hint: `會下載對應的安裝檔。iPhone 需要 iOS ${V.minIos || 26} 以上。${T.osNote || ''}`, required: true, options: B.OS },
+    { id: 'review', type: 'review', title: '確認一下。', hint: '沒問題就按下載，要改的話點選「修改」。' },
     { id: 'done', type: 'done' },
   ].filter(q => !(TESTFLIGHT && q.id === 'os'));
   const ASK = QUESTIONS.filter(q => !['welcome', 'review', 'done'].includes(q.type));
@@ -67,13 +67,13 @@
   } catch {}
   if (TESTFLIGHT) a.os = 'android';
   if (!a.os) { const g = B.guessOs(); if (g) { a.os = g; a.osGuessed = true; } }
-  // 表單關著的時候 i 是 0（開頭畫面），停在哪一題記在 resume；重新整理後也從開頭畫面按「繼續」接著填
+  // 表單關著的時候 i 是 0（開頭畫面），停在哪一題記在 resume；重新整理後也從開頭畫面點選「繼續」接著填
   if (i > 0) { resume = i; i = 0; }
   const persist = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ a, i: i || resume })); } catch {} };
 
   // ---------------------------------------------------------------- 外框
   root.innerHTML = `<div class="tf__bar" aria-hidden="true"><i></i></div>
-${T.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料只存在這個瀏覽器，不會真的送出。</p>' : ''}
+${T.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料僅儲存在這個瀏覽器，不會真的送出。</p>' : ''}
 <button class="tf__close" type="button" aria-label="關閉表單（答案會保留）">✕</button>
 <div class="tf__stage"></div>
 <input class="tf__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -86,20 +86,20 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料
   // ---------------------------------------------------------------- 安裝說明
   function steps(os) {
     if (APP === 'bango') return os === 'android' ? `<ol class="tf__steps">
-<li>下載完打開 <b>BanGo-${T.version}.apk</b>，依畫面提示允許安裝未知來源的 App。需要 64 位元（arm64）手機。</li>
+<li>下載完開啟 <b>BanGo-${T.version}.apk</b>，依畫面提示允許安裝未知來源的 App。需要 64 位元（arm64）手機。</li>
 <li>如果手機裡出現<b>兩個校板</b>，請移除舊的那個。更早的版本套件 ID 不同，不會被覆蓋。</li>
-<li>打開校板，不用登入就能看公告。</li></ol>` : `<ol class="tf__steps">
+<li>開啟校板，無須登入即可看公告。</li></ol>` : `<ol class="tf__steps">
 <li>下載的 <b>BanGo-${T.version}.ipa</b> 會存在「檔案」App 的「下載項目」。</li>
-<li>用 <a href="https://sideinstaller.net/" target="_blank" rel="noopener">SideInstaller</a> 以自己的 Apple ID 簽名安裝。iOS 27 以上直接在手機上就能裝，iOS 26 要先用電腦做一次配對檔。只從 sideinstaller.net 下載，sideinstaller.com 是假網站。</li>
-<li>打開校板，不用登入就能看公告。免費 Apple ID 每 7 天要重簽一次，資料不會消失。</li></ol>`;
+<li>用 <a href="https://sideinstaller.net/" target="_blank" rel="noopener">SideInstaller</a> 以自己的 Apple ID 簽名安裝。iOS 27 以上直接在手機上即可裝，iOS 26 要先用電腦做一次配對檔。只從 sideinstaller.net 下載，sideinstaller.com 是假網站。</li>
+<li>開啟校板，無須登入即可看公告。免費 Apple ID 每 7 天須重新簽名一次，資料不會消失。</li></ol>`;
     if (os === 'android') return `<ol class="tf__steps">
-<li>下載完打開 <b>JuanGo-${esc(V.version || '')}.apk</b>，依畫面提示允許安裝未知來源的 App。</li>
-<li>手機裡如果有<b>之前任何版本</b>的捲字（包括 0.2.1(13)），要先刪掉再裝，因為這版改用正式版簽名。刪除前先登入讓進度同步，或到「設定 › 備份」匯出。</li>
-<li>打開捲字，用 <b>${esc(a.email)}</b> 登入。</li></ol>`;
+<li>下載完開啟 <b>JuanGo-${esc(V.version || '')}.apk</b>，依畫面提示允許安裝未知來源的 App。</li>
+<li>手機裡如果有<b>之前任何版本</b>的捲字（包括 0.2.1(13)），要先刪除再裝，因為這版改用正式版簽名。刪除前先登入讓進度同步，或到「設定 › 備份」匯出。</li>
+<li>開啟捲字，用 <b>${esc(a.email)}</b> 登入。</li></ol>`;
     return `<ol class="tf__steps">
 <li>下載的 <b>JuanGo-${esc(V.version || '')}.ipa</b> 會存在「檔案」App 的「下載項目」。</li>
-<li>用 <a href="https://sideinstaller.net/" target="_blank" rel="noopener">SideInstaller</a> 以自己的 Apple ID 簽名安裝。iOS 27 以上直接在手機上就能裝，iOS 26 要先用電腦做一次配對檔。只從 sideinstaller.net 下載，sideinstaller.com 是假網站。</li>
-<li>打開捲字，用 <b>${esc(a.email)}</b> 登入。免費 Apple ID 每 7 天要重簽一次，資料不會消失。</li></ol>`;
+<li>用 <a href="https://sideinstaller.net/" target="_blank" rel="noopener">SideInstaller</a> 以自己的 Apple ID 簽名安裝。iOS 27 以上直接在手機上即可裝，iOS 26 要先用電腦做一次配對檔。只從 sideinstaller.net 下載，sideinstaller.com 是假網站。</li>
+<li>開啟捲字，用 <b>${esc(a.email)}</b> 登入。免費 Apple ID 每 7 天須重新簽名一次，資料不會消失。</li></ol>`;
   }
 
   // ---------------------------------------------------------------- 每一題的畫面
@@ -115,28 +115,28 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料
     const n = ASK.indexOf(q) + 1;
     if (q.type === 'welcome') {
       el.setAttribute('aria-label', '下載說明');
-      const why = { used: '這個下載連結已經用過了，每個連結只能下載一次。', expired: '這個下載連結過期了（30 分鐘內有效）。',
-                    invalid: '這不是有效的下載連結，可能是被轉傳或複製錯了。', error: '下載時出了一點問題，連結還可以再用。' }[LINK] || '';
-      const note = why ? `<p class="tf__note" role="status">${why}重新填一次，就能拿到新的下載連結。</p>` : '';
+      const why = { used: '這個下載連結已經用過了，每個連結僅能下載一次。', expired: '這個下載連結過期了（30 分鐘內有效）。',
+                    invalid: '這不是有效的下載連結，可能是被轉傳或複製錯了。', error: '下載時出了一點問題，連結還可再用。' }[LINK] || '';
+      const note = why ? `<p class="tf__note" role="status">${why}重新填一次，即可取得新的下載連結。</p>` : '';
       if (TESTFLIGHT) {
         el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">下載捲字測試版。</h2>
-<ul class="tf__rules"><li><b>iPhone</b>：用 Apple 的 TestFlight 直接加入，不用填表</li>
-<li><b>Android</b>：回答 3 個問題，我們看過後會回信，寄給你封測連結</li></ul>
+<ul class="tf__rules"><li><b>iPhone</b>：用 Apple 的 TestFlight 直接加入，無須填表</li>
+<li><b>Android</b>：回答 3 個問題，我們看過後會回信，寄給您封測連結</li></ul>
 <div class="tf__act"><a class="btn btn--lg" href="${TESTFLIGHT}">iPhone：加入 TestFlight</a><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? 'Android：繼續填寫' : 'Android：申請封測'}</button></div>
-<p class="tf__fine">Android 表單送出的資料只用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
+<p class="tf__fine">Android 表單送出的資料僅用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
         return el;
       }
-      el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">回答 4 個問題就能下載。</h2>
+      el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">回答 4 個問題即可下載。</h2>
 <ul class="tf__rules"><li>大約 <b>30 秒</b>填完</li><li>${T.emailRule}</li>
-<li>填完拿到<b>你專屬的一次性下載連結</b>：iPhone 是 IPA，Android 是 APK</li></ul>
+<li>填完取得<b>您專屬的一次性下載連結</b>：iPhone 是 IPA，Android 是 APK</li></ul>
 <div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始'}</button>${enter}</div>
-<p class="tf__fine">送出的資料只用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
+<p class="tf__fine">送出的資料僅用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
       return el;
     }
     if (q.type === 'done' && NOFILE) {
       el.setAttribute('aria-label', '已送出');
       el.innerHTML = `<div class="tf__check" aria-hidden="true">✓</div><h2 class="tf__title tf__title--lg" tabindex="-1">${esc(a.nickname)}，申請收到了。</h2>
-<p class="tf__hint">我們會回信到 <b>${esc(a.email)}</b>，把封測連結寄給你。</p>
+<p class="tf__hint">我們會回信到 <b>${esc(a.email)}</b>，把封測連結寄給您。</p>
 <p class="tf__fine"><button class="tlink tlink--sm" type="button" data-restart>用另一個 Email 再填一次</button>・<a href="${T.page}">回到${T.name}介紹</a></p>`;
       return el;
     }
@@ -144,10 +144,10 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料
       const file = a.os === 'android' ? 'APK' : 'IPA';
       el.setAttribute('aria-label', '開始下載');
       const action = used
-        ? `<p class="tf__note">這個下載連結已經用過了（每個連結只能下載一次）。沒有下載成功的話，按下面拿一個新的。</p>
+        ? `<p class="tf__note">這個下載連結已經用過了（每個連結僅能下載一次）。沒有下載成功的話，按下面拿一個新的。</p>
 <div class="tf__act"><button class="btn btn--lg" type="button" data-again>拿新的下載連結</button></div>`
         : `<div class="tf__act"><button class="btn btn--lg" type="button" data-dl>${T.preview ? `模擬下載 ${file}` : `下載 ${file}`}</button><span class="tf__enter">沒有自動開始的話按這裡</span></div>
-<p class="tf__fine">這是你專屬的一次性連結，只能下載一次，30 分鐘內有效，轉傳給別人也不能用。</p>`;
+<p class="tf__fine">這是您專屬的一次性連結，僅能下載一次，30 分鐘內有效，轉傳給別人也不能用。</p>`;
       el.innerHTML = `<div class="tf__check" aria-hidden="true">↓</div><h2 class="tf__title tf__title--lg" tabindex="-1">${esc(a.nickname)}，開始下載了。</h2>
 <p class="tf__hint">${T.doneHint(esc(a.email))}</p>
 ${T.preview ? '<p class="tf__preview">預覽模式：不會真的下載。正式版會轉到 Supabase 私人空間 60 秒有效的下載網址。</p>' : ''}
@@ -167,7 +167,7 @@ ${action}<p class="tf__err" id="tf-e-done" role="alert" hidden></p>
         aria-labelledby="tf-t-${q.id}" aria-describedby="tf-h-${q.id} tf-e-${q.id}" value="${esc(a[q.id])}">${err}
 <div class="tf__act"><button class="btn tf__ok" type="button" data-next>確定</button>${enter}</div>`;
     } else if (q.type === 'choice') {
-      const guessed = q.id === 'os' && a.osGuessed ? '<p class="tf__keys tf__keys--show">已經從你的瀏覽器幫你選好了，不對的話可以改。</p>' : '';
+      const guessed = q.id === 'os' && a.osGuessed ? '<p class="tf__keys tf__keys--show">已經從您的瀏覽器幫您選好了，不對的話可改。</p>' : '';
       field = `<div class="tf__opts${q.options.length > 4 ? ' tf__opts--many' : ''}" role="radiogroup" aria-labelledby="tf-t-${q.id}">${q.options.map(([v, t], k) =>
         `<button class="tf__opt" type="button" role="radio" aria-checked="${a[q.id] === v}" data-value="${v}"><kbd>${String.fromCharCode(65 + k)}</kbd>${t}</button>`).join('')}</div>${err}
 ${guessed}<p class="tf__keys" aria-hidden="true">按 ${q.options.map((_, k) => String.fromCharCode(65 + k)).join('、')} 選擇</p>
@@ -327,7 +327,7 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
     root.style.setProperty('--vvh', `${vv ? vv.height : innerHeight}px`);
     root.style.setProperty('--vvt', `${vv ? vv.offsetTop : 0}px`);
   }
-  // 整頁式：按「開始」後不管手機或電腦都蓋滿整個畫面，一次一題；按 ✕ 或 Esc 收起，答案會保留
+  // 整頁式：點選「開始」後不管手機或電腦都蓋滿整個畫面，一次一題；按 ✕ 或 Esc 收起，答案會保留
   function full(on) {
     const want = !!on;
     root.classList.toggle('tf--full', want);
@@ -335,7 +335,7 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
     if (want) fit();
   }
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
-  // ✕：關掉表單，回到開頭畫面（答案和停在哪一題都留著，按「繼續」接著填）。填完的畫面只退出全螢幕
+  // ✕：關掉表單，回到開頭畫面（答案和停在哪一題都留著，點選「繼續」接著填）。填完的畫面只退出全螢幕
   function close() {
     full(false);
     if (i > 0 && QUESTIONS[i].type !== 'done') { resume = i; editing = false; go(0); }
@@ -395,7 +395,7 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
     }
     if (ev.key === 'Escape' && root.classList.contains('tf--full')) close();
   });
-  // 剛載入、焦點還在 body 時按 Enter 也能開始
+  // 剛載入、焦點還在 body 時按 Enter 亦可開始
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Enter' && ev.target === document.body && QUESTIONS[i].type === 'welcome') { ev.preventDefault(); start(); }
   });
