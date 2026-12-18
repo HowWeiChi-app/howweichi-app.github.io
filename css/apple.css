@@ -346,7 +346,7 @@ html body.pg-juango[class] .heroband h1::after { background: var(--brand); }
 .ax-hero > :not(.ax-shots) { margin-left: max(6.25%, calc((100% - 1080px) / 2)) !important; margin-right: 6.25% !important; padding-inline: 0 !important; }
 .ax-hero img.ax-icon { margin-bottom: 20px; }
 .ax-hero .ax-cta { justify-content: flex-start; }
-.ax-hero h1::after { content: ""; display: inline-block; width: .17em; height: .17em; margin-left: .1em; background: var(--brand); animation: axblink 1.1s steps(1) infinite; }
+.ax-hero h1::after { content: ""; display: inline-block; width: .17em; height: .17em; margin-left: .1em; background: var(--brand); }
 @keyframes axblink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ax-hero h1::after { animation: none; } }
 
@@ -439,3 +439,21 @@ html body .gnav { overflow-x: clip; }
   .hm-newslist a { grid-template-columns: minmax(0, 1fr); }
   .hm-newslist a small, .hm-newslist a b, .hm-newslist a em, .hm-newslist a time { grid-column: 1; grid-row: auto; }
 }
+
+/* 試背字卡：沿用 App 單字卡的排版（等級與詞性標籤、單字、音標、字義、例句區塊） */
+.ax-card { height: 420px; width: min(440px, 100%); }
+.ax-card__f { align-items: flex-start; justify-content: flex-start; gap: 10px; padding: 26px 26px 22px; text-align: left; background: #f6e3e7; color: #1d1d1f; border: 2px solid #2a1418; border-radius: 30px; }
+.ax-card__f--b { background: #f6e3e7; color: #1d1d1f; }
+.ax-card__chips { display: flex; gap: 8px; }
+.ax-card__chips b { padding: 4px 11px; border-radius: 999px; background: #a3162e; color: #fff; font: 600 13px/1.2 var(--font-text); }
+.ax-card__chips b + b { background: #e9c3ca; color: #5b1a26; }
+.ax-card__f b.ax-card__w { margin-top: 14px; font: 700 clamp(44px, 9vw, 58px)/1.05 var(--font-display); letter-spacing: -.01em; }
+.ax-card__f--b b.ax-card__w { font-size: clamp(36px, 7vw, 46px); margin-top: 6px; }
+.ax-card__ipa { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; color: #6d3b45; opacity: 1; }
+.ax-card__spk { width: 18px; height: 18px; fill: #a3162e; }
+.ax-card__hint { margin-top: auto; font-size: 14px; color: #8a5a63; opacity: 1; }
+.ax-card__zh { margin-top: 6px; font: 600 22px/1.3 var(--font-display); opacity: 1; }
+.ax-card__ex { display: block; margin-top: 8px; padding: 10px 14px; border-left: 4px solid #a3162e; border-radius: 6px; background: rgba(163, 22, 46, .08); font-size: 15px; line-height: 1.5; opacity: 1; }
+.ax-card__ex i { display: block; font-style: normal; font-size: 15px; }
+.ax-card__ex i u { color: #a3162e; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+.ax-card__ex em { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: #6d3b45; }

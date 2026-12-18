@@ -38,12 +38,19 @@
     const q = s => box.querySelector(s);
     let i = 0, known = 0;
     const end = q('.ax-try__end');
+    const hl = (el, text, word) => {
+      el.textContent = '';
+      const m = new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*', 'i').exec(text);
+      if (!m) { el.textContent = text; return; }
+      el.append(text.slice(0, m.index));
+      const u = document.createElement('u'); u.textContent = m[0]; el.append(u, text.slice(m.index + m[0].length));
+    };
     const show = () => {
       const w = words[i];
-      q('[data-w]').textContent = w[0];
-      q('[data-pos]').textContent = w[1];
+      [['[data-w]', w[0]], ['[data-w2]', w[0]], ['[data-pos]', w[1]], ['[data-pos2]', w[1]], ['[data-lv]', '第 ' + w[5] + ' 級'], ['[data-lv2]', '第 ' + w[5] + ' 級'], ['[data-ipa]', '/' + w[6] + '/'], ['[data-ipa2]', '/' + w[6] + '/']]
+        .forEach(([k, v]) => { const el = q(k); if (el) el.textContent = v; });
       q('[data-zh]').textContent = w[2];
-      q('[data-ex]').textContent = w[3];
+      hl(q('[data-ex]'), w[3], w[0]);
       q('[data-exzh]').textContent = w[4] || '';
       q('.ax-try__count').textContent = (i + 1) + ' / ' + words.length;
       card.setAttribute('aria-pressed', 'false');
@@ -185,4 +192,16 @@
   addEventListener('hashchange', route);
   addEventListener('keydown', e => { if (e.key === 'Escape' && box) { history.pushState(null, '', location.pathname + location.search); close(); document.title = baseTitle; } });
   route();
+})();
+
+// 下載連結依裝置導向：iPhone／iPad 直接前往 TestFlight 跳轉頁，Android 直接開啟申請表單
+(() => {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  if (!ios && !android) return;
+  document.querySelectorAll('a[href="/download/juango/"]').forEach(a => {
+    if (/Android|iPhone/.test(a.textContent)) return;
+    a.setAttribute('href', ios ? '/juango/go/' : '/download/juango/#get');
+  });
 })();
