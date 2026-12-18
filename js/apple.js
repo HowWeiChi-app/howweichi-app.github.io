@@ -7,18 +7,48 @@
   document.querySelectorAll('.ax-story').forEach(story => {
     const steps = [...story.querySelectorAll('.ax-step')];
     const shots = [...story.querySelectorAll('.ax-stick .device')];
-    const pick = () => {
+    // 換畫面：和「外觀」預覽同一做法。新圖解碼好才疊上去淡入，淡完再移除舊圖
+    const urls = shots.map(d => d.querySelector('img').getAttribute('src'));
+    let shot = shots[0] && shots[0].querySelector('img'), want = urls[0];
+    const swap = i => {
+      const url = urls[i];
+      if (!shot || url === want) return;
+      want = url;
+      const next = shot.cloneNode();
+      next.style.opacity = 0;
+      next.src = url;
+      next.decode().catch(() => {}).then(() => {
+        if (want !== url) { return; }
+        shot.after(next);
+        next.getBoundingClientRect();
+        next.style.opacity = 1;
+        shot = next;
+        setTimeout(() => { while (next.previousElementSibling && next.previousElementSibling.tagName === 'IMG') next.previousElementSibling.remove(); }, 450);
+      });
+    };
+    // 載入時版面還沒穩定，若此時就開吸附會把頁面拉到說明區；等使用者真的捲動或按鍵後才啟用
+    let armed = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(n => addEventListener(n, () => { armed = true; pick(); }, { once: true, passive: true }));
+    let cur = -1, tick = false;
+    const run = () => {
+      tick = false;
       let best = 0, d = Infinity;
+      const mid = innerHeight / 2;
       steps.forEach((s, i) => {
-        const r = s.getBoundingClientRect(), k = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+        const r = s.getBoundingClientRect(), k = Math.abs(r.top + r.height / 2 - mid);
         if (k < d) { d = k; best = i; }
       });
+      const f = steps[0].getBoundingClientRect(), l = steps[steps.length - 1].getBoundingClientRect();
+      root.classList.toggle('ax-snap', armed && f.top + f.height / 2 <= mid + 1 && l.top + l.height / 2 >= mid - 1);
+      if (best === cur) return;
+      cur = best;
       steps.forEach((s, i) => s.classList.toggle('is-on', i === best));
-      shots.forEach((s, i) => s.classList.toggle('is-on', i === best));
+      swap(best);
     };
+    const pick = () => { if (!tick) { tick = true; requestAnimationFrame(run); } };
     addEventListener('scroll', pick, { passive: true });
     addEventListener('resize', pick);
-    pick();
+    run();
   });
 
   const walls = [...document.querySelectorAll('.ax-wall')];
@@ -75,15 +105,6 @@
     show();
   });
 
-  if (!still && 'IntersectionObserver' in window && !(window.CSS && CSS.supports('animation-timeline: view()'))) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.ax-tile, .ax-try > *, .ax-wall h2, .ax-wall p, .sec .shead, .ax-feat__txt, .ax-feat .device, .ax-grid4 > div, .sec .panel').forEach(el => {
-      if (el.getBoundingClientRect().top < innerHeight) return;
-      el.classList.add('ax-in'); io.observe(el);
-    });
-  }
 })();
 (() => {
   document.querySelectorAll('.ax-demo input[type=checkbox]').forEach(c => {

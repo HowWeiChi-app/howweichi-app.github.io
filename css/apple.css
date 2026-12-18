@@ -200,8 +200,9 @@ html body[class] main .ax-wine :is(.ax-grid4 > div, .step) { background: rgba(25
 .ax-step p.ax-sub { margin-top: 22px; max-width: 500px; color: var(--ink-80); font-size: 20px; line-height: 1.6; }
 .ax-step .device { display: none !important; }
 .ax-stick { position: sticky; top: max(70px, calc(50svh - 330px)); align-self: start; height: 670px; margin: 9svh 0; }
-.ax-stick .device { position: absolute !important; left: 0; top: 0; --w: 310px !important; transition: opacity .5s ease, transform .6s cubic-bezier(.22,.8,.24,1); }
-.ax-stick .device:not(.is-on) { opacity: 0; transform: translateY(28px) scale(.97); }
+.ax-stick .device { position: absolute !important; left: 0; top: 0; --w: 310px !important; }
+.ax-stick .device:not(:first-child) { display: none !important; }
+.ax-stick .device > img { border-radius: 0 !important; transition: opacity .4s ease; }
 ul.ax-list { display: grid; margin-top: 28px; max-width: 460px; list-style: none; }
 ul.ax-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hairline); font-size: 16px; }
 ul.ax-list li span { color: var(--gray); text-align: right; }
@@ -255,7 +256,7 @@ html body[class] main .ax-tile.ax-rose2 { background: #a13d4a; color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .ax-js .ax-in { opacity: 1; translate: none; transition: none; }
   .ax-wall__col { translate: none; }
-  .ax-card__in, .ax-stick .device, .ax-step { transition: none; }
+  .ax-card__in, .ax-stick .device > img, .ax-step { transition: none; }
 }
 
 /* App 色：校板藍灰、零記玫瑰紅 */
@@ -343,7 +344,7 @@ html body .nr-note a { color: var(--link) !important; }
 html body[class] .heroband h1::after, html body .heroband h1::after { background: #a3162e; }
 html body.pg-juango[class] .heroband h1::after { background: var(--brand); }
 .ax-hero { text-align: left; }
-.ax-hero > :not(.ax-shots) { margin-left: max(6.25%, calc((100% - 1080px) / 2)) !important; margin-right: 6.25% !important; padding-inline: 0 !important; }
+.ax-hero > :not(.ax-shots):not(.ax-fx__cv):not(.ax-fx__btn) { margin-left: max(6.25%, calc((100% - 1080px) / 2)) !important; margin-right: 6.25% !important; padding-inline: 0 !important; }
 .ax-hero img.ax-icon { margin-bottom: 20px; }
 .ax-hero .ax-cta { justify-content: flex-start; }
 .ax-hero h1::after { content: ""; display: inline-block; width: .17em; height: .17em; margin-left: .1em; background: var(--brand); }
@@ -373,14 +374,8 @@ html body.pg-home main > .ax-tiles:first-child, html body.pg-home .gnav + main >
 html body.pg-home .hm-sr + .ax-tiles { padding-top: 0; }
 
 /* 區塊轉場：隨捲動進場（CSS 驅動，不依賴 JS，載入慢時也不會突然出現） */
-@keyframes axrise { from { opacity: 0; translate: 0 56px; scale: .965; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes axrise { from { opacity: 0; translate: 0 56px; } to { opacity: 1; translate: 0 0; } }
 @keyframes axfade { from { opacity: 0; } to { opacity: 1; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html body main :is(.sec > .wrap, .ax-feat__in, .ax-tile > *, .ax-wall > div:not(.ax-wall__imgs), .ax-try, .ax-links > *) { animation: axrise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    html body main .ax-wall__imgs { animation: axfade linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  }
-}
 /* 圖片載入前先顯示底色，避免突然蹦出 */
 
 .ax-wall__col .ax-wall__ph img { background: #1c0a10; }
@@ -458,3 +453,43 @@ html body .gnav { overflow-x: clip; }
 .ax-card__ex i u { color: #a3162e; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
 .ax-card__ex em { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: #6d3b45; }
 html body .ax-hero h1::after { animation: none; opacity: 1; }
+
+/* 捲字頁首視覺（WebGL 光環）：內容於字樣聚焦後淡入；未啟用時完全不影響 */
+.ax-fx__cv { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+.ax-hero { position: relative; }
+.ax-hero--fx > :not(.ax-fx__cv):not(.ax-fx__btn) { position: relative; z-index: 1; }
+html.ax-fx .ax-hero > :not(.ax-fx__cv):not(.ax-fx__btn):not(h1) { animation: axrise .9s cubic-bezier(.22,.8,.24,1) 1.5s both; }
+html.ax-fx .ax-hero > h1 { transform-origin: 0 50%; animation: axfocus 2s cubic-bezier(.16,.8,.24,1) .15s both; }
+html.ax-fx .ax-hero > .ax-shots { animation-delay: 1.9s; }
+.ax-fx__btn { position: absolute; z-index: 3; right: 20px; bottom: 20px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; cursor: pointer; display: grid; place-items: center; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ax-fx__btn svg { width: 16px; height: 16px; fill: currentColor; }
+.ax-fx__btn .pl, .ax-fx__btn.is-paused .pa { display: none; }
+.ax-fx__btn.is-paused .pl { display: block; }
+.ax-fx__btn:hover { background: rgba(0,0,0,.65); }
+@media (prefers-reduced-motion: reduce) { html.ax-fx .ax-hero > * { animation: none; } }
+
+/* 標題原位聚焦：由橫向拉絲、帶色偏殘影，收斂到最終位置後定住 */
+@keyframes axfocus {
+  0% { opacity: 0; filter: blur(16px); transform: scaleX(1.28); text-shadow: -30px 0 0 rgba(70, 120, 255, .55), 30px 0 0 rgba(255, 210, 60, .55); }
+  35% { opacity: 1; }
+  100% { opacity: 1; filter: blur(0); transform: none; text-shadow: 0 2px 26px rgba(70, 0, 14, .4); }
+}
+@media (prefers-reduced-motion: reduce) { html.ax-fx .ax-hero > h1 { animation: none; } }
+html body .ax-hero h1::after { content: none; }
+html.ax-fx .ax-hero .ax-sub, html.ax-fx .ax-hero .ax-name, html.ax-fx .ax-hero small { text-shadow: 0 1px 18px rgba(70, 0, 14, .45); }
+
+/* 捲動說明區：只在第一段到最後一段之間，停在兩段中間時一定會靠到最近的一段（桌機） */
+@media (min-width: 735px) {
+  html.ax-snap { scroll-snap-type: y mandatory; }
+  .ax-story .ax-step { scroll-snap-align: center; }
+}
+
+/* 捲過頁尾時露出的底色為鳳凰紅（不用 fixed 背景，Safari 捲動時會整頁重畫而變卡） */
+html { background-color: #a3162e; }
+
+/* 電腦版：每個區塊至少撐滿一個螢幕高度（扣掉導覽列），內容置中 */
+@media (min-width: 735px) {
+  .ax-step { min-height: calc(100svh - 44px); }
+  .ax-feat, .ax-try, .ax-tile--full { min-height: calc(100svh - 44px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .ax-try, .ax-tile--full { align-items: center; }
+}
