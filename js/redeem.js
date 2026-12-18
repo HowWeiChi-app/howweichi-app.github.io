@@ -15,7 +15,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ig = `Instagram 私訊 <a href="${esc(C.instagram)}">@howweichi.co</a>`;
   const contact = C.contactEmail ? `Email <a href="mailto:${esc(C.contactEmail)}">${esc(C.contactEmail)}</a> 或 ${ig}` : ig;
-  const preview = P.api.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，代碼是假的。測試連結：?t=demo、?t=expired、?t=redeemed、?t=soldout。</p>' : '';
+  const preview = P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，代碼是假的。測試連結：?t=demo、?t=expired、?t=redeemed、?t=soldout。</p>' : '';
 
   function storeUrl(p, code, a) {
     if (p === 'android') return `https://play.google.com/redeem?code=${encodeURIComponent(code)}`;
@@ -34,17 +34,17 @@
     const extra = code === 'sold_out' || code === 'network' || code === 'invalid'
       ? `<p>請用 ${contact} 告訴我們，我們會另外處理。</p>` : code === 'expired'
       ? `<p>啟用連結在寄出後 30 天內有效。如果還沒兌換，請用 ${contact} 聯絡我們。</p>` : code === 'redeemed'
-      ? '<p>兌換成功的話，打開 App 的 設定 › Pro 就能看到。換手機時登入同一個帳號就好。</p>' : '';
+      ? '<p>兌換成功後，可於 App 的 設定 › Pro 查看。更換手機時，登入同一個帳號即可。</p>' : '';
     lead.textContent = '';
     set(`<div class="rd__err" role="alert"><h2>${esc(msg || P.MESSAGES[code] || '出了一點問題。')}</h2>${extra}</div>`);
   }
 
   function fresh() {
     lead.innerHTML = `這是 <b>${esc(APPS[app])} Pro</b> 的免費一年。兌換前先在 App 裡登入，這樣換手機也不會不見。`;
-    set(`<h2 class="rd__h">你用哪一種手機？</h2>${seg()}
+    set(`<h2 class="rd__h">您使用哪一種手機？</h2>${seg()}
 <p class="rd__err-inline" role="alert" hidden></p>
 <button class="btn btn--lg" type="button" data-claim ${platform ? '' : 'disabled'}>啟用免費一年</button>
-<p class="note">一個連結只能拿一組代碼，請選你要用的那支手機。</p>`, '.seg button[aria-pressed=true], .seg button');
+<p class="note">每個連結僅能領取一組代碼，請選擇您要使用的手機。</p>`, '.seg button[aria-pressed=true], .seg button');
   }
 
   function issued(r, auto) {
@@ -52,10 +52,10 @@
     const url = storeUrl(r.platform, r.code, app);
     const store = r.platform === 'ios' ? 'App Store' : 'Google Play';
     lead.innerHTML = `<b>${esc(APPS[app])} Pro</b> 免費一年的兌換碼（${OS[r.platform] || ''}）。`;
-    set(`<h2 class="rd__h">${r.already ? '這是你之前拿到的代碼。' : '拿到了！'}</h2>
+    set(`<h2 class="rd__h">${r.already ? '這是您先前領取的代碼。' : '拿到了！'}</h2>
 <div class="rd__code"><code id="rd-code">${esc(r.code)}</code><button class="btn" type="button" data-copy>複製</button></div>
 ${url ? `<a class="btn btn--lg" href="${esc(url)}" data-store>前往 ${store} 兌換</a>` : `<p>打開 ${store} 的兌換頁，貼上這組代碼。</p>`}
-<ol class="rd__steps"><li>兌換前先在 App 裡登入，這樣捲字就能用，換手機也不會不見。</li>
+<ol class="rd__steps"><li>兌換前請先於 App 內登入，更換手機後仍可繼續使用。</li>
 <li>也可以在 App 的 設定 › Pro › 有兌換碼？ 輸入這組代碼。</li>
 <li>${r.platform === 'ios' ? 'iPhone 的代碼只能在 App Store 兌換' : 'Android 的代碼只能在 Google Play 兌換'}，一個連結只能拿一組。</li></ol>`, auto && url ? '[data-store]' : 'h2');
     if (auto && url && r.platform === guess) setTimeout(() => { location.href = url; }, 1500);
@@ -94,7 +94,7 @@ ${url ? `<a class="btn btn--lg" href="${esc(url)}" data-store>前往 ${store} �
 
   if (!/^[\w-]{4,128}$/.test(token)) {
     lead.textContent = '';
-    set(`<div class="rd__err"><h2>這個頁面要從活動信件的連結打開。</h2><p>還沒申請的話，先看看<a href="../free-year/">發一篇文，免費用一年</a>。</p></div>`);
+    set(`<div class="rd__err"><h2>此頁面須由活動信件中的連結開啟。</h2><p>尚未申請者，請先參閱<a href="../free-year/">發一篇文，免費用一年</a>。</p></div>`);
     return;
   }
   set('<p class="rd__wait">讀取中…</p>', 'p');

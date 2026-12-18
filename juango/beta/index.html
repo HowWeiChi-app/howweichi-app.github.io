@@ -2,13 +2,14 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>捲字 JuanGo Beta：最新測試版</title>
-<meta name="description" content="「捲字 JuanGo」內建 10,400+ 個單字與例句，以間隔複習排定每日練習的單字。iPhone 與 Android 測試版皆可下載。">
+<meta name="description" content="「捲字 JuanGo」內建 10,400+ 個單字與例句，以間隔複習排定每日練習的單字。iPhone 可透過 TestFlight 安裝，Android 可申請封測。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HowWeiChi">
 <meta property="og:title" content="捲字 JuanGo Beta：最新測試版">
-<meta property="og:description" content="「捲字 JuanGo」內建 10,400+ 個單字與例句，以間隔複習排定每日練習的單字。iPhone 與 Android 測試版皆可下載。">
+<meta property="og:description" content="「捲字 JuanGo」內建 10,400+ 個單字與例句，以間隔複習排定每日練習的單字。iPhone 可透過 TestFlight 安裝，Android 可申請封測。">
 <meta property="og:url" content="https://howweichi.me/juango/beta/">
 <meta property="og:image" content="https://howweichi.me/img/og/juango.png?v=2d24736b3f">
 <meta property="og:image:width" content="2400">
@@ -16,13 +17,14 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://howweichi.me/juango/beta/">
-<meta name="theme-color" content="#262421">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <link rel="icon" href="../../favicon.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../css/site.css?v=b8f3431606">
 <link rel="stylesheet" href="../../css/scenes.css?v=bf1d620781">
-<link rel="stylesheet" href="../../css/juango.css?v=416498ee79">
+<link rel="stylesheet" href="../../css/juango.css?v=17fb3fd5f9">
 <script src="../../js/site.js?v=1d056808ef" defer></script>
+<link rel="stylesheet" href="../../css/apple.css?v=239aec5628">
 </head>
 <body class="pg-juango">
 <a class="skip" href="#main">跳到內容</a>
@@ -32,12 +34,12 @@
   <details class="gnav__menu"><summary aria-label="選單" aria-expanded="false"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary>
     <nav class="gnav__sheet" aria-label="手機選單"><a href="../../juango/" aria-current=page>捲字 JuanGo</a><a href="../../pro/">Pro</a><a href="../../news/">最新消息</a><a href="/about/">關於我們</a><a href="https://www.instagram.com/howweichi.co">Instagram</a></nav></details>
 </div></header>
-<nav class="subnav" aria-label="捲字 Beta 頁面"><div class="subnav__in"><a class="subnav__name" href="#main">捲字 Beta</a><a class="subnav__link" href="#new">新功能</a><a class="subnav__link" href="#install">安裝</a><a class="subnav__link" href="#faq">常見問題</a><a class="btn" href="/download/juango/">下載</a><a class="btn btn--alt" href="../">正式版</a></div></nav>
+<nav class="subnav" aria-label="捲字 Beta 頁面"><div class="subnav__in"><a class="subnav__name" href="#main">捲字 Beta</a><a class="subnav__link" href="#new">新功能</a><a class="subnav__link" href="#install">安裝</a><a class="subnav__link" href="#faq">常見問題</a><a class="btn" href="/download/juango/">下載</a><a class="btn btn--alt" href="../">捲字介紹</a></div></nav>
 <main id="main">
-<div class="heroband"><section class="wrap hero"><div><img class="hero__icon" src="../../img/juango-400.webp" alt="" width="80" height="80"><h1>捲字 Beta</h1></div><p class="hero__copy">最新測試版 1.1.0(7)<br>iPhone 用 TestFlight<br>Android 申請封測</p></section></div>
-<section class="sec" id="new"><div class="wrap"><h2 class="shead"><b>新功能。</b>1.1.0(7) 多了什麼。</h2><div class="newgrid newgrid--text"><article class="gcard kcard t-ink kcard--lead"><div class="gcard__txt"><p class="kicker">新遊戲</p><h3>字庫戰爭</h3><h2>背過的字<br>拿來打仗</h2><p class="kcopy">由首頁的單字遊戲區進入。教學關引導您上手，可將裝備拖進三格搭配、湊出羈絆，並設有排行榜。</p></div></article><div class="newpair"><article class="gcard kcard t-red"><div class="gcard__txt"><p class="kicker">iPhone 與 Android</p><h3>進度同步</h3><h2>進行到一半<br>更換手機仍可接續</h2><p class="kcopy">通關進度、圖鑑與進行中的局，皆會同步。</p></div></article><article class="gcard kcard t-yellow"><div class="gcard__txt"><p class="kicker">主打</p><h3>單字對戰</h3><h2>對手變多<br>配得更準</h2><p class="kcopy">電腦對手增加，並依您的段位出題。</p></div></article></div><div class="newpair"><article class="gcard kcard t-butter"><div class="gcard__txt"><p class="kicker">離線模式</p><h3>無須網路亦可練習</h3><h2>沒訊號<br>照樣開局</h2><p class="kcopy">單字對戰與字庫戰爭練習可離線進行，難度可自行選擇。</p></div></article><article class="gcard kcard t-blush"><div class="gcard__txt"><p class="kicker">例句</p><h3>例句重寫</h3><h2>換一句<br>不再重複</h2><p class="kcopy">內建例句依字級重新產生，「換一句」會避開已看過的句子。</p></div></article></div></div><div class="links" style="margin-top:48px"><a class="tlink" href="../../news/juango-1-0-0-testflight/">查看 TestFlight 上線的消息 <span aria-hidden="true">›</span></a></div></div></section>
+<div class="heroband"><section class="wrap hero"><div><img class="hero__icon" src="../../img/juango-400.webp" alt="" width="80" height="80"><h1>捲字 Beta</h1></div><p class="hero__copy">iPhone 最新測試版 1.1.0(11)<br>iPhone 使用 TestFlight<br>Android 申請封測</p></section></div>
+<section class="sec" id="new"><div class="wrap"><h2 class="shead"><b>新功能。</b>1.1.0 測試版新增功能。</h2><div class="newgrid newgrid--text"><article class="gcard kcard t-ink kcard--lead"><div class="gcard__txt"><p class="kicker">新遊戲</p><h3>字庫戰爭</h3><h2>背過的字<br>組成隊伍</h2><p class="kcopy">由首頁的單字遊戲區進入，須登入。教學關引導您上手，可將裝備拖進三格搭配、湊出羈絆，並設有排行榜。</p></div></article><div class="newpair"><article class="gcard kcard t-red"><div class="gcard__txt"><p class="kicker">1.1.0(11)・iPhone</p><h3>片語</h3><h2>新增 528 個<br>可查詢的片語</h2><p class="kcopy">過去式、中間夾字的寫法亦可查詢，例如 took place、threw it away。</p></div></article><article class="gcard kcard t-yellow"><div class="gcard__txt"><p class="kicker">1.1.0(11)・iPhone</p><h3>例句</h3><h2>每個字<br>兩句例句</h2><p class="kcopy">原本只有一句的單字皆已補上第二句，點選「換一句」即可查看。</p></div></article></div><div class="newpair"><article class="gcard kcard t-butter"><div class="gcard__txt"><p class="kicker">iPhone 與 Android</p><h3>進度同步</h3><h2>進行到一半<br>更換手機仍可接續</h2><p class="kcopy">字庫戰爭的通關進度、圖鑑與進行中的局，皆會同步。</p></div></article><article class="gcard kcard t-blush"><div class="gcard__txt"><p class="kicker">iPhone 與 Android</p><h3>離線模式</h3><h2>離線時<br>亦可練習</h2><p class="kcopy">單字對戰與字庫戰爭練習可離線進行，難度可自行選擇。</p></div></article></div></div><div class="links" style="margin-top:48px"><a class="tlink" href="../../news/juango-1-1-0-11/">查看 1.1.0(11) 的更新內容 <span aria-hidden="true">›</span></a></div></div></section>
 <section class="sec sec--tint" id="install"><div class="wrap"><h2 class="shead"><b>安裝。</b>加入測試版。</h2>
-<p class="note">1.1.0(7) 為目前的測試版，尚未上架 App Store 與 Google Play。</p><div class="steps">
+<p class="note">目前提供 1.1.0 測試版，尚未上架 App Store 與 Google Play。</p><div class="steps">
 <div class="step"><h3>下載</h3><p>請按下方按鈕。iPhone 可直接加入 TestFlight；Android 須回答 3 個問題申請封測，我們將回信寄送封測連結。</p></div>
 <div class="step"><h3>iPhone</h3><p>需 iOS 26 以上。請先安裝 Apple 的 TestFlight，再開啟<a href="https://testflight.apple.com/join/Wwah5fEA">邀請連結</a>安裝捲字。</p></div>
 <div class="step"><h3>Android</h3><p>收到封測連結後，請依信中的步驟安裝。自 0.2.1(14) 起，Android 版改用正式版簽名，安裝過先前任何版本的手機，均須先刪除 App 後再安裝。刪除前請先登入以同步進度，或至「設定 › 備份」匯出。</p></div></div>
@@ -46,7 +48,7 @@
 </main>
 <footer class="foot"><div class="foot__in">
   <div class="foot__cols">
-    <div><h2>作品</h2><ul><li><a href="../../juango/">捲字 JuanGo</a></li><li></li><li></li><li><a href="../../pro/">Pro 方案</a></li></ul></div>
+    <div><h2>作品</h2><ul><li><a href="../../juango/">捲字 JuanGo</a></li><li><a href="../../pro/">Pro 方案</a></li></ul></div>
     <div><h2>下載</h2><ul><li><a href="/download/juango/">捲字測試版</a></li></ul></div>
     <div><h2>原始碼</h2><ul><li><a href="https://github.com/HowWeiChi-app/JuanGo">捲字 JuanGo</a></li></ul></div>
     <div><h2>追蹤</h2><ul><li><a href="https://www.instagram.com/howweichi.co">Instagram</a></li><li><a href="/about/">關於我們</a></li></ul></div>

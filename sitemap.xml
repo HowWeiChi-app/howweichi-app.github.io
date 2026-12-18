@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://howweichi.me/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://howweichi.me/about/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://howweichi.me/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://howweichi.me/about/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://howweichi.me/contact/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://howweichi.me/download/juango/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://howweichi.me/free-year/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://howweichi.me/juango/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://howweichi.me/juango/beta/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://howweichi.me/news/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://howweichi.me/free-year/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://howweichi.me/juango/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://howweichi.me/juango/beta/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://howweichi.me/news/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-1-0-0-testflight/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-0-1-0/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-0-2-0/</loc><lastmod>2026-11-29</lastmod></url>
@@ -18,12 +18,12 @@
   <url><loc>https://howweichi.me/news/juango-in-app-update/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-stay-signed-in/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://howweichi.me/news/support-and-policies/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://howweichi.me/privacy/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://howweichi.me/pro/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://howweichi.me/promo-terms/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://howweichi.me/privacy/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://howweichi.me/pro/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://howweichi.me/promo-terms/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://howweichi.me/sources/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://howweichi.me/support/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://howweichi.me/terms/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://howweichi.me/support/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://howweichi.me/terms/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-android-closed-test/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-1-1-0-beta/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-0-2-2/</loc><lastmod>2026-11-29</lastmod></url>
@@ -43,4 +43,7 @@
   <url><loc>https://howweichi.me/news/juango-1-0-0-1/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-0-2-2-16/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://howweichi.me/news/juango-0-2-2-15/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://howweichi.me/news/juango-1-1-0-8/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://howweichi.me/news/juango-1-1-0-9/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://howweichi.me/news/juango-1-1-0-11/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

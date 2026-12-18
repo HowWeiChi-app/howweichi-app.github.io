@@ -1,5 +1,5 @@
 // 活動表單和兌換頁共用：檢查規則、呼叫 Supabase Edge Function。
-// PROMO_CONFIG.functionsUrl 是空的時候是「預覽模式」：用瀏覽器裡的假後端，規則跟真的 Edge Function 一樣，資料只存在這台電腦。
+// PROMO_CONFIG.functionsUrl 是空的時候是「預覽模式」：用瀏覽器裡的假後端，規則跟真的 Edge Function 一樣，資料僅儲存在這台電腦。
 (() => {
   const C = window.PROMO_CONFIG || {};
   const preview = !C.functionsUrl;
@@ -34,7 +34,7 @@
     }
     // 其他平台：任何公開貼文的 https 網址都收，平台從網域猜，猜不到算「其他」
     if (!/^https?:$/.test(u.protocol) || !host.includes('.') || u.username || u.password) return { error: '這不是網址，請從貼文的「分享 › 複製連結」貼上。' };
-    if (host.endsWith('github.io') || host === 'howweichi.me' || host.endsWith('.howweichi.me')) return { error: '這是官網的連結，請貼上你發的貼文的連結。' };
+    if (host.endsWith('github.io') || host === 'howweichi.me' || host.endsWith('.howweichi.me')) return { error: '這是官網的連結，請貼上您所發布貼文的連結。' };
     if (!path || path === '/') return { error: '這是網站首頁，請貼上那一篇貼文的連結。' };
     if (/\/stor(y|ies)\b/i.test(path)) return { error: '這是限時動態的連結，限動不算。請發一則一般貼文再來申請。' };
     const qs = new URLSearchParams(u.search);
@@ -130,7 +130,7 @@
   }
   const MESSAGES = {
     duplicate: '已經申請過了。同一個 Email 或同一篇貼文只能申請一次。',
-    closed: '活動已經結束了，謝謝你的參與。',
+    closed: '活動已結束，感謝您的參與。',
     rate: '送出太多次了，請一個小時後再試。',
     invalid: '有欄位不符合規則，請回去檢查。',
     bot: '沒有通過機器人檢查，請重新整理再試一次。',

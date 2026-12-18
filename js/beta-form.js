@@ -12,7 +12,7 @@
       name: '捲字', file: 'JuanGo', version: V.version || '', key: 'beta-form-v1', page: '/juango/', privacy: '/privacy/#beta',
       preview: B.preview,
       emailTitle: '之後登入捲字要用的 Email？',
-      emailHint: '我們會把 Pro 開在用這個 Email 登入的帳號，也會寄通知到這裡。請填您等一下要在 App 裡登入的 Email。',
+      emailHint: '我們會為使用此 Email 登入的帳號開通 Pro，並寄送通知至此信箱。請填寫您將於 App 內登入的 Email。',
       emailRule: '填您之後要<b>登入捲字的 Email</b>，我們會把 Pro 開在這個帳號',
       use: '開 Pro 和聯絡您',
       doneHint: email => `我們幫您開好 Pro 後，會寄信到 <b>${email}</b>。`,
@@ -47,12 +47,12 @@
 
   const QUESTIONS = [
     { id: 'welcome', type: 'welcome' },
-    { id: 'source', type: 'choice', title: `您在哪裡知道${T.name}的？`, hint: '選最接近的一個就好。', required: true, options: B.SOURCES },
+    { id: 'source', type: 'choice', title: `您在哪裡知道${T.name}的？`, hint: '請選擇最接近的選項。', required: true, options: B.SOURCES },
     { id: 'email', type: 'email', title: T.emailTitle, hint: T.emailHint, required: true,
       validate: v => B.checkEmail(v) },
-    { id: 'nickname', type: 'text', title: '如何稱呼您？', hint: `暱稱就好，${B.NAME_MAX} 個字以內。`, required: true, validate: v => B.checkName(v) },
+    { id: 'nickname', type: 'text', title: '如何稱呼您？', hint: `可填寫暱稱，${B.NAME_MAX} 個字以內。`, required: true, validate: v => B.checkName(v) },
     { id: 'os', type: 'choice', title: '您用哪一種手機？', hint: `會下載對應的安裝檔。iPhone 需要 iOS ${V.minIos || 26} 以上。${T.osNote || ''}`, required: true, options: B.OS },
-    { id: 'review', type: 'review', title: '確認一下。', hint: '沒問題就按下載，要改的話點選「修改」。' },
+    { id: 'review', type: 'review', title: '請確認內容。', hint: '確認無誤後即可下載；如需更改，請點選「修改」。' },
     { id: 'done', type: 'done' },
   ].filter(q => !(TESTFLIGHT && q.id === 'os'));
   const ASK = QUESTIONS.filter(q => !['welcome', 'review', 'done'].includes(q.type));
@@ -73,7 +73,7 @@
 
   // ---------------------------------------------------------------- 外框
   root.innerHTML = `<div class="tf__bar" aria-hidden="true"><i></i></div>
-${T.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料僅儲存在這個瀏覽器，不會真的送出。</p>' : ''}
+${T.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料僅儲存在這個瀏覽器，不會實際送出。</p>' : ''}
 <button class="tf__close" type="button" aria-label="關閉表單（答案會保留）">✕</button>
 <div class="tf__stage"></div>
 <input class="tf__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -144,13 +144,13 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料
       const file = a.os === 'android' ? 'APK' : 'IPA';
       el.setAttribute('aria-label', '開始下載');
       const action = used
-        ? `<p class="tf__note">這個下載連結已經用過了（每個連結僅能下載一次）。沒有下載成功的話，按下面拿一個新的。</p>
+        ? `<p class="tf__note">此下載連結已使用（每個連結僅能下載一次）。如未成功下載，請點選下方按鈕重新取得。</p>
 <div class="tf__act"><button class="btn btn--lg" type="button" data-again>拿新的下載連結</button></div>`
-        : `<div class="tf__act"><button class="btn btn--lg" type="button" data-dl>${T.preview ? `模擬下載 ${file}` : `下載 ${file}`}</button><span class="tf__enter">沒有自動開始的話按這裡</span></div>
+        : `<div class="tf__act"><button class="btn btn--lg" type="button" data-dl>${T.preview ? `模擬下載 ${file}` : `下載 ${file}`}</button><span class="tf__enter">若未自動開始，請點選此處</span></div>
 <p class="tf__fine">這是您專屬的一次性連結，僅能下載一次，30 分鐘內有效，轉傳給別人也不能用。</p>`;
       el.innerHTML = `<div class="tf__check" aria-hidden="true">↓</div><h2 class="tf__title tf__title--lg" tabindex="-1">${esc(a.nickname)}，開始下載了。</h2>
 <p class="tf__hint">${T.doneHint(esc(a.email))}</p>
-${T.preview ? '<p class="tf__preview">預覽模式：不會真的下載。正式版會轉到 Supabase 私人空間 60 秒有效的下載網址。</p>' : ''}
+${T.preview ? '<p class="tf__preview">預覽模式：不會實際下載。正式版會導向 Supabase 私人空間 60 秒有效的下載網址。</p>' : ''}
 ${action}<p class="tf__err" id="tf-e-done" role="alert" hidden></p>
 <h3 class="tf__sub">${a.os === 'android' ? 'Android' : 'iPhone'} 安裝步驟</h3>${steps(a.os)}
 <p class="tf__fine"><button class="tlink tlink--sm" type="button" data-restart>用另一支手機下載</button>・<a href="${T.page}">回到${T.name}介紹</a></p>`;
@@ -167,7 +167,7 @@ ${action}<p class="tf__err" id="tf-e-done" role="alert" hidden></p>
         aria-labelledby="tf-t-${q.id}" aria-describedby="tf-h-${q.id} tf-e-${q.id}" value="${esc(a[q.id])}">${err}
 <div class="tf__act"><button class="btn tf__ok" type="button" data-next>確定</button>${enter}</div>`;
     } else if (q.type === 'choice') {
-      const guessed = q.id === 'os' && a.osGuessed ? '<p class="tf__keys tf__keys--show">已經從您的瀏覽器幫您選好了，不對的話可改。</p>' : '';
+      const guessed = q.id === 'os' && a.osGuessed ? '<p class="tf__keys tf__keys--show">已依您的瀏覽器預先選取，如有錯誤請自行更改。</p>' : '';
       field = `<div class="tf__opts${q.options.length > 4 ? ' tf__opts--many' : ''}" role="radiogroup" aria-labelledby="tf-t-${q.id}">${q.options.map(([v, t], k) =>
         `<button class="tf__opt" type="button" role="radio" aria-checked="${a[q.id] === v}" data-value="${v}"><kbd>${String.fromCharCode(65 + k)}</kbd>${t}</button>`).join('')}</div>${err}
 ${guessed}<p class="tf__keys" aria-hidden="true">按 ${q.options.map((_, k) => String.fromCharCode(65 + k)).join('、')} 選擇</p>

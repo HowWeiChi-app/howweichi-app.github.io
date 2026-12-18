@@ -13,7 +13,7 @@
 
   const QUESTIONS = [
     { id: 'welcome', type: 'welcome' },
-    { id: 'email', type: 'email', title: '你的 Email 是？', hint: '審核通過後，我們會把啟用連結寄到這裡。', required: true,
+    { id: 'email', type: 'email', title: '您的 Email 是？', hint: '審核通過後，我們會把啟用連結寄到這裡。', required: true,
       validate: v => P.checkEmail(v) || (P.appliedEmail(v) ? '這個 Email 已經申請過了，同一個人只能申請一次。' : '') },
     { id: 'post', type: 'url', title: '貼文連結', hint: '任何平台的公開貼文都可以，限動不算。在貼文按「分享 › 複製連結」再貼上。', required: true,
       validate: v => {
@@ -21,21 +21,21 @@
         if (r.error) return r.error;
         return P.appliedPost(r.url) ? '這篇貼文已經申請過了，同一篇只能申請一次。' : '';
       } },
-    { id: 'platform', type: 'choice', title: '貼文發在哪裡？', hint: '已經從連結幫你選好了，不對的話可以改。', required: true,
+    { id: 'platform', type: 'choice', title: '貼文發在哪裡？', hint: '已依連結預先選取，如有錯誤請自行更改。', required: true,
       options: P.PLATFORMS },
     { id: 'likes', type: 'number', title: '這篇貼文目前有幾個讚？', hint: '照貼文上顯示的數字填，沒有就填 0。', required: true, validate: v => P.checkCount(v) },
-    { id: 'views', type: 'number', title: '目前有幾次瀏覽？', hint: `在貼文的洞察報告或後台可以看到。${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽，達到一個就可以。`, required: true,
+    { id: 'views', type: 'number', title: '目前有幾次瀏覽？', hint: `可於貼文的洞察報告或後台查看。${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽，達成其中一項即可。`, required: true,
       validate: (v, a) => P.checkCount(v) || (P.reached(a.likes, v) ? '' : `還沒達到門檻（${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽），達到後再來申請。`) },
     { id: 'app', type: 'choice', title: '想要哪個 App 的 Pro？', hint: '送的是這個 App 的 Pro 一年。', required: true,
       options: [['juango', '捲字 JuanGo']] },
-    { id: 'device', type: 'choice', title: '你用哪一種手機？', hint: '兌換碼要對應手機的商店。', required: true,
+    { id: 'device', type: 'choice', title: '您使用哪一種手機？', hint: '兌換碼要對應手機的商店。', required: true,
       options: [['ios', 'iPhone'], ['android', 'Android']] },
-    { id: 'agree', type: 'checkbox', title: '最後確認一下。', hint: '審核時我們會打開連結確認。', required: true,
+    { id: 'agree', type: 'checkbox', title: '最後，請確認內容。', hint: '審核時我們會打開連結確認。', required: true,
       label: '我的貼文是公開的一般貼文、內文有官網連結；IG 和 Threads 有標記 @howweichi.co，其他平台有提到 HowWeiChi、捲字，而且我已閱讀<a href="../promo-terms/" target="_blank">活動辦法</a>。',
       validate: v => (v === true ? '' : '請先勾選，確認貼文符合規則。') },
-    { id: 'proof', type: 'file', title: '洞察報告截圖', hint: '選填，可以略過。別人看不到瀏覽數的話，附上截圖比較好審核。只收 JPG、PNG 或 HEIC，5MB 以內。', required: false,
+    { id: 'proof', type: 'file', title: '洞察報告截圖', hint: '選填。若他人無法查看瀏覽數，建議附上截圖以利審核。僅接受 5MB 以內的 JPG、PNG 或 HEIC。', required: false,
       validate: (_, a, f) => P.checkProof(f) },
-    { id: 'review', type: 'review', title: '確認你的申請。', hint: '沒問題就送出，要改的話按「修改」。' },
+    { id: 'review', type: 'review', title: '確認您的申請。', hint: '確認無誤後即可送出；如需更改，請點選「修改」。' },
     { id: 'done', type: 'done' },
   ];
   const ASK = QUESTIONS.filter(q => !['welcome', 'review', 'done'].includes(q.type));
@@ -54,7 +54,7 @@
 
   // ---------------------------------------------------------------- 外框
   root.innerHTML = `<div class="tf__bar" aria-hidden="true"><i></i></div>
-${P.api.preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料只存在這個瀏覽器，不會真的送出。</p>' : ''}
+${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料僅儲存在這個瀏覽器，不會實際送出。</p>' : ''}
 <button class="tf__close" type="button" aria-label="關閉表單（答案會保留）">✕</button>
 <div class="tf__stage"></div>
 <div class="tf__nav"><button class="round" type="button" data-step="-1" aria-label="上一題"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 10.5 3.5 12 8 7.5l4.5 4.5 1.5-1.5-6-6z"/></svg></button><button class="round" type="button" data-step="1" aria-label="下一題"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5 3.5 4 8 8.5 12.5 4 14 5.5l-6 6z"/></svg></button></div>

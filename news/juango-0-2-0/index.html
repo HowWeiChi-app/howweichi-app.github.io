@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>捲字 JuanGo 0.2.0(12)：修正已知錯誤並提升效能｜最新消息</title>
 <meta name="description" content="單字對戰、好友、課文書架與雲端 AI 併入測試版，帳號與更新方式亦一併改進。">
@@ -16,13 +17,14 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://howweichi.me/news/juango-0-2-0/">
-<meta name="theme-color" content="#262421">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <link rel="icon" href="../../favicon.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../css/site.css?v=b8f3431606">
 <link rel="stylesheet" href="../../css/news.css?v=e63686a86e">
 <script src="../../js/site.js?v=1d056808ef" defer></script>
 <script src="../../js/news.js?v=77f581a887" defer></script>
+<link rel="stylesheet" href="../../css/apple.css?v=239aec5628">
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -36,9 +38,9 @@
 <article class="nr-article">
 <header class="nr-head"><p class="nr-meta"><a href="../">最新消息</a><span aria-hidden="true">›</span><b>發布</b><i class="nr-beta">Beta</i><time datetime="2026-11-23">2026 年 11 月 23 日</time></p>
 <h1>捲字 JuanGo 0.2.0(12)：修正已知錯誤並提升效能</h1><p class="nr-lede">單字對戰、好友、課文書架與雲端 AI 併入測試版，帳號與更新方式亦一併改進。</p></header>
-<div class="nr-hero nr-cover nr-cover--phone nr-focus--top t-butter"><span class="device device--iphone"><img src="../../img/juango/study.webp?v=1214" alt=""><i class="dv-rim"></i><i class="dv-cam"></i><i class="dv-b dv-action"></i><i class="dv-b dv-up"></i><i class="dv-b dv-down"></i><i class="dv-b dv-side"></i><i class="dv-b dv-control"></i></span></div>
+<div class="nr-hero nr-cover nr-cover--phone nr-focus--top t-butter"><span class="device device--iphone"><img src="../../img/juango/study-0-2-0.webp" alt=""><i class="dv-rim"></i><i class="dv-cam"></i><i class="dv-b dv-action"></i><i class="dv-b dv-up"></i><i class="dv-b dv-down"></i><i class="dv-b dv-side"></i><i class="dv-b dv-control"></i></span></div>
 <div class="nr-body">
-<p>捲字 JuanGo 0.2.0(12) 測試版在 11 月 23 日推出。原本僅在開發版中的幾項功能，自這一版起併入測試版。</p>
+<p>捲字 JuanGo 0.2.0(12) 測試版在 11 月 23 日推出。原本僅在開發版中的幾項功能，自本版本起併入測試版。</p>
 <h2>新功能</h2>
 <ul>
 <li><b>單字對戰：</b>登入並完成程度測驗後即時對戰。一局 10 題、每題 10 秒，排位賽設有六個段位與賽季排行。</li>
@@ -50,7 +52,7 @@
 <ul>
 <li>帳號頁顯示 10 碼使用者 ID。</li>
 <li>單字、紀錄與設定皆儲存於帳號。登出前會先上傳，再從此裝置移除，更換手機後登入即可恢復。</li>
-<li>程度測驗的結果依循帳號走，更換手機無須重測。</li>
+<li>程度測驗的結果隨帳號同步，更換手機無須重測。</li>
 </ul>
 <h2>其他改變</h2>
 <ul>
@@ -59,20 +61,20 @@
 <li>iPhone 安裝檔可交由 SideInstaller 一鍵安裝。</li>
 <li>程式碼改用 PolyForm Noncommercial License 1.0.0 授權。</li>
 </ul>
-<h2>原本就有的主要功能</h2>
+<h2>既有主要功能</h2>
 <p>今日學習、翻卡片／英翻中／中翻英／克漏字／聽力／拼單字六種練習、113 至 115 學年度學測英文考古題、18 題程度測驗、考前倒數和雲端備份。</p>
-<p>Android 版於這一版尚未提供拍照擷取單字、「換一句」、Siri 捷徑與圓體字型。</p>
-<p class="nr-note">之後已經推出 <a href="../../news/juango-0-2-1/">0.2.1(14)</a>，請下載最新版本。</p>
+<p>Android 版於本版本尚未提供拍照擷取單字、「換一句」、Siri 捷徑與圓體字型。</p>
+<p class="nr-note">已另行推出 <a href="../../news/juango-0-2-1/">0.2.1(14)</a>，請下載最新版本。</p>
 <div class="nr-links"><a class="btn" href="/download/juango/">下載最新版</a><a class="tlink" href="https://github.com/HowWeiChi-app/JuanGo/releases/tag/v0.2.0">GitHub 發布頁面 <span aria-hidden=true>›</span></a></div>
 </div>
 </article>
-<section class="sec sec--tint nr" aria-label="更多消息"><div class="wrap"><h2 class="shead"><b>更多消息。</b>接著看。</h2>
-<div class="nr-box"><div class="nr-grid nr-grid--more"><a class="nr-card" href="../../news/juango-1-1-0-7/" data-kind="更新" title="捲字 JuanGo 1.1.0(7)：登入後遊玩"><span class="nr-cover nr-cover--type t-ink"><span class="nr-word" aria-hidden="true"><b>1.1.0(7)</b><span>登入後遊玩</span></span></span><span class="nr-text"><span class="nr-tags"><small>更新</small><i class="nr-beta">Beta</i></span><h3>捲字 JuanGo 1.1.0(7)：登入後遊玩</h3><span class="nr-sum">單字對戰與字庫戰爭改為登入後遊玩，字庫戰爭的角色速度與賽季內容亦有調整。</span><time datetime="2026-12-07">2026 年 12 月 7 日</time></span></a><a class="nr-card" href="../../news/juango-1-1-0-6/" data-kind="更新" title="捲字 JuanGo 1.1.0(6)：進度同步與離線模式"><span class="nr-cover nr-cover--type t-red"><span class="nr-word" aria-hidden="true"><b>1.1.0(6)</b><span>進度同步與離線模式</span></span></span><span class="nr-text"><span class="nr-tags"><small>更新</small><i class="nr-beta">Beta</i></span><h3>捲字 JuanGo 1.1.0(6)：進度同步與離線模式</h3><span class="nr-sum">字庫戰爭進度可跨 iPhone 與 Android 同步，無網路時亦可練習。</span><time datetime="2026-12-07">2026 年 12 月 7 日</time></span></a><a class="nr-card" href="../../news/juango-android-closed-test/" data-kind="公告" title="捲字 JuanGo Android 版改為申請封測"><span class="nr-cover nr-cover--type t-butter"><span class="nr-word" aria-hidden="true"><b>封測</b><span>Android 改為申請</span></span></span><span class="nr-text"><span class="nr-tags"><small>公告</small></span><h3>捲字 JuanGo Android 版改為申請封測</h3><span class="nr-sum">Android 版不再直接提供 APK，改為回答 3 個問題申請封測，我們將回信寄送封測連結。</span><time datetime="2026-12-07">2026 年 12 月 7 日</time></span></a></div></div>
+<section class="sec sec--tint nr" aria-label="更多消息"><div class="wrap"><h2 class="shead"><b>更多消息。</b>延伸閱讀。</h2>
+<div class="nr-box"><div class="nr-grid nr-grid--more"><a class="nr-card" href="../../news/juango-1-1-0-11/" data-kind="更新" title="捲字 JuanGo 1.1.0(11)：片語與兩句例句"><span class="nr-cover nr-cover--type t-red"><span class="nr-word" aria-hidden="true"><b>1.1.0(11)</b><span>片語與兩句例句</span></span></span><span class="nr-text"><span class="nr-tags"><small>更新</small><i class="nr-beta">Beta</i></span><h3>捲字 JuanGo 1.1.0(11)：片語與兩句例句</h3><span class="nr-sum">iPhone 版新增 528 個片語，每個單字都有兩句例句，並修正購買與介面問題。</span><time datetime="2026-12-17">2026 年 12 月 17 日</time></span></a><a class="nr-card" href="../../news/juango-1-1-0-9/" data-kind="更新" title="捲字 JuanGo 1.1.0(9)：購買修正"><span class="nr-cover nr-cover--type t-butter"><span class="nr-word" aria-hidden="true"><b>1.1.0(9)</b><span>購買修正</span></span></span><span class="nr-text"><span class="nr-tags"><small>更新</small><i class="nr-beta">Beta</i></span><h3>捲字 JuanGo 1.1.0(9)：購買修正</h3><span class="nr-sum">修正購買時取消確認視窗會跳出錯誤訊息的問題。</span><time datetime="2026-12-15">2026 年 12 月 15 日</time></span></a><a class="nr-card" href="../../news/juango-1-1-0-8/" data-kind="更新" title="捲字 JuanGo 1.1.0(8)：對戰與同步修正"><span class="nr-cover nr-cover--type t-blush"><span class="nr-word" aria-hidden="true"><b>1.1.0(8)</b><span>對戰與同步修正</span></span></span><span class="nr-text"><span class="nr-tags"><small>更新</small><i class="nr-beta">Beta</i></span><h3>捲字 JuanGo 1.1.0(8)：對戰與同步修正</h3><span class="nr-sum">單字對戰開新局時雙方同步更新，衝刺包改名為考前衝刺包。</span><time datetime="2026-12-09">2026 年 12 月 9 日</time></span></a></div></div>
 <div class="links"><a class="tlink" href="../">看全部消息 <span aria-hidden="true">›</span></a></div></div></section>
 </main>
 <footer class="foot"><div class="foot__in">
   <div class="foot__cols">
-    <div><h2>作品</h2><ul><li><a href="../../juango/">捲字 JuanGo</a></li><li></li><li></li><li><a href="../../pro/">Pro 方案</a></li></ul></div>
+    <div><h2>作品</h2><ul><li><a href="../../juango/">捲字 JuanGo</a></li><li><a href="../../pro/">Pro 方案</a></li></ul></div>
     <div><h2>下載</h2><ul><li><a href="/download/juango/">捲字測試版</a></li></ul></div>
     <div><h2>原始碼</h2><ul><li><a href="https://github.com/HowWeiChi-app/JuanGo">捲字 JuanGo</a></li></ul></div>
     <div><h2>追蹤</h2><ul><li><a href="https://www.instagram.com/howweichi.co">Instagram</a></li><li><a href="/about/">關於我們</a></li></ul></div>

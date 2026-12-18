@@ -23,7 +23,7 @@
   const MESSAGE_HINT = {
     bug: '請寫手機型號、系統版本，還有做了什麼之後出問題。',
     idea: '想要什麼功能？什麼情況下會用到？',
-    account: '要刪除帳號的話，寫「刪除帳號」。我們會先寄確認信到你登入用的 Email，你回覆確認後 7 天內刪除。',
+    account: '如需刪除帳號，請填寫「刪除帳號」。我們會先寄送確認信至您登入使用的 Email，並於您回覆確認後 7 天內刪除。',
     billing: '退款由 Apple 或 Google 處理。其他訂閱問題請寫手機型號和發生了什麼事。',
     news: '請寫哪一所學校、哪一則公告，哪裡不對。',
     other: '想說什麼都可以。',
@@ -37,7 +37,7 @@
   };
   const checkMessage = v => {
     const n = [...String(v || '').trim()].length;
-    if (!n) return '請寫一下內容。';
+    if (!n) return '請填寫內容。';
     if (n < MESSAGE_MIN) return `再多寫一點，至少 ${MESSAGE_MIN} 個字。`;
     if (n > MESSAGE_MAX) return `最多 ${MESSAGE_MAX} 個字，現在是 ${n} 個。`;
     return '';
@@ -45,12 +45,12 @@
 
   const QUESTIONS = [
     { id: 'welcome', type: 'welcome' },
-    { id: 'topic', type: 'choice', title: '想跟我們說什麼？', hint: '選最接近的一個就好。', options: TOPICS },
+    { id: 'topic', type: 'choice', title: '想跟我們說什麼？', hint: '請選擇最接近的選項。', options: TOPICS },
     { id: 'app', type: 'choice', title: '是關於哪一個？', options: APPS },
     { id: 'message', type: 'area', title: '請寫下內容。', validate: checkMessage },
-    { id: 'nickname', type: 'text', title: '怎麼稱呼你？', hint: `暱稱就好，${NAME_MAX} 個字以內。`, validate: checkName },
-    { id: 'email', type: 'email', title: '回覆要寄到哪個 Email？', hint: '帳號或訂閱的問題，請填你登入 App 用的 Email。', validate: P.checkEmail },
-    { id: 'review', type: 'review', title: '確認一下。', hint: '沒問題就按送出，要改的話按「修改」。' },
+    { id: 'nickname', type: 'text', title: '如何稱呼您？', hint: `可填寫暱稱，${NAME_MAX} 個字以內。`, validate: checkName },
+    { id: 'email', type: 'email', title: '回覆要寄到哪個 Email？', hint: '帳號或訂閱相關問題，請填寫您登入 App 使用的 Email。', validate: P.checkEmail },
+    { id: 'review', type: 'review', title: '請確認內容。', hint: '確認無誤後即可送出；如需更改，請點選「修改」。' },
     { id: 'done', type: 'done' },
   ];
   const ASK = QUESTIONS.filter(q => !['welcome', 'review', 'done'].includes(q.type));
@@ -104,7 +104,7 @@
 
   // ---------------------------------------------------------------- 外框
   root.innerHTML = `<div class="tf__bar" aria-hidden="true"><i></i></div>
-${preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料只存在這個瀏覽器，不會真的送出。</p>' : ''}
+${preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料僅儲存在這個瀏覽器，不會實際送出。</p>' : ''}
 <button class="tf__close" type="button" aria-label="關閉表單（答案會保留）">✕</button>
 <div class="tf__stage"></div>
 <input class="tf__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -124,17 +124,17 @@ ${preview ? '<p class="tf__preview">預覽模式：後端還沒接上，資料�
     el.setAttribute('role', 'group');
     if (q.type === 'welcome') {
       el.setAttribute('aria-label', '聯絡表單說明');
-      el.innerHTML = `<h2 class="tf__title tf__title--lg">回答 ${ASK.length} 個問題就能聯絡我們。</h2>
-<ul class="tf__rules"><li>大約 <b>1 分鐘</b>填完</li><li>我們是學生，通常<b>一到三天內</b>回覆</li><li>回覆會寄到你填的 <b>Email</b></li></ul>
+      el.innerHTML = `<h2 class="tf__title tf__title--lg">回答 ${ASK.length} 個問題，即可聯絡我們。</h2>
+<ul class="tf__rules"><li>大約 <b>1 分鐘</b>填完</li><li>我們是學生，通常<b>一到三天內</b>回覆</li><li>回覆將寄至您填寫的 <b>Email</b></li></ul>
 <div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始'}</button>${enter}</div>
-<p class="tf__fine">送出的資料只用來回覆和處理你的問題，詳見<a href="/privacy/#contact">隱私權政策</a>。不想填表單的話，也可以寄 Email 到 ${mailto}，或用 Instagram 私訊 ${ig}。</p>`;
+<p class="tf__fine">送出的資料僅用於回覆與處理您的問題，詳見<a href="/privacy/#contact">隱私權政策</a>。亦可寄送 Email 至 ${mailto}，或以 Instagram 私訊 ${ig}。</p>`;
       return el;
     }
     if (q.type === 'done') {
       el.setAttribute('aria-label', '已送出');
       el.innerHTML = `<div class="tf__check" aria-hidden="true">✓</div><h2 class="tf__title tf__title--lg" tabindex="-1">${esc(a.nickname)}，收到了。</h2>
-<p class="tf__hint">我們通常一到三天內回覆到 <b>${esc(a.email)}</b>。沒看到的話，請看一下垃圾郵件匣。</p>
-${preview ? '<p class="tf__note">預覽模式：這則訊息沒有真的送出。</p>' : ''}
+<p class="tf__hint">我們通常一到三天內回覆到 <b>${esc(a.email)}</b>。如未收到，請查看垃圾郵件匣。</p>
+${preview ? '<p class="tf__note">預覽模式：這則訊息並未實際送出。</p>' : ''}
 <div class="tf__act"><a class="btn btn--lg" href="/">回到首頁</a></div>
 <p class="tf__fine"><button class="tlink tlink--sm" type="button" data-again>再寫一則</button></p>`;
       return el;
