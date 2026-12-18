@@ -119,11 +119,10 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料
                     invalid: '這不是有效的下載連結，可能是被轉傳或複製錯了。', error: '下載時出了一點問題，連結還可再用。' }[LINK] || '';
       const note = why ? `<p class="tf__note" role="status">${why}重新填一次，即可取得新的下載連結。</p>` : '';
       if (TESTFLIGHT) {
-        el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">下載捲字測試版。</h2>
-<ul class="tf__rules"><li><b>iPhone</b>：用 Apple 的 TestFlight 直接加入，無須填表</li>
-<li><b>Android</b>：回答 3 個問題，我們看過後會回信，寄給您封測連結</li></ul>
-<div class="tf__act"><a class="btn btn--lg" href="${TESTFLIGHT}">iPhone：加入 TestFlight</a><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? 'Android：繼續填寫' : 'Android：申請封測'}</button></div>
-<p class="tf__fine">Android 表單送出的資料僅用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
+        el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">申請 Android 封測。</h2>
+<ul class="tf__rules"><li>回答 <b>3 個問題</b>，大約 30 秒填完</li><li>我們看過後會回信，寄給您封測連結</li></ul>
+<div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始申請'}</button></div>
+<p class="tf__fine">表單送出的資料僅用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
         return el;
       }
       el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">回答 4 個問題即可下載。</h2>

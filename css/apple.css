@@ -457,3 +457,4 @@ html body .gnav { overflow-x: clip; }
 .ax-card__ex i { display: block; font-style: normal; font-size: 15px; }
 .ax-card__ex i u { color: #a3162e; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
 .ax-card__ex em { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: #6d3b45; }
+html body .ax-hero h1::after { animation: none; opacity: 1; }
