@@ -303,12 +303,12 @@ html body[class] main .ax-yellow { --ink: #000; --ink-80: #2b2400; --gray: #4d40
 
 /* ------------------------------------------------ iPhone 外框（tools/home-build/iphone_frame.py 產生） */
 html body .device.device--iphone { aspect-ratio: 440 / 906; filter: none; }
-html body .device.device--iphone::before { content: ""; display: block; position: absolute; z-index: 0; inset: 1.2% 2.6%; border-radius: 17% / 8.2%; box-shadow: 0 22px 34px -6px rgba(0, 0, 0, .3); pointer-events: none; background: none; clip-path: none; }
+html body .device.device--iphone::before { content: ""; display: block; position: absolute; z-index: 0; inset: 0 .7%; border-radius: 19.5% / 9.9%; box-shadow: 0 22px 34px -6px rgba(0, 0, 0, .3); pointer-events: none; background: none; clip-path: none; }
 html body .device.device--iphone::after { content: ""; position: absolute; z-index: 3; inset: 0; clip-path: none; border-radius: 0; box-shadow: none; pointer-events: none; background: url(../img/device/iphone.svg?v=3) center / 100% 100% no-repeat; }
 html body .device.device--iphone > img { position: absolute; z-index: 1; top: 1.71%; left: 4.2%; width: 91.37%; height: 96.47%; object-fit: cover; clip-path: none; border-radius: 15.5% / 7.1%; background: #000; }
 html body .device.device--iphone > :is(.dv-cam, .dv-b, .dv-z, .dv-rim) { display: none !important; }
 .ax-wall__ph { position: relative; display: block; width: 100%; aspect-ratio: 440 / 906; filter: none; }
-.ax-wall__ph::before { content: ""; position: absolute; z-index: 0; inset: 1.2% 2.6%; border-radius: 17% / 8.2%; box-shadow: 0 24px 36px -6px rgba(0, 0, 0, .55); }
+.ax-wall__ph::before { content: ""; position: absolute; z-index: 0; inset: 0 .7%; border-radius: 19.5% / 9.9%; box-shadow: 0 24px 36px -6px rgba(0, 0, 0, .55); }
 .ax-wall__ph::after { content: ""; position: absolute; inset: 0; background: url(../img/device/iphone.svg?v=3) center / 100% 100% no-repeat; }
 .ax-wall__col .ax-wall__ph img { position: absolute; top: 1.71%; left: 4.2%; width: 91.37%; height: 96.47%; aspect-ratio: auto; object-fit: cover; border-radius: 15.5% / 7.1%; }
 
@@ -382,10 +382,60 @@ html body.pg-home .hm-sr + .ax-tiles { padding-top: 0; }
   }
 }
 /* 圖片載入前先顯示底色，避免突然蹦出 */
-.ax-wall__ph { background: #1c0a10; border-radius: 15.5% / 7.1%; }
+
 .ax-wall__col .ax-wall__ph img { background: #1c0a10; }
 html body .device.device--iphone > img { background: #1c0a10; }
 
 
 /* 灰底改為淺粉 */
 html body .nr-beta, html body .cap { background: #f3dde1; }
+
+/* 試背字卡：例句中文與作答 */
+.ax-card { height: 340px; }
+.ax-card__f i.ax-card__zh { font-size: 15px; opacity: .72; }
+.ax-try__nav button[data-rate="1"] { background: #fff; color: #a3162e; border-color: #fff; }
+.ax-try__end { margin: 48px auto 0; max-width: 520px; }
+.ax-try__end h3 { font: 600 clamp(28px, 4vw, 40px)/1.15 var(--font-display); }
+.ax-try__end p { margin-top: 12px; color: var(--ink-80); }
+.ax-try__end .ax-cta a { background: #fff; border-color: #fff; color: #a3162e; }
+.ax-try__end[hidden], .ax-card[hidden], .ax-try__nav[hidden], .ax-try__count[hidden] { display: none; }
+
+/* 導覽列：品牌字樣與下載按鈕 */
+.gnav__logo { gap: 8px; }
+.gnav__brand { font: 600 15px/1 var(--font-display); letter-spacing: .01em; }
+.gnav a.gnav__dl { min-height: 28px; padding: 4px 14px; border-radius: 980px; background: var(--acc); color: #fff; opacity: 1; font-weight: 600; }
+html body .gnav a.gnav__dl:hover { background: var(--acc-hover); }
+html body .gnav .gnav__links a.gnav__dl { color: #fff; }
+@media (max-width: 734px) { .gnav .gnav__links a:not(.gnav__dl) { display: none; } .gnav__in { gap: 12px; } .gnav__links { margin-left: auto; } }
+
+/* 字級與灰字對比 */
+.gnav, .gnav a { font-size: 13px; }
+.foot, .foot a { font-size: 14px; }
+.foot h2 { font-size: 14px; }
+html body main, html body[class] main, html body[class] .subnav { --gray: #595960; --muted: #595960; }
+html body .foot { --muted: #595960; }
+.hm-newslist time, .nr-beta, small { font-size: 14px; }
+
+/* 最新消息：白話重點 */
+.hm-newslist a em { grid-column: 2; grid-row: 2; font-style: normal; color: var(--muted); font-size: 15px; }
+.hm-newslist a time { grid-column: 3; grid-row: 1; }
+@media (max-width: 400px) {
+  html body .gnav__in { width: 92%; gap: 8px; }
+  .gnav__brand { font-size: 14px; }
+  .gnav a.gnav__dl { padding: 4px 10px; }
+  .ax-try__nav button { padding: 8px 14px; min-width: 0; }
+}
+
+.gnav a.gnav__dl--m { display: none; }
+@media (max-width: 833px) { .gnav a.gnav__dl--m { display: inline-flex; margin-left: auto; margin-right: 4px; } .gnav__menu summary { margin-right: -12px; } }
+
+/* 文章（/#編號/）覆蓋層 */
+.ax-art { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: var(--canvas, #fff); color: var(--ink, #1d1d1f); animation: axfade .25s ease both; }
+.ax-art__bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 10px 16px; background: var(--nav-bg, rgba(250,250,252,.84)); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.ax-art__x { min-height: 36px; padding: 6px 18px; border: 0; border-radius: 980px; background: var(--acc, #a3162e); color: #fff; font: 600 15px/1 inherit; cursor: pointer; }
+.gnav__logo { flex: none; white-space: nowrap; width: auto; }
+html body .gnav { overflow-x: clip; }
+@media (max-width: 734px) {
+  .hm-newslist a { grid-template-columns: minmax(0, 1fr); }
+  .hm-newslist a small, .hm-newslist a b, .hm-newslist a em, .hm-newslist a time { grid-column: 1; grid-row: auto; }
+}

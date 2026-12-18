@@ -1,247 +1,328 @@
 {
   "note": "首頁「最新進度」。新的放最上面；kind 是 發布、更新、進度、公告、活動 其中一個；href 是相對於網站根目錄的網址或完整網址；slug 是內文頁的名稱（news/<slug>/），新增一則要在 tools/news_articles.py 寫內文，再執行 python3 tools/news.py；date 用 YYYY-MM-DD。首頁只顯示前 show 則。",
-  "show": 6,
+  "show": 3,
   "items": [
+    {
+      "slug": "juango-1-1-0",
+      "kind": "更新",
+      "title": "捲字 JuanGo 1.1.0：字庫戰爭、片語與兩句例句",
+      "href": "#584191/",
+      "date": "2026-12-17",
+      "beta": true,
+      "summary": "新增字庫戰爭，片語增至 628 個，每個單字都有兩句例句。",
+      "id": "584191"
+    },
     {
       "slug": "juango-1-1-0-11",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(11)：片語與兩句例句",
-      "href": "news/juango-1-1-0-11/",
+      "href": "#398566/",
       "date": "2026-12-17",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "398566"
     },
     {
       "slug": "juango-1-1-0-9",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(9)：購買修正",
-      "href": "news/juango-1-1-0-9/",
+      "href": "#697852/",
       "date": "2026-12-15",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "697852"
     },
     {
       "slug": "juango-1-1-0-8",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(8)：對戰與同步修正",
-      "href": "news/juango-1-1-0-8/",
+      "href": "#825017/",
       "date": "2026-12-09",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "825017"
     },
     {
       "slug": "juango-1-1-0-7",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(7)：登入後遊玩",
-      "href": "news/juango-1-1-0-7/",
+      "href": "#418198/",
       "date": "2026-12-07",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "418198"
     },
     {
       "slug": "juango-1-1-0-6",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(6)：進度同步與離線模式",
-      "href": "news/juango-1-1-0-6/",
+      "href": "#989965/",
       "date": "2026-12-07",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "989965"
     },
     {
       "slug": "juango-android-closed-test",
       "kind": "公告",
       "title": "捲字 JuanGo Android 版改為申請封測",
-      "href": "news/juango-android-closed-test/",
-      "date": "2026-12-07"
+      "href": "#233812/",
+      "date": "2026-12-07",
+      "id": "233812"
     },
     {
       "slug": "juango-1-1-0-5",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(5)：教學關",
-      "href": "news/juango-1-1-0-5/",
+      "href": "#726157/",
       "date": "2026-12-06",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "726157"
     },
     {
       "slug": "juango-1-1-0-4",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(4)：更多段攻擊",
-      "href": "news/juango-1-1-0-4/",
+      "href": "#806017/",
       "date": "2026-12-06",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "806017"
     },
     {
       "slug": "juango-1-1-0-3",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(3)：傷害與裝備改版",
-      "href": "news/juango-1-1-0-3/",
+      "href": "#891627/",
       "date": "2026-12-06",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "891627"
     },
     {
       "slug": "juango-1-1-0-2",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0(2)：敵人屬性與戰鬥詳情",
-      "href": "news/juango-1-1-0-2/",
+      "href": "#227967/",
       "date": "2026-12-06",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "227967"
     },
     {
       "slug": "juango-1-1-0-beta",
       "kind": "發布",
       "title": "捲字 JuanGo 1.1.0(1)：字庫戰爭",
-      "href": "news/juango-1-1-0-beta/",
+      "href": "#415377/",
       "date": "2026-12-06",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "415377"
+    },
+    {
+      "slug": "juango-1-0-0",
+      "kind": "更新",
+      "title": "捲字 JuanGo 1.0.0：iPhone 版上線 TestFlight",
+      "href": "#200515/",
+      "date": "2026-12-05",
+      "summary": "iPhone 版改以 TestFlight 發布，課文併入字庫，課本辨識更準確。",
+      "id": "200515"
     },
     {
       "slug": "juango-1-0-0-13",
       "kind": "更新",
       "title": "捲字 JuanGo 1.0.0(13)：課文翻頁改版",
-      "href": "news/juango-1-0-0-13/",
-      "date": "2026-12-05"
+      "href": "#756677/",
+      "date": "2026-12-05",
+      "hidden": true,
+      "id": "756677"
     },
     {
       "slug": "juango-1-0-0-10",
       "kind": "更新",
       "title": "捲字 JuanGo 1.0.0(10)：多選與書架分組",
-      "href": "news/juango-1-0-0-10/",
-      "date": "2026-12-05"
+      "href": "#670106/",
+      "date": "2026-12-05",
+      "hidden": true,
+      "id": "670106"
     },
     {
       "slug": "juango-1-0-0-testflight",
       "kind": "發布",
       "title": "捲字 JuanGo 1.0.0(14)：iPhone 版上線 TestFlight",
-      "href": "news/juango-1-0-0-testflight/",
-      "date": "2026-12-04"
+      "href": "#620586/",
+      "date": "2026-12-04",
+      "hidden": true,
+      "id": "620586"
     },
     {
       "slug": "juango-1-0-0-9",
       "kind": "更新",
       "title": "捲字 JuanGo 1.0.0(9)：課文併入字庫",
-      "href": "news/juango-1-0-0-9/",
-      "date": "2026-12-04"
+      "href": "#979317/",
+      "date": "2026-12-04",
+      "hidden": true,
+      "id": "979317"
     },
     {
       "slug": "juango-1-0-0-7",
       "kind": "更新",
       "title": "捲字 JuanGo 1.0.0(7)：課本辨識與新圖示",
-      "href": "news/juango-1-0-0-7/",
-      "date": "2026-12-04"
+      "href": "#365909/",
+      "date": "2026-12-04",
+      "hidden": true,
+      "id": "365909"
     },
     {
       "slug": "juango-1-0-0-6",
       "kind": "更新",
       "title": "捲字 JuanGo 1.0.0(6)：免登入購買",
-      "href": "news/juango-1-0-0-6/",
-      "date": "2026-12-04"
+      "href": "#402035/",
+      "date": "2026-12-04",
+      "hidden": true,
+      "id": "402035"
     },
     {
       "slug": "juango-1-0-0-1",
       "kind": "更新",
       "title": "捲字 JuanGo 1.0.0(1)：首次上傳 TestFlight",
-      "href": "news/juango-1-0-0-1/",
-      "date": "2026-12-03"
+      "href": "#218021/",
+      "date": "2026-12-03",
+      "hidden": true,
+      "id": "218021"
+    },
+    {
+      "slug": "juango-0-2-2-all",
+      "kind": "更新",
+      "title": "捲字 JuanGo 0.2.2：設定改版、手札與玻璃選單",
+      "href": "#186938/",
+      "date": "2026-11-29",
+      "beta": true,
+      "summary": "重新整理設定頁，新增手札字型與玻璃樣式選單。",
+      "id": "186938"
     },
     {
       "slug": "juango-0-2-2",
       "kind": "發布",
       "title": "捲字 JuanGo 0.2.2(18)：字型與玻璃選單",
-      "href": "news/juango-0-2-2/",
+      "href": "#596963/",
       "date": "2026-11-29",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "596963"
     },
     {
       "slug": "juango-0-2-2-16",
       "kind": "更新",
       "title": "捲字 JuanGo 0.2.2(16)：手札",
-      "href": "news/juango-0-2-2-16/",
+      "href": "#536524/",
       "date": "2026-11-29",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "536524"
     },
     {
       "slug": "juango-0-2-2-15",
       "kind": "更新",
       "title": "捲字 JuanGo 0.2.2(15)：設定改版與新圖示",
-      "href": "news/juango-0-2-2-15/",
+      "href": "#344505/",
       "date": "2026-11-29",
-      "beta": true
+      "beta": true,
+      "hidden": true,
+      "id": "344505"
     },
     {
       "slug": "site-howweichi-me",
       "kind": "公告",
       "title": "官網遷移至 howweichi.me",
-      "href": "news/site-howweichi-me/",
-      "date": "2026-11-29"
+      "href": "#757523/",
+      "date": "2026-11-29",
+      "id": "757523"
     },
     {
       "slug": "juango-android-signing",
       "kind": "公告",
-      "title": "捲字 JuanGo 0.2.1(14) Android 版改用正式簽名，建議刪除舊版後重新安裝",
-      "href": "news/juango-android-signing/",
+      "title": "捲字 JuanGo 0.2.1 Android 版改用正式簽名，建議刪除舊版後重新安裝",
+      "href": "#410189/",
       "date": "2026-11-25",
-      "beta": true
+      "beta": true,
+      "id": "410189"
     },
     {
       "slug": "juango-0-2-1",
       "kind": "發布",
-      "title": "捲字 JuanGo 0.2.1(14)：更新簽名並修正已知錯誤",
-      "href": "news/juango-0-2-1/",
+      "title": "捲字 JuanGo 0.2.1：更新簽名並修正已知錯誤",
+      "href": "#688116/",
       "date": "2026-11-23",
-      "beta": true
+      "beta": true,
+      "id": "688116"
     },
     {
       "slug": "juango-0-2-0",
       "kind": "發布",
-      "title": "捲字 JuanGo 0.2.0(12)：修正已知錯誤並提升效能",
-      "href": "news/juango-0-2-0/",
+      "title": "捲字 JuanGo 0.2.0：修正已知錯誤並提升效能",
+      "href": "#336452/",
       "date": "2026-11-23",
-      "beta": true
+      "beta": true,
+      "id": "336452"
     },
     {
       "slug": "juango-in-app-update",
       "kind": "更新",
       "title": "捲字 JuanGo 兩個平台皆可於 App 內更新",
-      "href": "news/juango-in-app-update/",
-      "date": "2026-11-23"
+      "href": "#677875/",
+      "date": "2026-11-23",
+      "id": "677875"
     },
     {
       "slug": "juango-battle-friends-textbook",
       "kind": "更新",
       "title": "捲字 JuanGo 新增單字對戰、好友與課文書架",
-      "href": "news/juango-battle-friends-textbook/",
-      "date": "2026-11-23"
+      "href": "#781691/",
+      "date": "2026-11-23",
+      "id": "781691"
     },
     {
       "slug": "juango-source-license",
       "kind": "公告",
       "title": "捲字 JuanGo 程式碼以非商業授權公開",
-      "href": "news/juango-source-license/",
-      "date": "2026-11-23"
+      "href": "#863997/",
+      "date": "2026-11-23",
+      "id": "863997"
     },
     {
       "slug": "support-and-policies",
       "kind": "公告",
       "title": "隱私權政策、服務條款與支援頁面上線",
-      "href": "news/support-and-policies/",
-      "date": "2026-11-20"
+      "href": "#846734/",
+      "date": "2026-11-20",
+      "id": "846734"
     },
     {
       "slug": "juango-android-share-code",
       "kind": "更新",
       "title": "捲字 JuanGo Android 版可建立與輸入分享代碼",
-      "href": "news/juango-android-share-code/",
-      "date": "2026-11-19"
+      "href": "#280749/",
+      "date": "2026-11-19",
+      "id": "280749"
     },
     {
       "slug": "juango-stay-signed-in",
       "kind": "更新",
       "title": "捲字 JuanGo 更新 App 後不再被登出",
-      "href": "news/juango-stay-signed-in/",
-      "date": "2026-11-19"
+      "href": "#508710/",
+      "date": "2026-11-19",
+      "id": "508710"
     },
     {
       "slug": "juango-0-1-0",
       "kind": "發布",
-      "title": "捲字 JuanGo 0.1.0(4) 測試版",
-      "href": "news/juango-0-1-0/",
+      "title": "捲字 JuanGo 0.1.0 測試版",
+      "href": "#597606/",
       "date": "2026-11-18",
-      "beta": true
+      "beta": true,
+      "id": "597606"
     }
   ]
 }

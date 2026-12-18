@@ -8,7 +8,7 @@
     .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(data => {
       const items = (data.items || [])
-        .filter(x => x && x.title && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
+        .filter(x => x && !x.hidden && x.title && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
         .sort((a, b) => b.date.localeCompare(a.date))
         .slice(0, data.show || show);
       if (!items.length) return;
@@ -21,7 +21,9 @@
         d.dateTime = x.date;
         d.textContent = fmt(x.date);
         if (x.beta) { const p = document.createElement('i'); p.className = 'nr-beta'; p.textContent = 'Beta'; k.append(' ', p); }
-        a.append(k, t, d);
+        a.append(k, t);
+        if (x.summary) { const e = document.createElement('em'); e.textContent = x.summary; a.append(e); }
+        a.append(d);
         return a;
       }));
     })

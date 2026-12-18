@@ -36,20 +36,34 @@
     const words = JSON.parse(box.dataset.words);
     const card = box.querySelector('.ax-card');
     const q = s => box.querySelector(s);
-    let i = 0;
+    let i = 0, known = 0;
+    const end = q('.ax-try__end');
     const show = () => {
       const w = words[i];
       q('[data-w]').textContent = w[0];
       q('[data-pos]').textContent = w[1];
       q('[data-zh]').textContent = w[2];
       q('[data-ex]').textContent = w[3];
+      q('[data-exzh]').textContent = w[4] || '';
       q('.ax-try__count').textContent = (i + 1) + ' / ' + words.length;
       card.setAttribute('aria-pressed', 'false');
     };
+    const say = () => {
+      if (!('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance(words[i][0]); u.lang = 'en-US'; u.rate = .9;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    };
     card.addEventListener('click', () => card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') !== 'true'));
-    box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
-      i = (i + +b.dataset.go + words.length) % words.length;
-      show();
+    const sayBtn = q('[data-say]');
+    if (sayBtn) { if (!('speechSynthesis' in window)) sayBtn.hidden = true; sayBtn.addEventListener('click', say); }
+    box.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
+      known += +b.dataset.rate;
+      if (i + 1 >= words.length) {
+        q('.ax-card').hidden = true; q('.ax-try__nav').hidden = true; q('.ax-try__count').hidden = true;
+        q('[data-endt]').textContent = '您記得 ' + known + ' / ' + words.length + ' 個單字。';
+        end.hidden = false; return;
+      }
+      i++; show();
     }));
     show();
   });
@@ -115,4 +129,60 @@
       none.textContent = n ? '' : '查無符合的問題，歡迎透過聯絡表單詢問。';
     });
   });
+})();
+
+// 帶錨點進站時直接定位，不先顯示頁首再滑動
+(() => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const go = () => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const root = document.documentElement, old = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    el.scrollIntoView({ block: 'start' });
+    root.style.scrollBehavior = old;
+  };
+  go();
+  addEventListener('load', go, { once: true });
+})();
+
+// 文章以 /#六位數編號/ 開啟：在原頁面上方顯示內文，不離開目前頁面
+(() => {
+  const re = /^#(\d{6})\/?$/;
+  let items = null, box = null, lastFocus = null;
+  const load = () => items ? Promise.resolve(items) : fetch('/js/updates.json').then(r => r.json()).then(d => (items = d.items || []));
+  const close = () => { if (box) { box.remove(); box = null; document.documentElement.style.overflow = ''; if (lastFocus) lastFocus.focus(); } };
+  const css = () => { if (!document.querySelector('link[href*="news.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/news.css'; document.head.append(l); } };
+  const open = async id => {
+    const list = await load(), it = list.find(x => x.id === id);
+    if (!it) return;
+    css();
+    const url = new URL('/news/' + it.slug + '/', location.origin);
+    const html = await fetch(url).then(r => r.text());
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const art = doc.querySelector('.nr-article');
+    if (!art) { location.href = url; return; }
+    art.querySelectorAll('[src], [href]').forEach(el => {
+      ['src', 'href'].forEach(a => { const v = el.getAttribute(a); if (v && !/^(#|mailto:|https?:|\/\/)/.test(v)) el.setAttribute(a, new URL(v, url).pathname + new URL(v, url).search + new URL(v, url).hash); });
+    });
+    art.querySelectorAll('img[loading]').forEach(i => i.loading = 'eager');
+    close();
+    lastFocus = document.activeElement;
+    box = document.createElement('div');
+    box.className = 'ax-art';
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', it.title);
+    box.innerHTML = '<div class="ax-art__bar"><button type="button" class="ax-art__x">關閉</button></div>';
+    box.append(art);
+    box.querySelector('.ax-art__x').addEventListener('click', () => { history.pushState(null, '', location.pathname + location.search); close(); document.title = baseTitle; });
+    document.body.append(box);
+    document.documentElement.style.overflow = 'hidden';
+    document.title = it.title + '｜最新消息';
+    box.querySelector('.ax-art__x').focus();
+  };
+  const baseTitle = document.title;
+  const route = () => { const m = re.exec(location.hash); if (m) open(m[1]); else { close(); document.title = baseTitle; } };
+  addEventListener('hashchange', route);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && box) { history.pushState(null, '', location.pathname + location.search); close(); document.title = baseTitle; } });
+  route();
 })();

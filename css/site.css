@@ -66,9 +66,9 @@ a:active, button:active, summary:active, [role="button"]:active, [role="radio"]:
 
 /* ------------------------------------------------ 換頁漸變（不支援的瀏覽器照常換頁） */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: page-out .24s cubic-bezier(.4, 0, .6, 1) both; }
-::view-transition-new(root) { animation: page-in .46s cubic-bezier(.22, .9, .24, 1) .08s both; }
-@keyframes page-out { to { opacity: 0; } }
+::view-transition-old(root) { animation: page-out .16s ease-in both; }
+::view-transition-new(root) { animation: page-in .34s cubic-bezier(.22, .9, .24, 1) .16s both; }
+
 @keyframes page-in { from { opacity: 0; translate: 0 14px; } }
 .gnav { view-transition-name: gnav; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
@@ -614,3 +614,4 @@ h3 { font: 600 28px/1.25 var(--font-display); }
   border-radius: 0; corner-shape: round; -webkit-mask-box-image: none; mask-border: none;
   -webkit-mask: var(--ios-icon) center / 100% 100% no-repeat; mask: var(--ios-icon) center / 100% 100% no-repeat;
 }
+@keyframes page-out { to { opacity: 0; } }
