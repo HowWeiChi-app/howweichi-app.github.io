@@ -11,8 +11,8 @@
     juango: {
       name: '捲字', file: 'JuanGo', version: V.version || '', key: 'beta-form-v1', page: '/juango/', privacy: '/privacy/#beta',
       preview: B.preview,
-      emailTitle: '之後登入捲字要用的 Email？',
-      emailHint: '我們會為使用此 Email 登入的帳號開通 Pro，並寄送通知至此信箱。請填寫您將於 App 內登入的 Email。',
+      emailTitle: '手機 Play 商店登入的 Gmail？',
+      emailHint: '請填手機上 Play 商店目前登入的 Gmail，我們會用它加入封測名單，學校帳號、Yahoo、Hotmail 等信箱無法下載。之後請用同一個 Gmail 登入捲字，Pro 會開在這個帳號。',
       emailRule: '填您之後要<b>登入捲字的 Email</b>，我們會把 Pro 開在這個帳號',
       use: '開 Pro 和聯絡您',
       doneHint: email => `我們幫您開好 Pro 後，會寄信到 <b>${email}</b>。`,
@@ -120,7 +120,7 @@ ${T.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，資料
       const note = why ? `<p class="tf__note" role="status">${why}重新填一次，即可取得新的下載連結。</p>` : '';
       if (TESTFLIGHT) {
         el.innerHTML = `${note}<h2 class="tf__title tf__title--lg">申請 Android 封測。</h2>
-<ul class="tf__rules"><li>回答 <b>3 個問題</b>，大約 30 秒填完</li><li>我們看過後會回信，寄給您封測連結</li></ul>
+<ul class="tf__rules"><li>回答 <b>3 個問題</b>，大約 30 秒填完</li><li>Email 請填<b>手機 Play 商店登入的 Gmail</b>，學校帳號、Yahoo 等信箱無法下載</li><li>我們看過後會回信，寄給您封測連結</li></ul>
 <div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始申請'}</button></div>
 <p class="tf__fine">表單送出的資料僅用來${T.use}，詳見<a href="${T.privacy}">隱私權政策</a>。</p>`;
         return el;
