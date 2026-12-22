@@ -218,6 +218,11 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
     const dir = k > i ? 1 : -1;
     i = k;
     render(dir);
+    prepare();
+  }
+  // 開始填表就在背景做機器人檢查，按送出時不用等
+  function prepare() {
+    if (i > 0 && QUESTIONS[i].id !== 'done' && !T.preview) window.Promo.prepareToken();
   }
 
   // ---------------------------------------------------------------- 檢查和前進
@@ -280,6 +285,7 @@ ${a[q.id] ? `<div class="tf__act"><button class="btn tf__ok" type="button" data-
       btn.textContent = label;
       if (err.code === 'invalid' && err.field && indexOf(err.field) > 0) { go(indexOf(err.field)); setTimeout(() => fail(err.message), 20); }
       else fail(err.message || '送出失敗，請再試一次。', 'review');
+      prepare();
       return;
     }
     busy = false;

@@ -80,6 +80,8 @@
 
   // ---------------------------------------------------------------- Turnstile：平常看不到，需要使用者點一下時才出現在畫面下方。每次送出前拿一個新的 token
   let widget = null, waiting = null, timer = 0;
+  let pending = null, spare = null;   // 正在拿的驗證碼、事先拿好還沒用的（一個只能用一次，5 分鐘過期）
+  const FRESH = 4 * 60 * 1000;
   // 結束這次等待：有 token 就成功，沒有就帶著原因失敗
   function settle(token, why) {
     clearTimeout(timer);
@@ -90,18 +92,41 @@
   }
   // 一直沒有回應就放棄，表單不會停在「送出中」
   function limit(ms) { clearTimeout(timer); timer = setTimeout(() => settle(null, 'client-timeout'), ms); }
-  function turnstileToken() {
-    if (!C.turnstileSiteKey) return Promise.resolve('');
+  // 填表時先在背景拿好，按送出就不用等；失敗不顯示，送出時會再拿一次
+  function prepareToken() {
+    if (!C.turnstileSiteKey || pending || (spare && Date.now() - spare.at < FRESH)) return;
+    spare = null;
+    pending = requestToken().then(t => { spare = { t, at: Date.now() }; }, () => {}).finally(() => { pending = null; });
+  }
+  async function turnstileToken() {
+    if (!C.turnstileSiteKey) return '';
+    if (pending) await pending;
+    const s = spare;
+    spare = null;
+    if (s && Date.now() - s.at < FRESH) return s.t;
+    return requestToken();
+  }
+  function requestToken() {
     return new Promise((resolve, reject) => {
       const start = Date.now();
+      let again = false;
       (function ready() {
         if (window.turnstile) return go();
-        if (Date.now() - start > 8000) return reject(new Error('驗證服務載入失敗，請重新整理再試一次。'));
+        const wait = Date.now() - start;
+        if (wait > 25000) return reject(new Error('驗證服務載入失敗，請確認網路後重新整理再試一次。'));
+        // 網路不穩時第一次可能沒載到：再載一次
+        if (wait > 8000 && !again) {
+          again = true;
+          const el = document.createElement('script');
+          el.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          el.async = true;
+          document.head.append(el);
+        }
         setTimeout(ready, 100);
       })();
       function go() {
         waiting = { resolve, reject };
-        limit(20000);
+        limit(30000);
         try {
           if (widget === null) {
             const box = document.createElement('div');
@@ -168,6 +193,7 @@
         // 先拿 signed upload URL，把截圖傳到私人 bucket promo-proofs，再把路徑一起送出
         const up = await call('promo-apply', { step: 'proof', type: file.type || 'image/heic', size: file.size, turnstile: await turnstileToken() });
         if (!preview) {
+          prepareToken();   // 上傳截圖時先拿好下一個
           const r = await fetch(up.upload_url, { method: 'PUT', headers: { 'Content-Type': file.type || 'image/heic', 'x-upsert': 'false' }, body: file })
             .catch(() => null);
           if (!r || !r.ok) throw new ApiError('network', '截圖上傳失敗，請再試一次，或回去略過截圖。');
@@ -230,5 +256,5 @@
     fail('invalid');
   }
 
-  window.Promo = { config: C, api, ApiError, MESSAGES, turnstileToken, checkEmail, parsePost, PLATFORMS, checkCount, checkProof, num, reached, appliedEmail, appliedPost };
+  window.Promo = { config: C, api, ApiError, MESSAGES, turnstileToken, prepareToken, checkEmail, parsePost, PLATFORMS, checkCount, checkProof, num, reached, appliedEmail, appliedPost };
 })();

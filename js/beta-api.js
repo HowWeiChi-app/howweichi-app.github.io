@@ -49,6 +49,11 @@
     revenuecat: 'RevenueCat 沒有回應，Pro 還沒開，請稍後再試。',
     config: '後端還沒設定好（缺少 Secrets），請看 supabase/README.md。',
   };
+  // 瀏覽器端拿不到驗證碼就直接顯示原因，不送出（送了也一定被擋，還會佔掉每小時的次數）
+  const inApp = /Instagram|FBAN|FBAV|Threads|Barcelona|Line\//i.test(navigator.userAgent || '');
+  const human = () => P.turnstileToken().catch(e => {
+    throw new P.ApiError('bot', e.message + (inApp ? '也可以改用 Chrome 或 Safari 開啟這一頁。' : ''));
+  });
   async function call(name, body, key) {
     if (preview) return mock(name, body, key);
     let res;
@@ -72,9 +77,9 @@
     // app 不填是捲字；捲字送出的內容和以前一樣
     async signup(a, app = 'juango') {
       const body = { source: a.source, email: String(a.email || '').trim(), nickname: String(a.nickname || '').trim(), os: a.os, website: a.website || '' };
-      if (app === 'juango') return call('beta-signup', { ...body, turnstile: await P.turnstileToken().catch(() => '') });
+      if (app === 'juango') return call('beta-signup', { ...body, turnstile: await human() });
       if (!BANGO_READY) return mock('beta-signup', body, undefined, `${DB}-${app}`);
-      return call('beta-signup', { ...body, app, turnstile: await P.turnstileToken().catch(() => '') });
+      return call('beta-signup', { ...body, app, turnstile: await human() });
     },
     list: key => call('beta-admin', { action: 'list' }, key),
     grant: (key, id) => call('beta-admin', { action: 'grant', id }, key),

@@ -168,6 +168,11 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
     const dir = k > i ? 1 : -1;
     i = k;
     render(dir);
+    prepare();
+  }
+  // 開始填表就在背景做機器人檢查，按送出時不用等
+  function prepare() {
+    if (i > 0 && QUESTIONS[i].id !== 'done' && !P.api.preview) P.prepareToken();
   }
 
   // ---------------------------------------------------------------- 檢查和前進
@@ -241,7 +246,7 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
       const field = err.field && indexOf(err.field === 'views' ? 'views' : err.field);
       if (field > 0 && err.code === 'invalid') { go(field); setTimeout(() => fail(check(QUESTIONS[field]) || err.message), 20); }
       else fail(err.message || '送出失敗，請再試一次。', 'review');
-      if (err.code === 'closed') { remaining = 0; }
+      if (err.code === 'closed') { remaining = 0; } else prepare();
     } finally {
       busy = false;
     }
