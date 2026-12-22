@@ -3,6 +3,15 @@
   "show": 3,
   "items": [
     {
+      "slug": "privacy-ai-review",
+      "kind": "公告",
+      "title": "隱私權政策更新：AI 分析與審核",
+      "href": "#473920/",
+      "date": "2026-12-23",
+      "summary": "新增 AI 錯因分析、課本單字投稿與活動截圖審核的資料使用說明。",
+      "id": "473920"
+    },
+    {
       "slug": "privacy-name-check",
       "kind": "公告",
       "title": "隱私權政策更新：公開名稱檢查",
