@@ -215,7 +215,7 @@
   route();
 })();
 
-// 下載連結依裝置導向：iPhone／iPad 直接前往 TestFlight 跳轉頁，Android 直接開啟申請表單
+// 下載連結依裝置導向：iPhone／iPad 直接前往 App Store，Android 直接開啟申請表單
 (() => {
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -223,6 +223,6 @@
   if (!ios && !android) return;
   document.querySelectorAll('a[href="/download/juango/"]').forEach(a => {
     if (/Android|iPhone/.test(a.textContent)) return;
-    a.setAttribute('href', ios ? '/juango/go/' : '/download/juango/#get');
+    a.setAttribute('href', ios ? 'https://apps.apple.com/us/app/%E6%8D%B2%E5%AD%97-juango/id6842293590' : '/download/juango/#get');
   });
 })();

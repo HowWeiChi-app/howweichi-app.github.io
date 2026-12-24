@@ -3,6 +3,15 @@
   "show": 3,
   "items": [
     {
+      "slug": "juango-appstore",
+      "kind": "公告",
+      "title": "捲字 JuanGo iPhone 版已在 App Store 上架",
+      "href": "#316457/",
+      "date": "2026-12-24",
+      "summary": "iPhone 版 1.0.0 可免費下載；Android 仍為封測，1.1.0 新功能持續於 TestFlight 測試。",
+      "id": "316457"
+    },
+    {
       "slug": "juango-1-1-0",
       "kind": "更新",
       "title": "捲字 JuanGo 1.1.0：好友、進階分析與片語",
