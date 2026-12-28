@@ -4,7 +4,8 @@ import { phoneGeometry, phoneMaterials, phoneScreen, RATIO } from './phone.js?v=
 import { studio } from './studio.js?v=6e0bdf015c';
 const JG = window.JG, root = document.documentElement, cv = document.getElementById('gl');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * t * (t * (t * 6 - 15) + 10);
-if (JG && !JG.calm) try { start(); } catch (e) { root.classList.remove('gl'); console.warn('無法使用 3D，改用靜態圖片', e); }
+// 手機版不開 3D：單欄版型裡，翻轉換頁的手機會蓋住文字，改用排在版面裡的靜態截圖
+if (JG && !JG.calm && innerWidth > 760) try { start(); } catch (e) { root.classList.remove('gl'); console.warn('無法使用 3D，改用靜態圖片', e); }
 
 function start() {
   const R = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }), sc = new T.Scene(), FOV = 26, cam = new T.PerspectiveCamera(FOV, 1, 500, 6000);

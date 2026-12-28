@@ -17,6 +17,7 @@ $('#fly').innerHTML = W.map(w => `<span>${w[0]}</span>`).join('');
 const rows = $$('#wl li'), chips = $$('#fly span');
 // 換頁時，每個字從課本飛到單字冊的那一格
 function fly(t) {
+  if (innerWidth <= 760) t = 0;   // 手機版不飛字，免得蓋住標題
   chips.forEach((c, i) => {
     const k = clamp((t - .12 - i * .045) / .5), on = !calm && t > 0 && t < 1 && k > 0 && k < 1; c.style.visibility = on ? 'visible' : 'hidden';
     if (!calm) rows[i].style.opacity = t <= 0 || t >= 1 ? 1 : clamp((k - .86) / .14);
@@ -55,7 +56,7 @@ function frame(dt) {
     o.top = tops[i]; o.cover = i < S.length - 1 ? clamp(1 - tops[i + 1] / vh) : 0;
     if (tops[i] >= vh || o.cover >= 1) o.time = 0; else if (tops[i] < vh * .5 && o.cover < .5) o.time += dt;
     if (tops[i] < vh * .62) o.el.classList.add('show');
-    if (!calm && tops[i] < vh) { const t = o.cover > 0 && o.cover < 1 ? `scale(${1 - o.cover * .06})` : ''; if (o.t !== t) o.s.style.transform = o.t = t; }
+    if (!calm && innerWidth > 760 && tops[i] < vh) { const t = o.cover > 0 && o.cover < 1 ? `scale(${1 - o.cover * .06})` : ''; if (o.t !== t) o.s.style.transform = o.t = t; }
   });
   DEMO.forEach(d => { const o = d[0]; if (!calm && (o.top >= vh || o.cover >= 1) && d[4] !== -1 && d[4] !== 0) { d[3](0); d[4] = 0; return; } if (o.top < vh && o.cover < 1 || d[4] === -1) { const p = calm ? 1 : clamp((o.time - d[1]) / d[2]); if (p !== d[4]) { d[4] = p; d[3](p); } } });
   fly(at('new').cover);
