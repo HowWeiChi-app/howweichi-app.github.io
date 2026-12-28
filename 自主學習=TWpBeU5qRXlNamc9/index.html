@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>捲字 JuanGo｜英文單字複習 App</title>
+<title>捲字、集問、校板｜自主學習成果報告</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="拍攝課本即可建立單字冊，並可與同學共用清單、進行單字對戰。">
+<meta name="description" content="捲字、集問與校板的自主學習成果報告。">
 <link rel="icon" href="img/logo.webp">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="css/site.css?v=d48195e22a">
+<link rel="stylesheet" href="fonts/fonts.css?v=ba7ddcc0">
+<link rel="stylesheet" href="css/site.css?v=02f9fbbd">
 <link rel="stylesheet" href="css/story.css?v=62ac8d6f">
+<link rel="stylesheet" href="css/report.css?v=61367388">
 <script>document.documentElement.classList.add('js')</script>
 </head><body>
-<a class="skip" href="#daily">跳到內容</a>
+<a class="skip" href="#why">跳到內容</a>
 <header id="bar">
-  <a href="#top" class="brand"><img src="img/logo.webp" alt="" width="36" height="36">捲字 JuanGo</a>
-  <nav aria-label="主選單"><a href="#daily" data-to="share">收集單字</a><a href="#share" data-to="level">共同學習</a><a href="#level" data-to="habit">準備考試</a><a href="#habit" data-to="rank">習慣與外觀</a><a href="#rank">成績與下載</a></nav>
-  <p id="count" aria-hidden="true"><b>1</b> / 24</p>
+  <a href="#top" class="brand"><span class="b0"><img src="img/logo.webp" alt="" width="36" height="36"><img src="img/wengo.png" alt="" width="36" height="36"><img src="img/bango.png" alt="" width="36" height="36">自主學習成果報告</span><span class="b1"><img src="img/logo.webp" alt="" width="36" height="36">捲字 JuanGo</span><span class="b2"><img src="img/wengo.png" alt="" width="36" height="36">集問 WenGo</span><span class="b3"><img src="img/bango.png" alt="" width="36" height="36">校板 BanGo（暫名）</span></a>
+  <nav aria-label="主選單"><a href="#why" data-to="jg">問題與方法</a><a href="#jg" data-to="wg" data-app="juango">捲字</a><a href="#wg" data-to="bg" data-app="wengo">集問</a><a href="#bg" data-to="time" data-app="bango">校板</a><a href="#time">成果與反思</a></nav>
+  <p id="count" aria-hidden="true"><b>1</b> / 25</p>
   <button id="play" type="button" aria-label="暫停播放" title="暫停播放（空白鍵）" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" d="M8 4.500v15l12-7.500z"/><path class="i-again" d="M12 5a7 7 0 1 1-6.700 5l2.100.6A4.800 4.800 0 1 0 12 7.200V10L7.500 6 12 2z"/></svg></button>
 </header>
 <nav id="rail" aria-label="投影片"></nav>
@@ -23,29 +23,41 @@
 <div id="fly" aria-hidden="true"></div>
 
 <main>
-<section id="top" data-name="開場" style="--hold:0vh"><div class="s hero"><div class="in">
+<section id="top" data-name="封面" style="--hold:0vh"><div class="s hero"><div class="in">
   <div class="txt">
-    <p class="hand">師大附中學生自主學習專案</p>
-    <h1>捲字<br>JuanGo</h1>
-    <p class="lead">今日要背的單字，<br class="m">已為您排定。</p>
-    <p class="tag">涵蓋國中小至托福・間隔複習・免費下載</p>
+    <p class="hand">師大附中 1679 班　自主學習成果報告</p>
+    <h1>捲字<br>集問<br>校板</h1>
+    <p class="lead"><span class="nb">把 AI 用在需要的地方，</span><span class="nb">並檢查它的答案。</span></p>
+    <ul class="names"><li><i>04</i>江翊豪</li><li><i>25</i>陳冠瑋</li><li><i>26</i>陳昱齊</li></ul>
   </div>
   <div class="duo">
-    <div class="stage p2" data-p="2" data-scr="board-serif" data-ry="-.5" data-rx=".04" data-rz="-.09"><img src="img/board-serif.webp" alt="捲字賽季排行畫面"></div>
-    <div class="stage p1" data-p="1" data-scr="scan" data-ry=".3" data-rx=".04" data-rz=".05"><img src="img/scan.webp" alt="捲字掃描畫面：課本上已圈選 8 個單字"></div>
+    <div class="stage p2" data-p="2" data-scr="wengo-feed" data-ry="-.42" data-rx=".04" data-rz="-.08"><img src="img/wengo-feed.webp" alt="集問探索頁：匿名提問"></div>
+    <div class="stage p3" data-p="3" data-scr="bango-agent" data-ry=".42" data-rx=".04" data-rz=".08"><img src="img/bango-agent.webp" alt="校板代理人頁：公告整理成待辦"></div>
+    <div class="stage p1" data-p="1" data-scr="scan" data-ry=".12" data-rx=".04" data-rz=".02"><img src="img/scan.webp" alt="捲字掃描畫面：課本上已圈選 8 個單字"></div>
   </div>
 </div></div></section>
 
-<section id="daily" data-name="每日複習" style="--hold:0vh"><div class="s "><div class="in two">
-<div class="stage p1" data-p="1" data-scr="home" data-ry="0.32" data-rx=".03" data-rz="-0.04"><img src="img/home.webp" alt="捲字主頁：今日新字與待複習單字"></div>
-  <div class="txt">
-    <h2>開啟即可開始。</h2>
-    <p class="body">主頁列出今日的新字與待複習單字。答對，間隔拉長；答錯，較快再次出現。</p>
-    <div class="box srs"><div class="srshead"><div><b lang="en">accumulate</b><span>累積；積聚</span></div><p id="srsmsg"></p></div><ol id="steps"></ol></div>
-  </div>
+<section id="why" data-name="動機" style="--hold:0vh"><div class="s tint"><div class="in col">
+<div class="head"><h2><span class="nb">三個問題，</span><span class="nb">三款 App。</span></h2><p class="body">從高中生每天遇到的問題開始。</p></div>
+  <ul class="qs">
+    <li><p class="wt">背單字</p><h3>單字 App 價格偏高，<br>功能也不齊全。</h3><p>需要的功能分散在不同的 App，完整功能多半要付費。</p><div class="to"><img src="img/logo.webp" alt=""><b>捲字 JuanGo</b><span>一款 App 完成蒐集、複習與對戰</span></div></li>
+    <li data-app="wengo"><p class="wt">上課發問</p><h3>遇到不懂的地方，<br>學生不敢發問。</h3><p>現在的教育環境，讓許多疑問停留在心裡，沒有說出口。</p><div class="to"><img src="img/wengo.png" alt=""><b>集問 WenGo</b><span>匿名提問，讓老師看見全班的疑問</span></div></li>
+    <li data-app="bango"><p class="wt">看校網公告</p><h3>公告太多，<br>容易錯過截止日。</h3><p>重要日期常寫在內文裡，<br>看到時可能已經截止。</p><div class="to"><img src="img/bango.png" alt=""><b>校板 BanGo<small class="tmp">暫名</small></b><span>把公告整理成待辦，附上原句</span></div></li>
+  </ul>
 </div></div></section>
 
-<section id="scan" data-name="拍照掃描" style="--hold:0vh"><div class="s mint"><div class="in two book">
+<section id="role" data-name="AI 與程式的分工" style="--hold:0vh"><div class="s white"><div class="in col">
+<div class="head"><h2><span class="nb">先決定，</span><span class="nb">哪裡該用 AI。</span></h2><p class="body">每次結果都必須相同的事，交給程式計算；需要理解語意的事，才交給 AI。</p></div>
+  <div class="roles"><div class="box rl"><h3>程式計算</h3><ul><li><img src="img/logo.webp" alt="捲字"><b>複習日期</b><span>答對後依 1、2、4、7、15、30 天安排</span></li><li><img src="img/logo.webp" alt="捲字"><b>課本版面</b><span>依規則分出課文與側欄</span></li><li><img src="img/bango.png" alt="校板"><b>公告日期</b><span>從原文找出，不讓 AI 自己寫</span></li></ul></div>
+  <div class="box rl ai"><h3>AI 判斷</h3><ul><li><img src="img/logo.webp" alt="捲字"><b>片語辨識</b><span>自行微調的模型，在手機上執行</span></li><li><img src="img/logo.webp" alt="捲字"><b>錯因說明</b><span>Claude，結果再由程式核對</span></li><li><img src="img/bango.png" alt="校板"><b>公告待辦</b><span>Apple 裝置端模型，判斷學生要不要做</span></li></ul></div></div>
+  <p class="fine">圖示代表所屬的 App。集問的 AI 功能仍在規劃。</p>
+</div></div></section>
+
+<section data-app="juango" id="jg" data-name="捲字" data-inv style="--hold:0vh"><div class="s app"><div class="in one">
+<div class="apx"><img src="img/logo.webp" alt="" width="200" height="200"><div class="txt"><p class="no">第 一 款 App</p><h2>捲字</h2><p class="en">JuanGo</p><p class="lead">拍下課本，建立自己的單字冊。</p><dl><div><dt>目前狀態</dt><dd>iPhone 版已上架，Android 版測試中</dd></div><div><dt>AI 用在哪裡</dt><dd>片語辨識、查字、錯因說明</dd></div></dl></div></div>
+</div></div></section>
+
+<section data-app="juango" id="scan" data-name="拍照掃描" style="--hold:0vh"><div class="s tint"><div class="in two book">
   <div class="txt">
     <h2>拍攝一頁課本，<br>即成一本單字冊。</h2>
     <p class="body">對準課本拍照，單字與片語皆可點選，亦可從相簿選取照片。</p>
@@ -57,7 +69,7 @@
   </div>
 </div></div></section>
 
-<section id="book" data-name="單字冊" style="--hold:0vh"><div class="s white"><div class="in two">
+<section data-app="juango" id="book" data-name="單字冊" style="--hold:0vh"><div class="s white"><div class="in two">
   <div class="stage p1" data-p="1" data-scr="list" data-ry=".32" data-rx=".03" data-rz="-.04"><img src="img/list.webp" alt="捲字清單「夜市 Lesson 4」，列出 8 個單字與中文"></div>
   <div class="txt">
     <h2>選取的單字，<br>自動成冊。</h2>
@@ -66,211 +78,180 @@
   </div>
 </div></div></section>
 
-<section id="card" data-name="例句" style="--hold:0vh"><div class="s"><div class="in two flip">
-  <div class="txt">
-    <h2>每個單字，<br>皆附例句。</h2>
-    <p class="body">透過例句了解單字用法，附中文翻譯，句中單字亦可點選查詢。</p>
-    <div class="box sent"><p class="sw"><b lang="en">vehicle</b><span>/ˈviːikl/ n.</span></p><p id="sent" lang="en"></p><p id="szh">電動車輛在城市裡越來越受歡迎，因為它們產生較少的汙染。</p></div>
-  </div>
-  <div class="stage p1" data-p="1" data-scr="explore-vehicle" data-ry="-.32" data-rx=".03" data-rz=".05"><img src="img/explore-vehicle.webp" alt="捲字的 vehicle 字卡：音標、中文、例句與翻譯"></div>
-</div></div></section>
-
-<section id="phrase" data-name="片語" style="--hold:0vh"><div class="s gold"><div class="in two flip">
-<div class="txt">
-    <h2>單字之外，<br>亦可查詢片語。</h2>
-    <p class="body">收錄 628 個片語。過去式與進行式皆可查詢，拍照掃描時亦可直接點選。</p>
-    <div class="box ph"><p id="phs" lang="en">The wedding <mark>took place</mark> in June.</p><div id="phr"><b lang="en">take place</b><strong>發生；舉行</strong></div></div>
-    <p class="fine">HWC Chunker 2.0（Beta）可從文章中自動找出片語，僅 iPhone 提供。</p>
-  </div>
-  <div class="stage p1" data-p="1" data-scr="phrase" data-ry="-0.32" data-rx=".03" data-rz="0.05"><img src="img/phrase.webp" alt="捲字查詢 by heart 的片語卡：詞性、中文與例句"></div>
-</div></div></section>
-
-<section id="ai" data-name="AI 翻譯" style="--hold:0vh"><div class="s lilac"><div class="in two">
-  <div class="stage p1" data-p="1" data-scr="ai" data-ry=".32" data-rx=".03" data-rz="-.05"><img src="img/ai.webp" alt="捲字確認單字畫面：crowdfunding 由 AI 譯為「透過多人捐款來籌措資金」，並標示 AI 生成"></div>
-  <div class="txt">
-    <h2>未收錄的字，<br>由 AI 翻譯。</h2>
-    <p class="body">字典未收錄的單字，加入時將自動譯為中文。結果標示為 AI 生成，字義可自行修改。</p>
-    <div class="box aib"><b lang="en">crowdfunding</b><ol id="ais"><li>字典未收錄</li><li>正在翻譯…</li><li><strong>透過多人捐款來籌措資金</strong><span>AI 生成</span></li></ol></div>
-  </div>
-</div></div></section>
-
-<section id="shelf" data-name="課文書架" style="--hold:0vh"><div class="s mint"><div class="in two flip">
-<div class="txt">
-    <h2>讓課本成為<br>可查字的電子書。</h2>
-    <p class="body">課文依書、課、頁整理，整課單字皆可點選查詢。</p>
-    <ol class="tri"><li><b>拍攝</b><span>拍攝課本或自相簿匯入</span></li><li><b>整理</b><span>依書、課、頁歸檔</span></li><li><b>點字</b><span>整課單字皆可查詢</span></li></ol>
-    <p class="fine">免費版可試用 1 課（最多 3 頁）。</p>
-  </div>
-  <div class="stage p1" data-p="1" data-scr="textbook" data-ry="-0.32" data-rx=".03" data-rz="0.05"><img src="img/textbook.webp" alt="捲字課文頁：生字、片語與文法重點分色標示"></div>
-</div></div></section>
-
-<section id="books" data-name="課本單字" style="--hold:0vh"><div class="s gold"><div class="in two">
-<div class="stage p1" data-p="1" data-scr="books" data-ry="0.32" data-rx=".03" data-rz="-0.05"><img src="img/books.webp" alt="捲字課本單字：搜尋已公開的課次、查看自己的投稿"></div>
-  <div class="txt">
-    <h2>一人整理，<br>全體共用。</h2>
-    <p class="body">使用者可投稿課本各課的單字，經審核通過後，即開放所有使用者搜尋與加入。</p>
-    <ol class="tri"><li><b>投稿</b><span>拍照、貼上或輸入</span></li><li><b>審核</b><span>僅送出單字、詞性與中文</span></li><li><b>加入</b><span>整課存入個人字庫</span></li></ol>
-    <p class="fine">課本單字為 Beta 功能。免費版可儲存 1 課，自行投稿者不計入。</p>
-  </div>
-</div></div></section>
-
-<section id="share" data-name="分享代碼" style="--hold:0vh"><div class="s tint"><div class="in two flip">
-  <div class="txt">
-    <h2>八個字元，<br>分享整冊單字。</h2>
-    <p class="body">將單字冊轉為分享代碼，對方輸入後即可加入整份清單。</p>
-    <div id="code" role="img" aria-label="分享代碼示範：K7Q3-P9XM"></div>
-    <div class="exp"><p id="expmsg" aria-live="polite"></p><div class="seg" id="exp" role="group" aria-label="分享期限"></div></div>
-  </div>
-  <div class="stage p1" data-p="1" data-scr="code" data-ry="-.34" data-rx=".03" data-rz=".05"><img src="img/code.webp" alt="捲字選擇分享期限的畫面，目前選 3 天"></div>
-</div></div></section>
-
-<section id="group" data-name="共同清單" style="--hold:0vh"><div class="s sky"><div class="in two">
-  <div class="stage p1" data-p="1" data-scr="group" data-ry=".3" data-rx=".03" data-rz="-.05"><img src="img/group.webp" alt="捲字群組「二年三班」：群組代碼與 QR code、共同清單與群組積分榜"></div>
-  <div class="txt">
-    <h2>一份清單，<br>全班共用。</h2>
-    <p class="body">建立群組後，成員皆可將單字加入共同清單，並存入個人字庫複習。</p>
-    <div class="box shared"><div class="sh"><b>第一次段考</b><span><b id="gn">0</b> 個字</span></div><ul id="adds"></ul></div>
-  </div>
-</div></div></section>
-
-<section id="friends" data-name="好友" style="--hold:0vh"><div class="s gold"><div class="in two flip">
-  <div class="txt">
-    <h2>加入好友，<br>比較積分。</h2>
-    <p class="body">掃描 QR code 或輸入好友代碼即可加入，並可查看好友的上線狀態、直接邀請對戰。</p>
-    <ul id="pals"></ul>
-  </div>
-  <div class="duo">
-    <div class="stage p2" data-p="2" data-scr="friends-add" data-ry="-.5" data-rx=".04" data-rz=".08"><img src="img/friends-add.webp" alt="捲字加好友畫面，顯示 QR code 與好友代碼"></div>
-    <div class="stage p1" data-p="1" data-scr="friends-serif" data-ry=".26" data-rx=".03" data-rz="-.04"><img src="img/friends-serif.webp" alt="捲字好友積分榜"></div>
-  </div>
-</div></div></section>
-
-<section id="battle" data-name="單字對戰" data-inv style="--hold:0vh"><div class="s red"><div class="in two flip">
-  <div class="txt">
-    <h2>單字對戰，<br>即時較量。</h2>
-    <p class="body">一局 10 題，每題 10 秒，答得越快分數越高。系統將配對積分相近的玩家，亦可建立房間邀請好友。</p>
-    <div class="duel" role="img" aria-label="對戰示範：persuade 的意思選「說服」，答對得 91 分">
-      <div class="dq"><b lang="en">persuade</b><span id="dsec">10</span></div><div class="dbar"><i id="dbar"></i></div>
-      <ul id="dopt"><li>說服</li><li>猶豫</li><li>承認</li><li>避免</li></ul>
-      <p class="dsc"><span>HowWeiChi <b id="dme">188</b></span><span>柚子 <b>170</b></span></p>
-    </div>
-  </div>
-  <div class="duo">
-    <div class="stage p2" data-p="2" data-scr="battle-result" data-ry="-.46" data-rx=".04" data-rz=".08"><img src="img/battle-result.webp" alt="對戰結果：705 比 612 獲勝"></div>
-    <div class="stage p1" data-p="1" data-scr="battle-question" data-ry=".28" data-rx=".03" data-rz="-.05"><img src="img/battle-question.webp" alt="對戰第 3 題：persuade 四選一"></div>
-  </div>
-</div></div></section>
-
-<section id="board" data-name="排行榜" data-inv style="--hold:0vh"><div class="s ink"><div class="in two">
-  <div class="stage p1" data-p="1" data-scr="board" data-ry=".3" data-rx=".03" data-rz="-.04"><img src="img/board.webp" alt="捲字賽季排行：名次、段位、勝率與積分"></div>
-  <div class="txt">
-    <h2>賽季排行，<br>即時更新。</h2>
-    <p class="body">每兩個月為一賽季，完成 10 場排位賽即列入排行。</p>
-    <ol id="ladder" aria-label="排行榜示範"></ol>
-  </div>
-</div></div></section>
-
-<section id="level" data-name="程度測驗" style="--hold:0vh"><div class="s white"><div class="in col">
-<div class="head"><h2><span class="nb">先測程度，</span><span class="nb">再排進度。</span></h2><p class="body">首次使用時完成測驗，再設定考試日期，每日份量即排定完成。</p></div>
-  <ul class="tiles">
-    <li><p class="num"><b id="lq">18</b> 題</p><div class="pips" id="lqp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>程度測驗</h3><p>約 3 分鐘，題目依作答調整難度</p></li>
-    <li><p class="num"><small>第</small><b id="ll">4</b> 級</p><div class="pips" id="llp"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>找到起點</h3><p>推定您的大考詞彙級數（第 1 至 6 級）</p></li>
-    <li><p class="num"><b id="ld">D-30</b></p><div class="pips one"><i id="ldp"></i></div><h3>考前倒數</h3><p>依剩餘天數，安排每日的新字</p></li>
+<section data-app="juango" id="decide" data-name="自主設計" style="--hold:0vh"><div class="s tint"><div class="in col">
+<div class="head"><h2><span class="nb">這些設計，</span><span class="nb">由我們決定。</span></h2></div>
+  <ul class="modes dc">
+    <li><div class="demo ui2"><div class="stage p2" data-p="2" data-scr="vehicle-1129" data-ry=".14" data-rx=".02" data-rz="0"><img src="img/vehicle-1129.webp" alt="11 月 29 日版本的字卡"></div><i></i><div class="stage p1" data-p="1" data-scr="explore-vehicle" data-ry="-.14" data-rx=".02" data-rz="0"><img src="img/explore-vehicle.webp" alt="重新設計後的字卡"></div></div><h3>介面重新設計</h3><p>同學回饋「配色與詞性標示不夠顯眼」。左為 11 月 29 日，右為開發中的 1.1.1 版</p></li>
+    <li><div class="demo ds" lang="en"><p class="syl"><b>re</b><span>cord</span></p><small>n. 紀錄</small><p class="syl"><span>re</span><b>cord</b></p><small>v. 記錄；錄製</small></div><h3>重音與字義</h3><p>拼字相同、讀音不同，意思就不同。共 82 組（重音 62、母音 20），由使用者選擇</p></li>
+    <li><div class="demo db"><b lang="en">persuade</b><span class="ok">說服</span><span>猶豫</span><span>承認</span></div><h3>單字對戰</h3><p>一局 10 題，每題 10 秒，與積分相近的玩家即時比賽</p></li>
+    <li><div class="demo dt"><span>投稿</span><i></i><span>審核</span><i></i><span>全體共用</span></div><h3>課本單字</h3><p>一人整理一課單字，審核通過後，所有人都能加入</p></li>
   </ul>
 </div></div></section>
 
-<section id="banks" data-name="字庫" style="--hold:0vh"><div class="s "><div class="in col">
-<div class="head"><h2><span class="nb">從國中小，</span><span class="nb">到托福。</span></h2><p class="body">內建 10,400+ 個單字與例句。大考詞彙與學測考古題永久免費。</p></div>
-  <ul class="bank" id="bank"></ul>
-</div></div></section>
-
-<section id="modes" data-name="練習題型" style="--hold:0vh"><div class="s white"><div class="in col">
-<div class="head"><h2><span class="nb">從辨識，</span><span class="nb">到拼寫。</span></h2><p class="body">同一單字以不同題型反覆練習，難度隨熟練度提升。</p></div>
-  <ul class="modes">
-    <li><div class="demo d1"><b lang="en">journey</b><span id="m1">旅程</span><span>海報</span></div><h3>辨識</h3><p>翻卡與英翻中，無法作答時可選「不知道」</p></li>
-    <li><div class="demo d2" lang="en"><p>She became <em id="m2">fluent</em> in Spanish.</p></div><h3>回想</h3><p>中翻英與克漏字，依例句選出空格中的單字</p></li>
-    <li><div class="demo d3" lang="en" id="m3"></div><h3>拼寫</h3><p>拼字題附提示，英式與美式拼法皆視為正確</p></li>
-    <li><div class="demo d4" id="m4"></div><h3>聽辨</h3><p>聆聽發音，選出中文或英文，可慢速重播</p></li>
-  </ul>
-</div></div></section>
-
-<section id="exam" data-name="學測考古題" style="--hold:0vh"><div class="s sky"><div class="in two">
-<div class="stage p1" data-p="1" data-scr="exam" data-ry="0.32" data-rx=".03" data-rz="-0.05"><img src="img/exam.webp" alt="捲字考古題：115 學年度學測英文詞彙題第 1 題"></div>
-  <div class="txt">
-    <h2>近三年學測，<br>選擇題練習。</h2>
-    <p class="body">113 至 115 學年度學測英文的選擇題，可整份作答，亦可依題型練習。不熟悉的單字可一次加入「我的單字」。</p>
-    <div class="box ex"><div class="sh"><b>115 學年度</b><span><b id="exn">45</b> 題</span></div><ul id="exl"></ul></div>
-    <p class="free">考古題永久免費</p>
+<section data-app="juango" id="layout" data-name="課本版面辨識" style="--hold:0vh"><div class="s white"><div class="in two book">
+<div class="txt">
+    <h2>難題一：<br>課本不只有課文。</h2>
+    <p class="body">Apple 的模型能認出每個字，卻不知道哪些是課文。側欄、筆記與單字表混在一起，因此另外設計了判斷規則。</p>
+    <ol class="tri rm" id="rm"><li><b>逐區判斷</b><span>側欄、補充框、頁尾單字表</span></li><li><b>排除筆跡</b><span>鉛筆筆記與行間註記</span></li><li><b>只留課文</b><span>重新接回完整段落</span></li></ol>
+  </div>
+  <div class="scan">
+    <div class="paper pg" id="pg" lang="en"><h3>A Walk in the Park</h3><div class="cols"><div class="main"><p>Every morning, Lily takes a walk in the park near her house. She likes to watch the birds and listen to the wind in the trees.</p><p>One day she found a small dog sitting alone under a bench. It looked so tired that she shared her bread with it.</p></div><div class="side"><p data-k="0" data-t="側欄">Did you know? Parks help cities stay cool.</p><p data-k="0" data-t="補充框">so … that …</p></div></div><p class="note" data-k="1" data-t="手寫筆記" lang="zh-Hant">bench 長椅！！</p><p class="foot" data-k="0" data-t="單字表">bench n.　alone adj.　share v.</p></div>
+    <div class="stage p1" data-p="1" data-scr="textbook" data-ry="-.3" data-rx=".03" data-rz=".05"><img src="img/textbook.webp" alt="捲字課文頁：生字、片語與文法重點分色標示"></div>
   </div>
 </div></div></section>
 
-<section id="stats" data-name="進階分析" style="--hold:0vh"><div class="s lilac"><div class="in two">
+<section data-app="juango" id="chunk" data-name="片語理解" style="--hold:0vh"><div class="s tint"><div class="in col">
+<div class="head"><h2><span class="nb">難題二：</span><span class="nb">片語會被拆開。</span></h2><p class="body">turn off 中間可以插入其他字，清單只能比對相連的字。我們改用模型，替每個字標上「片語開頭」、「片語其餘的字」或「不是片語」。目前上線的 2.0 多半還抓不到被拆開的片語，第 9 輪尚未上線。</p></div>
+  <div class="box bio"><ol id="bio" lang="en"></ol><p id="ckm"></p></div>
+</div></div></section>
+
+<section data-app="juango" id="model" data-name="資料與模型" style="--hold:0vh"><div class="s white"><div class="in col">
+<div class="head"><h2><span class="nb">微調一個</span><span class="nb">手機跑得動的模型。</span></h2><p class="body">以開源的 MiniLM 為基礎，用自行整理的資料微調，下載後可在 iPhone 上離線辨識片語。</p></div>
+  <ol class="tiles pipe" id="pipe"><li><p class="num"><b>6.1</b>萬句</p><h3>整理資料</h3><p>新聞、例句與自行造句。標註以規則為主，部分由 Claude、Gemini 協助</p></li><li><p class="num"><b>2,260</b>萬</p><h3>微調模型</h3><p>參數數量。每一輪依找到的錯誤修正資料</p></li><li><p class="num"><b>22</b>MB</p><h3>放進手機</h3><p>轉成 Core ML 格式並壓縮，可以離線執行</p></li></ol>
+  <p class="fine">資料量為第 9 輪。目前上線的是第 8 輪訓練出的 HWC Chunker 2.0。</p>
+</div></div></section>
+
+<section data-app="juango" id="eval" data-name="評估與取捨" style="--hold:0vh"><div class="s tint"><div class="in col">
+<div class="head"><h2><span class="nb">先訂標準，</span><span class="nb">再看成績。</span></h2><p class="body">自第 5 輪起，訓練前先寫好採用條件，練完再用沒有放進訓練的題目測試，決定要不要換。</p></div>
+  <ul class="rds" id="rd"><li><b>第 5 輪</b><span>一般句子的召回率</span><p><em>81%</em><i></i><strong data-f="81" data-n="75" data-u="%">75%</strong></p><small>動詞加副詞進步，<br>但一般句子退步，不採用</small></li><li><b>第 9 輪</b><span>被隔開的片語，共 59 題</span><p><em>2</em><i></i><strong data-f="2" data-n="45">45</strong></p><small class="ok">達到標準，列為下一版候選</small></li><li><b>第 10 輪</b><span>固定三字片語，共 24 題</span><p><em>24</em><i></i><strong data-f="24" data-n="17">17</strong></p><small>低於門檻 22 題，不採用</small></li></ul>
+  <p class="fine">各輪考題不同，只能比較同一輪的前後。考題與答案由 AI 協助製作，尚未經人工全面複核。<br>目前上線的是第 8 輪（HWC Chunker 2.0）：四項條件通過三項，多標略超過上限，實際試用後決定採用。</p>
+</div></div></section>
+
+<section data-app="juango" id="limit" data-name="模型的限制" style="--hold:0vh"><div class="s white"><div class="in two">
 <div class="txt">
-    <h2>弱點所在，<br>一目了然。</h2>
-    <p class="body">從作答紀錄找出最弱的級數與詞性，並估算考前可學完的範圍。</p>
-    <div class="box why"><p class="wt">AI 錯因分析</p><div class="wp"><p lang="en"><b>ad<em>a</em>pt</b><span lang="zh-Hant">使適應</span></p><p lang="en"><b>ad<em>o</em>pt</b><span lang="zh-Hant">採用</span></p></div><p id="wm">僅差一個母音。記法：ad<b>apt</b> 含有 apt（合適的），表示調整到合適。</p></div>
-    <p class="free">捲字 Pro 功能</p>
+    <h2>練過的認得，<br>沒練過的常漏掉。</h2>
+    <p class="body">對沒練過的片語，模型只學會一部分。中間隔了 4 個字以上時，也常常漏抓。</p>
+  </div>
+  <div class="box lm"><p class="wt">第 9 輪：找出被隔開的片語</p><ul id="lm"></ul><p class="fine">兩份考題合計。沒練過的只有 18 題，僅供參考。</p></div>
+</div></div></section>
+
+<section data-app="juango" id="check" data-name="避免 AI 說錯" style="--hold:0vh"><div class="s tint"><div class="in two flip">
+<div class="txt">
+    <h2>AI 的答案，<br>由程式再檢查。</h2>
+    <p class="body">AI 分析答錯的原因時，可能把不相近的字說成相近，所以前後都由程式把關。</p>
+    <ol class="tri" id="ct"><li><b>程式</b><span>先找出拼字真的相近的字</span></li><li><b>AI</b><span>說明差異，並提供記法</span></li><li><b>程式</b><span>再核對一次，不相近就整組刪除</span></li></ol>
+    <div class="box why"><div class="wp"><p lang="en"><b>ad<em>a</em>pt</b><span lang="zh-Hant">使適應</span></p><p lang="en"><b>ad<em>o</em>pt</b><span lang="zh-Hant">採用</span></p></div></div>
+  </div>
+  <div class="stage p1" data-p="1" data-scr="stats3" data-ry="-.32" data-rx=".03" data-rz=".05"><img src="img/stats3.webp" alt="捲字進階分析：各級數與詞性的答對率、AI 錯因分析與常錯字"></div>
+</div></div></section>
+
+<section data-app="wengo" id="wg" data-name="集問" data-inv style="--hold:0vh"><div class="s app"><div class="in one">
+<div class="apx"><img src="img/wengo.png" alt="" width="200" height="200"><div class="txt"><p class="no">第 二 款 App</p><h2>集問</h2><p class="en">WenGo</p><p class="lead">匿名發問，讓老師看見全班的疑問。</p><dl><div><dt>目前狀態</dt><dd>開發中，介面與基本流程完成</dd></div><div><dt>AI 用在哪裡</dt><dd>提問分類、核對與彙整（規劃中）</dd></div></dl></div></div>
+</div></div></section>
+
+<section data-app="wengo" id="wengo" data-name="集問提問" style="--hold:0vh"><div class="s tint"><div class="in two flip">
+<div class="txt">
+    <h2>不敢當面問，<br>就匿名發問。</h2>
+    <p class="body">拍下題目並寫出卡住的地方，即可匿名發問。考卷上的姓名與座號會先在手機上遮蔽。</p>
+    <ul class="mini"><li>匿名提問</li><li>同學互相解答</li><li>教師認證</li><li>依單元整理題庫</li></ul>
+    <p class="fine">開發中畫面。遮蔽功能已完成；截圖中的分類、AI 核對、題目與人數為示範。</p>
   </div>
   <div class="duo">
-    <div class="stage p2" data-p="2" data-scr="stats3" data-ry="-0.46" data-rx=".03" data-rz="0.08"><img src="img/stats3.webp" alt="進階分析：各級數與詞性的答對率、AI 錯因分析與常錯字"></div>
-    <div class="stage p1" data-p="1" data-scr="stats" data-ry="0.28" data-rx=".03" data-rz="-0.05"><img src="img/stats.webp" alt="進階分析：學習建議與弱點分析"></div>
+    <div class="stage p2" data-p="2" data-scr="wengo-thread" data-ry="-.42" data-rx=".04" data-rz=".07"><img src="img/wengo-thread.webp" alt="集問討論串：匿名提問與通過教師認證的回答"></div>
+    <div class="stage p1" data-p="1" data-scr="wengo-ask" data-ry=".26" data-rx=".03" data-rz="-.04"><img src="img/wengo-ask.webp" alt="集問發問頁：考卷上的姓名與座號已遮蔽"></div>
   </div>
 </div></div></section>
 
-<section id="habit" data-name="學習習慣" style="--hold:0vh"><div class="s "><div class="in two flip">
+<section data-app="wengo" id="teach" data-name="集問課堂端" style="--hold:0vh"><div class="s white"><div class="in two flip">
 <div class="txt">
-    <h2>每日累積，<br>皆有紀錄。</h2>
-    <p class="body">連續天數、學過的單字與晨間練習，皆可獲得徽章。共 12 種徽章，每種 5 個等級。</p>
-    <div class="box cal"><div class="sh"><b>連續練習</b><span><b id="cn">30</b> 天</span></div><div id="cal" aria-hidden="true"></div><p id="cm"></p></div>
-    <ul class="mini"><li>每日提醒</li><li>學習日曆</li><li>分享到限時動態</li><li>Siri 捷徑（iPhone）</li></ul>
+    <h2>全班的疑問，<br>老師一次看見。</h2>
+    <p class="body">規劃由 AI 把相近的提問整理在一起，老師再依人數安排講解時間。AI 只提供建議，由老師決定。</p>
+    <div class="box ts"><div class="sh"><b>牛頓力學</b><span><b id="tn">28</b> 位同學提問</span></div><ul id="tl"></ul></div>
+    <p class="fine">示範資料。AI 分類、核對與彙整尚在規劃，尚未完成。</p>
   </div>
-  <div class="stage p1" data-p="1" data-scr="badges" data-ry="-0.32" data-rx=".03" data-rz="0.05"><img src="img/badges.webp" alt="捲字成就頁：連續天數徽章與全部徽章"></div>
+  <div class="stage p1" data-p="1" data-scr="wengo-teach" data-ry="-.32" data-rx=".03" data-rz=".05"><img src="img/wengo-teach.webp" alt="集問老師備課頁：68% 的同學卡在受力分析畫圖"></div>
 </div></div></section>
 
-<section id="themes" data-name="外觀" style="--hold:0vh"><div class="s tint"><div class="in two themes">
-<div class="duo">
-    <div class="stage p2" data-p="2" data-scr="theme2" data-ry="-0.45" data-rx=".03" data-rz="-0.08"><img id="ti2" src="img/themes/phoenix-dark-system.webp" alt="同一張字卡的深色外觀"></div>
-    <div class="stage p1" data-p="1" data-scr="theme" data-ry="0.28" data-rx=".03" data-rz="0.05"><img id="ti1" src="img/themes/phoenix-light-system.webp" alt="套用所選主題色的字卡"></div>
+<section data-app="bango" id="bg" data-name="校板" data-inv style="--hold:0vh"><div class="s app"><div class="in one">
+<div class="apx"><img src="img/bango.png" alt="" width="200" height="200"><div class="txt"><p class="no">第 三 款 App</p><h2>校板</h2><p class="en">BanGo<small class="tmp">暫名，之後可能更換</small></p><p class="lead">把校網公告，整理成待辦。</p><dl><div><dt>目前狀態</dt><dd>開發中，iPhone 版代理人可以操作</dd></div><div><dt>AI 用在哪裡</dt><dd>判斷待辦、回答公告問題</dd></div></dl></div></div>
+</div></div></section>
+
+<section data-app="bango" id="notice" data-name="校板公告" style="--hold:0vh"><div class="s tint"><div class="in two flip">
+<div class="txt">
+    <h2>公告很多，<br>日期藏在內文。</h2>
+    <p class="body">校板彙整五所高中校網的公開公告，再由代理人整理成待辦：要做什麼、哪一天以前、依據哪一句原文。</p>
+    <p class="picked"><b>403</b><span>則公告，約六成含有日期<small>2026 年 11 月整理五所高中校網，以程式粗略比對</small></span></p>
+    <p class="fine">iPhone 開發中畫面，學校與公告皆為虛構的示範資料。</p>
   </div>
-  <div class="txt">
-    <h2>主題與字體，<br>自由選擇。</h2>
-    <p class="body">7 種主題色，皆有淺色與深色。字體可選系統、手札、襯線、等寬或圓體。</p>
-    <div class="swt" id="swt" role="group" aria-label="主題色"></div>
+  <div class="duo">
+    <div class="stage p2" data-p="2" data-scr="bango-mine" data-ry="-.42" data-rx=".04" data-rz=".07"><img src="img/bango-mine.webp" alt="校板我的公告：依類別整理的公告列表"></div>
+    <div class="stage p1" data-p="1" data-scr="bango-agent" data-ry=".26" data-rx=".03" data-rz="-.04"><img src="img/bango-agent.webp" alt="校板代理人：依日期排列的待辦"></div>
   </div>
 </div></div></section>
 
-<section id="price" data-name="資料與價格" style="--hold:0vh"><div class="s sky"><div class="in col">
-<div class="head"><h2>資料由您決定。</h2><p class="body">未登入時，資料僅儲存於手機；登入後始進行同步，且使用者僅能存取本人的資料。付款由 Apple 與 Google 處理。</p></div>
-  <ul class="plans"><li><h3>免費</h3><p class="amt">NT$0</p><p class="per">無須訂閱即可持續使用</p><ul><li>大考詞彙與考古題全部開放</li><li>我的單字 1,000 個</li><li>課文書架 1 課</li><li>排位對戰每日 10 場</li></ul></li><li class="pro"><h3>捲字 Pro</h3><p class="amt">NT$60<small>／月</small></p><p class="per">或 NT$600／年，首次訂閱可免費試用 7 天</p><ul><li>我的單字、課文書架不限</li><li>排位對戰不限</li><li>內建 AI（設使用上限）</li><li>進階分析與 AI 錯因分析</li></ul></li><li><h3>180 天考前衝刺包</h3><p class="amt">NT$300</p><p class="per">單次購買，不會自動續訂</p><ul><li>內容與捲字 Pro 相同</li><li>不提供試用期</li></ul></li></ul>
-  <p class="fine">價格以商店顯示為準。</p>
+<section data-app="bango" id="dates" data-name="校板日期" style="--hold:0vh"><div class="s white"><div class="in two">
+<div class="txt">
+    <h2>日期，<br>不讓 AI 自己寫。</h2>
+    <p class="body">寫錯一天，就可能錯過報名。因此由程式找出原文中的日期，AI 只能從中挑選號碼。</p>
+    <ol class="tri" id="dt"><li><b>程式</b><span>找出原文裡的日期，並編上號碼</span></li><li><b>AI</b><span>判斷學生要不要做，再挑選號碼</span></li><li><b>學生</b><span>確認後，才加入行事曆</span></li></ol>
+  </div>
+  <div class="box ntc" id="ntc"><p class="wt">示範公告</p><h3>寒假科學探索營報名</h3><p class="nt">活動時間：<mark data-n="1">1 月 27 日</mark>上午 9 時至下午 4 時，地點在自然大樓三樓。報名時間：即日起至 <mark data-n="2">1 月 4 日</mark>止，額滿為止。</p>
+    <ul><li><i>2</i><b>1/4</b><span>線上報名寒假科學探索營<small>截止日</small></span><em>加入行事曆</em></li><li><i>1</i><b>1/27</b><span>到場參加寒假科學探索營<small>活動當天</small></span><em>加入行事曆</em></li></ul></div>
+</div></div></section>
+
+<section data-app="bango" id="ask" data-name="校板問答與測試" style="--hold:0vh"><div class="s tint"><div class="in two flip">
+<div class="txt">
+    <h2>回答問題，<br>也附上來源。</h2>
+    <p class="body">代理人先閱讀公告再回答，並列出讀過的公告，方便對照原文。</p>
+    <div class="box lm qa"><p class="wt">測試結果</p><ul id="qa"><li><b>日期擷取</b><i style="--v:1"></i><span>15 / 15 句</span></li><li><b>示範公告問答</b><i style="--v:1"></i><span>9 / 9 題</span></li><li><b>真實公告問答</b><i style="--v:.8"></i><span>4 / 5 題</span></li></ul><p class="fine">12 月 27 日於 Mac 以相同的裝置端模型測試，題數仍少。答錯的一題，公告裡沒有答案，模型卻回答了不相關的內容。</p></div>
+  </div>
+  <div class="stage p1" data-p="1" data-scr="bango-ask" data-ry="-.32" data-rx=".03" data-rz=".05"><img src="img/bango-ask.webp" alt="校板問公告：回答獎學金申請資格並附上來源公告"></div>
+</div></div></section>
+
+<section id="time" data-name="時程" style="--hold:0vh"><div class="s white"><div class="in col">
+<div class="head"><h2><span class="nb">從第一版，</span><span class="nb">到正式上架。</span></h2><p class="body">捲字最早的版本紀錄為 11 月 9 日。長條為每日的程式提交次數，累計 <b id="cmt">473</b> 次（截至 12 月 27 日）。</p></div>
+  <div class="tl"><div id="bars" role="img" aria-label="11 月 9 日至 12 月 27 日每日程式提交次數，最多為 11 月 14 日的 136 次"></div>
+  <ol id="ms"></ol></div>
+  <p class="fine">程式撰寫由 Claude 協作；需求、取捨與驗收由團隊決定。</p>
 </div></div></section>
 
 <section id="rank" data-name="第 82 名" data-inv style="--hold:0vh"><div class="s red"><div class="in big82">
-  <p class="over">未經大規模宣傳，上架隔日<br>App Store「教育」類排行</p>
+  <p class="over">捲字於 12 月 24 日上架<br>12 月 26 日，App Store「教育」類</p>
   <h2 class="sr">第 82 名</h2>
   <div class="odo" aria-hidden="true"><span>第</span><div id="odo"></div><span>名</span></div>
-  <p class="under">由高中生自主設計與開發。</p>
+  <p class="under">未經大規模宣傳，截至 12 月 26 日共 134 次下載。</p>
+</div></div></section>
+
+<section id="next" data-name="進度與下一步" style="--hold:0vh"><div class="s white"><div class="in col">
+<div class="head"><h2><span class="nb">目前進度，</span><span class="nb">與下一步。</span></h2></div>
+  <ul class="tiles nx">
+    <li><h3>捲字</h3><p class="num"><b id="n1">75</b>%</p><div class="pips one"><i id="n1p"></i></div><p>iPhone 版已上架，Android 版測試中</p></li>
+    <li><h3>集問</h3><p class="num"><b id="n2">10</b>%</p><div class="pips one"><i id="n2p"></i></div><p>介面與基本流程完成，AI 功能規劃中</p></li>
+    <li><h3>校板<em class="tmp">暫名</em></h3><p class="num"><b id="n3">25</b>%</p><div class="pips one"><i id="n3p"></i></div><p>iPhone 版代理人可以操作</p></li>
+    <li class="go"><b>下一步</b><strong>接入校板</strong><span>名稱可能更換</span></li>
+  </ul>
+</div></div></section>
+
+<section id="reflect" data-name="反思" style="--hold:0vh"><div class="s tint"><div class="in two">
+<div class="txt">
+    <h2>先有計劃，<br>再動手。</h2>
+    <p class="body">一開始就要有明確的計劃，並和隊友溝通。想到什麼就做什麼，不但不容易做好，還會改壞原本正常的功能。</p>
+    <ol class="tri" id="rf"><li><b>計劃</b><span>先決定要做什麼、做到什麼程度</span></li><li><b>溝通</b><span>先說好誰改哪裡，再開始</span></li><li><b>紀錄</b><span>用 Git 保留每一次修改</span></li></ol>
+  </div>
+  <div class="box gitb"><p class="wt">我們學會的 Git</p>
+  <svg id="git" viewBox="0 0 560 210" aria-hidden="true"><path class="g0" pathLength="1" d="M30 150H530"/><path class="g1" pathLength="1" d="M130 150C175 150 165 60 215 60H345C395 60 385 150 430 150"/><g><circle cx="30" cy="150" r="11"/><circle cx="130" cy="150" r="11"/><circle class="b" cx="225" cy="60" r="11"/><circle class="b" cx="335" cy="60" r="11"/><circle cx="430" cy="150" r="11"/><circle cx="530" cy="150" r="11"/></g></svg>
+  <dl><div><dt>提交 commit</dt><dd>記下一次修改，可以隨時回頭</dd></div><div><dt>分支 branch</dt><dd>另開一條線，不影響主要版本</dd></div><div><dt>合併 merge</dt><dd>確認沒問題，再放回主要版本</dd></div><div><dt>推送 push</dt><dd>上傳到 GitHub，與隊友同步</dd></div></dl></div>
 </div></div></section>
 
 <section id="get" data-name="下載" style="--hold:0vh" class="last"><div class="s white"><div class="in two end">
   <div class="txt">
-    <h2>立即下載，<br>開始學習。</h2>
+    <h2>謝謝聆聽。</h2>
     <div class="qrs">
-      <a href="https://howweichi.me/juango/"><img src="img/site-qr.svg" alt="捲字官網的 QR code" width="200" height="200"><b>官網與下載</b><span>howweichi.me/juango</span></a>
+      <a href="https://howweichi.me/juango/"><img src="img/site-qr.svg" alt="捲字官網的 QR code" width="200" height="200"><b>捲字官網與下載</b><span>howweichi.me/juango</span></a>
       <a href="https://www.instagram.com/howweichi.co"><img src="img/ig-qr.svg" alt="Instagram @howweichi.co 的 QR code" width="200" height="200"><b>Instagram</b><span>@howweichi.co</span></a>
     </div>
-    <p class="hand">師大附中 1679 班學生設計與開發</p>
+    <p class="hand">江翊豪・陳冠瑋・陳昱齊</p>
   </div>
-  <div class="duo">
-    <div class="stage p2" data-p="2" data-scr="friends" data-ry="-.46" data-rx=".04" data-rz=".09"><img src="img/friends.webp" alt="捲字好友積分榜"></div>
+  <div class="duo"><div class="stage p3" data-p="3" data-scr="bango-agent" data-ry=".42" data-rx=".03" data-rz=".08"><img src="img/bango-agent.webp" alt="校板代理人頁"></div>
+    <div class="stage p2" data-p="2" data-scr="wengo-feed" data-ry="-.46" data-rx=".04" data-rz=".09"><img src="img/wengo-feed.webp" alt="集問探索頁"></div>
     <div class="stage p1" data-p="1" data-scr="list" data-ry=".3" data-rx=".04" data-rz="-.05"><img src="img/list.webp" alt="捲字單字清單「夜市 Lesson 4」"></div>
   </div>
 </div>
-<footer><div><b>HowWeiChi</b><a href="https://howweichi.me/juango/">捲字官網</a><a href="https://www.instagram.com/howweichi.co">Instagram</a></div><p>畫面中的人名、代碼、積分、徽章與分析數字皆為示範資料。本網站與 App 由學生開發，並非任何學校的官方服務。</p></footer>
+<footer><div><b>HowWeiChi</b><a href="https://howweichi.me/juango/">捲字官網</a><a href="https://www.instagram.com/howweichi.co">Instagram</a></div><p>畫面中的人名、積分、提問與分析數字皆為示範資料。本網站與 App 由學生開發，並非任何學校的官方服務。</p></footer>
 </div></section>
 </main>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=972b2e72"></script>
-<script type="module" src="js/scene.js?v=82ef828c"></script>
+<script src="js/main.js?v=dc6fce19"></script>
+<script type="module" src="js/scene.js?v=bcfe4905"></script>
 </body></html>

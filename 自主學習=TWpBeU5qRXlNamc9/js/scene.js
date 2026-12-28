@@ -1,7 +1,7 @@
 // 3D 手機跟著每張投影片的 .stage 走，換頁時轉一圈換上下一張截圖。機身是 phone.js 的高仿 iPhone 18 Pro，和官網捲字頁同一支。
 import * as T from '../vendor/three.module.min.js';
-import { phoneGeometry, phoneMaterials, phoneScreen, RATIO } from './phone.js?v=230702bf';
-import { studio } from './studio.js?v=6e0bdf01';
+import { phoneGeometry, phoneMaterials, phoneScreen, RATIO } from './phone.js';
+import { studio } from './studio.js';
 const JG = window.JG, root = document.documentElement, cv = document.getElementById('gl');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * t * (t * (t * 6 - 15) + 10);
 if (JG && !JG.calm) try { start(); } catch (e) { root.classList.remove('gl'); console.warn('無法使用 3D，改用靜態圖片', e); }
@@ -15,12 +15,12 @@ function start() {
   const { g, ids } = phoneGeometry();
   const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), q = x.createRadialGradient(256, 256, 0, 256, 256, 256); for (let i = 0; i <= 12; i++) q.addColorStop(i / 12, `rgba(25,20,28,${(.36 * (1 - i / 12) ** 2).toFixed(4)})`); x.fillStyle = q; x.fillRect(0, 0, 512, 512); return new T.CanvasTexture(c); })();
   const make = () => { const m = phoneMaterials(ids), o = new T.Mesh(g, m.list), sh = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, toneMapped: false })); sh.renderOrder = -1; sc.add(o, sh); o.visible = sh.visible = false; return { o, sh, scr: m.screen }; };
-  const P = [make(), make()];
+  const P = [make(), make(), make()];
   let vw = 0, vh = 0, mx = 0, my = 0, sx = 0, sy = 0, blank = false;
   const size = () => { vw = cv.clientWidth || innerWidth; vh = cv.clientHeight || innerHeight; R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.position.z = vh / 2 / Math.tan(FOV * Math.PI / 360); cam.near = cam.position.z * .3; cam.far = cam.position.z * 2.5; cam.updateProjectionMatrix(); };
   addEventListener('resize', size); addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
   const pose = el => { const r = el.getBoundingClientRect(), d = el.dataset; return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.min(r.height / RATIO, r.width * .92), ry: +d.ry, rx: +d.rx, rz: +d.rz, scr: d.scr }; };
-  const st = JG.secs.map(o => [1, 2].map(k => o.el.querySelector(`.stage[data-p="${k}"]`)));
+  const st = JG.secs.map(o => [1, 2, 3].map(k => o.el.querySelector(`.stage[data-p="${k}"]`)));
   const need = st.map(a => a.filter(Boolean).map(e => e.dataset.scr));      // 換主題色那頁會輪播，圖在輪到時才載入
   function place(ph, k, i, t, time) {
     const a = st[i][k], b = st[i + 1] && st[i + 1][k]; let A = a && pose(a), B = b && pose(b);

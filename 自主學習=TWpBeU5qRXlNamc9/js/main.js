@@ -29,87 +29,45 @@ function fly(t){
   });
 }
 
-/* ---- 例句：一個字一個字出現，目標單字最後標起來 ---- */
-$('#sent').innerHTML='Electric vehicles are becoming more popular in the city because they produce less pollution.'.split(' ').map(w=>`<span${w==='vehicles'?' class="key"':''}>${w}</span>`).join(' ');
-const sents=$$('#sent span');
-function sent(p){sents.forEach((e,i)=>{const k=clamp((p*1.5-i*.07)/.12);e.style.opacity=k;e.style.transform=`translateY(${(1-ease(k))*14}px)`});$('#sent .key').classList.toggle('lit',p>.74);$('#szh').style.opacity=clamp((p-.78)/.2)}
-
-/* ---- AI 翻譯：查不到 → 翻譯中 → 有答案 ---- */
-const ais=$$('#ais li');
-function ai(p){const n=p<=0?-1:p<.3?0:p<.75?1:2;ais.forEach((e,i)=>{e.classList.toggle('on',i<=n);e.classList.toggle('done',i<n)})}
-
-/* ---- 對戰：2.5 秒時答對，得 91 分（計分曲線見 App 的單字對戰規則） ---- */
-const opt=$$('#dopt li');
-function duel(p){
-  const used=Math.min(2.5,p*3.6),won=p>.72,n=188+Math.round(91*ease(clamp((p-.74)/.22))),d=$('#dme');
-  $('#dsec').textContent=Math.ceil(10-used);$('#dbar').style.transform=`scaleX(${1-used/10})`;
-  opt.forEach((e,i)=>{e.classList.toggle('ok',won&&!i);e.classList.toggle('dim',won&&i>0)});if(d.textContent!=n)d.textContent=n;
-}
-
-/* ---- 分享代碼：翻牌落定；期限選項和 App 相同 ---- */
-const CODE='K7Q3P9XM',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-$('#code').innerHTML=[...CODE].map((c,i)=>(i===4?'<em></em>':'')+`<i>${c}</i>`).join('');
-const tiles=$$('#code i');
-function code(p){tiles.forEach((e,i)=>{const k=clamp((p-i*.075)/.4),n=Math.floor((1-k)*9),ch=k>=1?CODE[i]:AB[(n*7+i*11)%AB.length];
-  if(e.textContent!==ch)e.textContent=ch;e.classList.toggle('ok',k>=1);const f=k>=1||k<=0?0:((1-k)*9)%1;e.style.transform=k>=1?'':`rotateX(${(f-.5)*110}deg)`})}
-const EXP=['1 小時','6 小時','1 天','3 天','1 週'];
-function exp(i){$('#expmsg').textContent=`${EXP[i]}後失效，已加入者不受影響`;[...$('#exp').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
-$('#exp').innerHTML=EXP.map(t=>`<button type="button">${t}</button>`).join('');[...$('#exp').children].forEach((b,i)=>b.onclick=()=>exp(i));exp(3);
-
-/* ---- 共同清單、好友、排行（人名與積分是示範資料，和截圖相同） ---- */
-const C={柚子:'#f7d774',單字狂人:'#f3a9a0',阿光:'#a9d9c2',小海:'#a8c8f0',HowWeiChi:'#fff'};
-const av=n=>`<i class="av" style="--c:${C[n]||'#cfc8d4'}">${n[0]}</i>`;
-const ADD=[['柚子','harbor','港口'],['阿光','remote','遙遠的'],['小海','lantern','燈籠'],['HowWeiChi','vanish','消失']];
-$('#adds').innerHTML=ADD.map(a=>`<li>${av(a[0]).replace('#fff','#f3a9a0')}<b lang="en">${a[1]}</b>${a[2]}<span>${a[0]} 加入</span></li>`).join('');
-const adds=$$('#adds li');
-function group(p){let n=44;adds.forEach((e,i)=>{const k=calm?1:clamp((p-.05-i*.17)/.16);n+=k>=1;e.style.opacity=k;e.style.transform=`translateX(${(1-ease(k))*70}px)`});const g=$('#gn');if(g.textContent!=n)g.textContent=n}
-$('#pals').innerHTML=[['單字狂人','對戰中',1684],['柚子','在線上',1342],['阿光','在房間等待',1250]].map(f=>`<li>${av(f[0])}<div>${f[0]}<br><span class="${f[1]==='對戰中'?'':'on'}">${f[1]}</span></div><b>${f[2]}</b></li>`).join('');
-
-const LB=[['單字狂人',1684],['背書的熊',1612],['柚子',1522],['早八倖存者',1431],['圖書館常客',1310]];
-$('#ladder').innerHTML=LB.map(r=>`<li><em></em>${av(r[0])}${r[0]}<b>${r[1]}</b></li>`).join('')+`<li class="me"><em></em>${av('HowWeiChi')}HowWeiChi（您）<b></b></li>`;
-const lad=$$('#ladder li'),pos=lad.map((_,i)=>i);let lt=0;
-function ladder(p){
-  const me=calm?1540:Math.round(mix(1208,1702,ease(clamp((p-.06)/.8)))),v=[...LB.map(r=>r[1]),me];
-  lad[5].querySelector('b').textContent=me;
-  const now=performance.now(),d=lt?Math.min(.05,(now-lt)/1000):1;lt=now;
-  v.forEach((s,i)=>{const r=v.filter(x=>x>s).length;pos[i]+=(r-pos[i])*(calm?1:1-Math.exp(-d*11));lad[i].style.transform=`translateY(calc(var(--r)*${pos[i].toFixed(3)}))`+(i===5?' scale(1.03)':'');const em=lad[i].firstChild;if(em.textContent!=r+1)em.textContent=r+1});
-}
+const set=(e,t)=>{if(e.textContent!=t)e.textContent=t};
+/* ---- 時程：每日提交次數，取自捲字的版本紀錄 ---- */
+const GIT={'11/09':7,'11/10':5,'11/12':2,'11/13':4,'11/14':136,'11/15':13,'11/16':4,'11/18':13,'11/19':18,'11/20':20,'11/21':7,'11/22':4,'11/23':17,'11/24':1,'11/29':22,'11/30':7,'12/01':2,'12/02':7,'12/03':12,'12/04':9,'12/05':8,'12/06':18,'12/07':38,'12/09':8,'12/10':10,'12/12':6,'12/14':8,'12/15':3,'12/16':1,'12/17':4,'12/18':3,'12/21':3,'12/22':3,'12/23':19,'12/24':25,'12/25':4,'12/27':2};
+const MS=[['11/09','最早的版本紀錄'],['11/17','校板最早紀錄','b'],['11/19','單字對戰'],['11/21','課文書架'],['12/03','首次上傳測試版'],['12/18','片語模型'],['12/24','App Store 上架'],['12/27','集問第一版','w']];
+const DL=[...Array(49)].map((_,i)=>{const d=new Date(2026,10,9+i),p=n=>String(n).padStart(2,'0');return p(d.getMonth()+1)+'/'+p(d.getDate())});
+$('#bars').innerHTML=DL.map(d=>`<i class="${MS.some(m=>m[0]===d)?'m':''}" style="--h:${(GIT[d]||0)/136}"></i>`).join('');
+$('#ms').innerHTML=MS.map(m=>`<li class="${m[2]||''}"><b>${m[0].replace(/^0/,'')}</b>${m[1]}</li>`).join('');
+const bars=$$('#bars i'),mss=$$('#ms li'),CUM=DL.map((s=>d=>s+=GIT[d]||0)(0));
+function time(p){const n=p*49;bars.forEach((e,i)=>e.style.transform=`scaleY(${ease(clamp((n-i)/3))})`);mss.forEach((e,i)=>e.classList.toggle('on',n>=DL.indexOf(MS[i][0])+.8));$('#cmt').textContent=CUM[Math.min(48,Math.max(0,Math.ceil(n)-1))]}
+function role(p){$$('.rl li').forEach((e,i)=>e.classList.toggle('on',p>.08+i*.14))}
+/* 課本版面：先排除側欄與單字表，再排除筆跡，最後留下課文 */
+const pgk=$$('#pg [data-k]');
+function layout(p){const n=p<=0?-1:Math.min(2,Math.floor(p*3));pgk.forEach(e=>{const k=+e.dataset.k;e.classList.toggle('hit',n===k);e.classList.toggle('off',n>k)});$('#pg').classList.toggle('done',n===2);$$('#rm li').forEach((e,i)=>{e.classList.toggle('on',i<=n);e.classList.toggle('now',i===n&&p<1)})}
+/* 逐字標記：企劃書圖四的實際結果，第 8 輪沒有標出，第 9 輪認得 */
+$('#bio').innerHTML='Please turn the lights off before you leave.'.split(' ').map(w=>`<li class="${w==='turn'?'b':w==='off'?'i':''}"><b>${w}</b><span lang="zh-Hant">不是片語</span></li>`).join('');const bios=$$('#bio li');
+function chunk(p){const r9=p>.52;bios.forEach((e,i)=>{const on=r9?p>.52+i*.035:p>.06+i*.035,hit=r9&&on&&(e.classList.contains('b')||e.classList.contains('i'));e.classList.toggle('on',on||r9);e.classList.toggle('hit',!!hit);set(e.lastChild,hit?(e.classList.contains('b')?'片語開頭':'片語其餘'):'不是片語')});
+  set($('#ckm'),p>.85?'第 9 輪：找到 turn off（關掉）':r9?'第 9 輪：辨識中…':p>.36?'第 8 輪：沒有找到片語':'第 8 輪：辨識中…');$('#ckm').classList.toggle('ok',p>.85)}
+function model(p){$$('#pipe li').forEach((e,i)=>e.classList.toggle('on',p>.05+i*.3))}
+const rds=$$('#rd strong');
+function evals(p){rds.forEach((e,i)=>{const k=ease(clamp((p-.08-i*.27)/.24));set(e,Math.round(mix(+e.dataset.f,+e.dataset.n,k))+(e.dataset.u||''));e.closest('li').classList.toggle('on',p>.04+i*.27)})}
+const LM=[['練過的片語',81,101],['沒練過的片語',7,18]];
+$('#lm').innerHTML=LM.map(l=>`<li><p><b>${l[0]}</b><span>${l[1]} / ${l[2]} 題</span></p><strong>0%</strong><i></i></li>`).join('');const lms=$$('#lm li');
+function limit(p){lms.forEach((e,i)=>{const v=LM[i][1]/LM[i][2]*ease(clamp((p-i*.35)/.5));set(e.querySelector('strong'),Math.round(v*100)+'%');e.querySelector('i').style.setProperty('--w',v)})}
+const nm=$$('#ntc mark'),nl=$$('#ntc li'),qas=$$('#qa li');
+function dates(p){tri('dates',p);nm.forEach((e,i)=>e.classList.toggle('on',p>.08+i*.1));nl.forEach((e,i)=>{e.classList.toggle('on',p>.4+i*.12);const k=p>.82+i*.1;e.classList.toggle('ok',k);set(e.querySelector('em'),k?'已加入':'加入行事曆')})}
+function ask(p){qas.forEach((e,i)=>e.style.setProperty('--w',ease(clamp((p-i*.2)/.5))))}
+function check(p){tri('check',p);$('.why').classList.toggle('lit',p>.34)}
+/* 集問課堂端：數字和 App 的示範資料相同 */
+const TB=[['受力分析畫圖',19,68],['合力列式',5,18],['重力分解計算',4,14]];
+$('#tl').innerHTML=TB.map(t=>`<li><p><b>${t[0]}</b><span>${t[1]} 人・${t[2]}%</span></p><i></i></li>`).join('');const tls=$$('#tl i');
+function teach(p){tls.forEach((e,i)=>e.style.setProperty('--w',TB[i][2]/100*ease(clamp((p-i*.18)/.5))));set($('#tn'),Math.round(28*ease(clamp(p/.7))))}
+function next(p){const a=ease(clamp(p/.7)),b=ease(clamp((p-.25)/.5));set($('#n1'),Math.round(75*a));$('#n1p').style.transform=`scaleX(${.75*a})`;set($('#n2'),Math.round(10*b));$('#n2p').style.transform=`scaleX(${.1*b})`;const c=ease(clamp((p-.45)/.5));set($('#n3'),Math.round(25*c));$('#n3p').style.transform=`scaleX(${.25*c})`}
+/* 分支圖：黑線走到分岔點，紅線才出發；兩條線同時抵達合併點，再一起往前 */
+const g0=$('.g0'),g1=$('.g1'),gl=g1.getTotalLength(),gc=$$('#git circle').map(c=>[c,+c.getAttribute('cx'),c.classList.contains('b')]);
+function reflect(p){tri('reflect',p);const q=clamp(p*1.15),x=30+500*q,r=clamp((x-130)/300),rx=r?g1.getPointAtLength(gl*r).x:0;
+  g0.style.strokeDashoffset=1-q;g1.style.strokeDashoffset=1-r;g1.style.visibility=r?'visible':'hidden';gc.forEach(([c,cx,b])=>c.classList.toggle('on',p>0&&(b?rx:x)>=cx-1))}
 
 /* ---- 間隔複習：答對一次往右一格 ---- */
-const DAYS=[1,2,4,7,15,30],set=(e,t)=>{if(e.textContent!=t)e.textContent=t},num=n=>Math.round(n).toLocaleString('en');
-$('#steps').innerHTML=DAYS.map(d=>`<li><i style="height:${8+d/30*92}%"></i><b>${d} 天</b></li>`).join('');const days=$$('#steps li');
-function daily(p){const n=Math.min(5,Math.floor(p*6));days.forEach((e,i)=>e.className=i<n?'done':i===n?'now':'');set($('#srsmsg'),n?`答對 ${n} 次，${DAYS[n]} 天後再複習`:'首次學習，1 天後複習')}
-/* 片語、三步驟 */
-function phrase(p){$('#phs mark').classList.toggle('lit',p>.3);$('#phr').classList.toggle('on',p>.55)}
 function tri(id,p){const n=p<=0?-1:Math.min(2,Math.floor(p*3));$$(`#${id} .tri li`).forEach((e,i)=>{e.classList.toggle('on',i<=n);e.classList.toggle('now',i===n&&p<1)})}
-/* 程度測驗、考前倒數 */
-const lqp=$$('#lqp i'),llp=$$('#llp i');
-function level(p){const q=Math.round(18*clamp(p/.55)),l=p>=.8?4:[1,2,3,5,4,3,4][Math.min(6,Math.floor(p/.8*7))],k=ease(clamp((p-.35)/.65));
-  set($('#lq'),q);lqp.forEach((e,i)=>e.classList.toggle('on',i<q));set($('#ll'),l);llp.forEach((e,i)=>e.classList.toggle('on',i<l));set($('#ld'),'D-'+Math.round(mix(100,30,k)));$('#ldp').style.transform=`scaleX(${1-k*.7})`}
-/* 字庫：數字與長條一起長 */
-const BK=[['大考詞彙',6064],['托福 TOEFL',6781],['國中小 1200',1206],['多益 TOEIC',1242],['雅思 IELTS',4770]];
-$('#bank').innerHTML=BK.map(b=>`<li><div>${b[0]}</div><b>${num(b[1])}</b><i></i></li>`).join('');const bks=$$('#bank li').map(e=>[e.querySelector('b'),e.querySelector('i')]);
-function banks(p){bks.forEach(([b,i],k)=>{const e=ease(clamp((p-k*.07)/.7));set(b,num(BK[k][1]*e));i.style.width=BK[k][1]/6781*100*e+'%'})}
-/* 四種練習 */
-$('#m3').innerHTML=[...'broaden'].map(()=>'<i></i>').join('');$('#m4').innerHTML='<i></i>'.repeat(17);const m3=$$('#m3 i'),m4=$$('#m4 i');
-function modes(p,t){$('#m1').classList.toggle('hit',p>.2);$('#m2').classList.toggle('fill',p>.42);const n=4+Math.floor(clamp((p-.5)/.4)*3);
-  m3.forEach((e,i)=>{set(e,i<n?'broaden'[i]:'');e.classList.toggle('cur',i===n)});m4.forEach((e,i)=>e.style.height=(18+Math.abs(Math.sin(i*1.9+t*2.2)*Math.sin(i*.55+t))*76)+'%')}
-/* 考古題：115 學年度各題型題數，加起來 45 題 */
-const EX=[['詞彙題',10],['綜合測驗',10],['文意選填',10],['篇章結構',4],['閱讀測驗',11]];
-$('#exl').innerHTML=EX.map(e=>`<li><span>${e[0]}</span><i></i><b>${e[1]}</b></li>`).join('');const exs=$$('#exl li').map(e=>[e.querySelector('i'),e.querySelector('b')]);
-function exam(p){let s=0;exs.forEach(([i,b],k)=>{const n=Math.round(EX[k][1]*ease(clamp((p-k*.15)/.4)));s+=n;set(b,n);i.style.setProperty('--w',n/11)});set($('#exn'),s)}
-function why(p){$('.why').classList.toggle('lit',p>.35);$('#wm').classList.toggle('on',p>.6)}
-/* 連續天數：3、7、30 天各升一級（和 App 的徽章等級相同） */
-$('#cal').innerHTML='<i></i>'.repeat(30);const cal=$$('#cal i');
-function habit(p){const n=Math.round(30*p);cal.forEach((e,i)=>{e.classList.toggle('on',i<n);e.classList.toggle('up',i<n&&[2,6,29].includes(i))});set($('#cn'),n);set($('#cm'),n<3?'連續 3 天，可獲得第 1 級徽章':n<7?'已獲得第 1 級徽章':n<30?'已升至第 2 級徽章':'已升至第 3 級徽章')}
-/* 主題色：自己輪流換，也可以點 */
-const TH=[['phoenix','鳳凰紅','#a3162e'],['amber','琥珀','#b0661a'],['pine','松針','#2f6b4f'],['ink','墨藍','#24407a'],['plum','梅子','#7a2c5c'],['graphite','石墨','#3b3a38'],['action','天空藍','#0066cc']];
-$('#swt').innerHTML=TH.map(t=>`<button type="button"><i style="--c:${t[2]}"></i>${t[1]}</button>`).join('');const sws=$$('#swt button');let th=-1,thand=null;
-JG.shot=f=>`themes/${TH[Math.max(0,th)][0]}-${f?'dark':'light'}-system`;JG.shots=TH.flatMap(t=>[`themes/${t[0]}-light-system`,`themes/${t[0]}-dark-system`]);
-function theme(i){if(i===th)return;th=i;const s=$('#themes').style;s.setProperty('--a',TH[i][2]);s.setProperty('--at',TH[i][2]);sws.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));if(calm||!document.documentElement.classList.contains('gl')){$('#ti1').src=`img/${JG.shot()}.webp`;$('#ti2').src=`img/${JG.shot(1)}.webp`}}
-sws.forEach((b,i)=>b.onclick=()=>{thand=i;theme(i)});
-function themes(p){if(p<=0)thand=null;theme(thand??(calm?0:Math.min(7,Math.floor(p*8))%7))}
-
 /* ---- 第 82 名：數字滾輪 ---- */
 const REEL=[[8,18],[2,32]];
 $('#odo').innerHTML=REEL.map(([d,n])=>`<div>${Array.from({length:n+1},(_,i)=>`<i>${(d+n-i)%10}</i>`).join('')}</div>`).join('');
@@ -117,7 +75,7 @@ const reels=$$('#odo div');
 function odo(t){reels.forEach((r,i)=>r.style.transform=`translateY(${-REEL[i][1]*(calm?1:1-Math.pow(1-clamp(t),3+i))}em)`)}
 /* ---- 投影片進度 ---- */
 const S=JG.secs=$$('main>section').map(el=>({el,s:el.querySelector('.s'),time:0,cover:0}));
-$('#rail').innerHTML=S.map(o=>`<a href="#${o.el.id}" aria-label="${o.el.dataset.name}" title="${o.el.dataset.name}"></a>`).join('');
+$('#rail').innerHTML=S.map(o=>`<a href="#${o.el.id}" aria-label="${o.el.dataset.name}" title="${o.el.dataset.name}" data-app="${o.el.dataset.app||''}"></a>`).join('');
 const dots=$$('#rail a');let vh=innerHeight,cur=-1;
 function measure(){vh=innerHeight;S.forEach(o=>{o.h=o.s.offsetHeight;o.s.style.setProperty('--top',Math.min(0,vh-o.h)+'px')})}
 const at=id=>S.find(o=>o.el.id===id),BI=S.indexOf(at('book'));
@@ -135,18 +93,13 @@ function frame(dt=0){
     if(!calm&&o.cover<1&&tops[i]<vh)o.s.style.transform=o.cover?`scale(${1-o.cover*.07})`:'';
   });
   JG.now=now;
-  if(now!==cur){cur=now;dots.forEach((d,i)=>d.classList.toggle('on',i===now));$('#rail').classList.toggle('inv','inv' in S[now].el.dataset);$('#count b').textContent=now+1;navs.forEach(([a,f,t])=>a.classList.toggle('on',now>=f&&now<t))}
+  if(now!==cur){cur=now;dots.forEach((d,i)=>d.classList.toggle('on',i===now));$('#rail').classList.toggle('inv','inv' in S[now].el.dataset);$('#count b').textContent=now+1;document.documentElement.dataset.app=S[now].el.dataset.app||'';navs.forEach(([a,f,t])=>a.classList.toggle('on',now>=f&&now<t))}
   const s=at('scan'),ph=$('.paper').offsetHeight,k=calm?0:s.cover>=.5?1.1:run('scan',.7,3.2)*1.1;$('#beam').style.top=k*100+'%';beamAt=k*ph;marks();
   fly(s.cover);
-  sent(run('card',.5,3.2));ai(run('ai',.7,3));duel(run('battle',.6,3.6));
-  code(run('share',.1,2));group(run('group',.5,3));
-  if(at('board').top<vh)ladder(run('board',.6,3.6));
   odo(run('rank',0,2.8));
-  if(live('daily'))daily(run('daily',.8,3.6));if(live('phrase'))phrase(run('phrase',.6,3));
-  if(live('shelf'))tri('shelf',run('shelf',.6,3.3));if(live('books'))tri('books',run('books',.6,3.3));
-  if(live('level'))level(run('level',.5,3.6));if(live('banks'))banks(run('banks',.3,2.6));
-  if(live('modes'))modes(run('modes',.7,4),calm?1:at('modes').time);if(live('exam'))exam(run('exam',.5,2.8));
-  if(live('stats'))why(run('stats',.6,3.4));if(live('habit'))habit(run('habit',.6,3.4));if(live('themes'))themes(run('themes',.8,6.4));
+  if(live('role'))role(run('role',.5,3.6));if(live('time'))time(run('time',.6,5));if(live('layout'))layout(run('layout',.9,6));
+  if(live('chunk'))chunk(run('chunk',.8,8));if(live('model'))model(run('model',.5,3.4));if(live('eval'))evals(run('eval',.6,6));if(live('limit'))limit(run('limit',.6,3.4));if(live('check'))check(run('check',.8,5));
+  if(live('dates'))dates(run('dates',.8,6));if(live('ask'))ask(run('ask',.7,2.6));if(live('teach'))teach(run('teach',.6,2.6));if(live('next'))next(run('next',.4,2.4));if(live('reflect'))reflect(run('reflect',.8,5));
 }
 JG.frame=frame;
 
@@ -155,7 +108,7 @@ if(!calm){
   gsap.registerPlugin(ScrollTrigger);gsap.defaults({duration:.75,ease:'expo.out'});
   S.forEach((o,i)=>{
     const h=o.el.querySelector('h1,h2');h.innerHTML=h.innerHTML.split(/<br>/).map(l=>`<span class="ln"><span>${l}</span></span>`).join('');
-    const rest=[...o.el.querySelectorAll('.txt>*,.head>*,.over,.under,.tiles>li,.bank>li,.modes>li,.plans>li,.col>.fine')].filter(e=>e!==h);
+    const rest=[...o.el.querySelectorAll('.txt>*,.head>*,.over,.under,.tiles>li,.qs>li,.tl,.roles,.bio,.rds>li,.lm,.gitb,.col>.fine,.modes>li,.plans>li,.col>.fine')].filter(e=>e!==h);
     const tl=gsap.timeline({scrollTrigger:i?{trigger:o.el,start:'top 42%',toggleActions:'play none none reverse'}:null,delay:i?0:.15});
     tl.from(h.querySelectorAll('.ln>span'),{yPercent:112,rotate:2.500,transformOrigin:'0 100%',stagger:.09}).from(rest,{y:56,autoAlpha:0,stagger:.055},'<.12');
     if(!i)return;
@@ -163,15 +116,15 @@ if(!calm){
     gsap.fromTo(o.el.querySelector('.in'),{y:()=>innerHeight*.16},{y:0,ease:'none',scrollTrigger:{...st,invalidateOnRefresh:true}});
     const e=document.createElement('div');e.className='edge';o.el.prepend(e);
     gsap.timeline({scrollTrigger:{...st}}).to(e,{scaleY:1,ease:'sine.out',duration:1}).to(e,{scaleY:0,ease:'sine.in',duration:1});
-    if(!/board|rank|battle|themes/.test(o.el.id))gsap.from(o.s,{backgroundColor:'#fbdadc',ease:'none',scrollTrigger:{...st}});
+    if(!/rank|^.g$/.test(o.el.id))gsap.from(o.s,{backgroundColor:'#fbdadc',ease:'none',scrollTrigger:{...st}});
   });
 }
 
 /* ---- 播放與換頁：滾輪、滑動、方向鍵一次換一張，動畫照自己的時間跑 ---- */
-const STAY={top:4,scan:6.5,book:5.5,card:6.5,ai:6.5,share:6.5,group:6.5,friends:6,battle:7.5,board:7.5,rank:6,daily:6.5,phrase:6,shelf:6,books:6,level:6.5,banks:5.5,modes:7,exam:6.5,stats:7,habit:6.5,themes:8.5,price:7};   // 每張停留秒數
+const STAY={top:7,why:14,role:14,jg:6,scan:9,book:7,decide:15,layout:12,chunk:14,model:13,eval:16,limit:11,check:12,wg:6,wengo:11,teach:11,bg:6,notice:11,dates:14,ask:12,time:11,rank:8,next:10,reflect:13};   // 每張停留秒數；總長要超過 3 分鐘
 const topOf=o=>o.el.getBoundingClientRect().top+scrollY,extra=o=>Math.max(0,o.h-vh);      // extra：內容比螢幕高的部分
 const jump=y=>scrollTo({top:y,behavior:'instant'});
-const btn=$('#play');let idx=0,busy=null,auto=!calm,stay=0,panned=false;
+const btn=$('#play');let idx=0,busy=null,auto=false,stay=0,panned=false;
 function go(i){
   i=clamp(i,0,S.length-1);if(busy)return;
   const y=topOf(S[i]);stay=0;panned=false;
@@ -224,6 +177,7 @@ addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key===' '&&!calm&&!e.target.closest('button,a')){e.preventDefault();play(!auto);return}
   const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];
+  if(e.key==='Home'){e.preventDefault();auto=false;go(0);label();return}
   if(d&&!(calm&&/Up|Down/.test(e.key))){e.preventDefault();step(d)}
 });
 JG.go=go;JG.play=play;JG.state=()=>({idx,busy:!!busy,auto,stay});
