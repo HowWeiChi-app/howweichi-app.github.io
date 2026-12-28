@@ -53,20 +53,20 @@ const tiles=$$('#code i');
 function code(p){tiles.forEach((e,i)=>{const k=clamp((p-i*.075)/.4),n=Math.floor((1-k)*9),ch=k>=1?CODE[i]:AB[(n*7+i*11)%AB.length];
   if(e.textContent!==ch)e.textContent=ch;e.classList.toggle('ok',k>=1);const f=k>=1||k<=0?0:((1-k)*9)%1;e.style.transform=k>=1?'':`rotateX(${(f-.5)*110}deg)`})}
 const EXP=['1 小時','6 小時','1 天','3 天','1 週'];
-function exp(i){$('#expmsg').textContent=`${EXP[i]}後失效，已加入的人不受影響`;[...$('#exp').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+function exp(i){$('#expmsg').textContent=`${EXP[i]}後失效，已加入者不受影響`;[...$('#exp').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
 $('#exp').innerHTML=EXP.map(t=>`<button type="button">${t}</button>`).join('');[...$('#exp').children].forEach((b,i)=>b.onclick=()=>exp(i));exp(3);
 
 /* ---- 共同清單、好友、排行（人名與積分是示範資料，和截圖相同） ---- */
-const C={柚子:'#f7d774',單字狂人:'#f3a9a0',阿光:'#a9d9c2',小海:'#a8c8f0',捲捲:'#fff'};
+const C={柚子:'#f7d774',單字狂人:'#f3a9a0',阿光:'#a9d9c2',小海:'#a8c8f0',HowWeiChi:'#fff'};
 const av=n=>`<i class="av" style="--c:${C[n]||'#cfc8d4'}">${n[0]}</i>`;
-const ADD=[['柚子','harbor','港口'],['阿光','remote','遙遠的'],['小海','lantern','燈籠'],['捲捲','vanish','消失']];
-$('#adds').innerHTML=ADD.map(a=>`<li>${av(a[0]).replace('#fff','#f3a9a0')}<b lang="en">${a[1]}</b>${a[2]}<span>${a[0]}加入</span></li>`).join('');
+const ADD=[['柚子','harbor','港口'],['阿光','remote','遙遠的'],['小海','lantern','燈籠'],['HowWeiChi','vanish','消失']];
+$('#adds').innerHTML=ADD.map(a=>`<li>${av(a[0]).replace('#fff','#f3a9a0')}<b lang="en">${a[1]}</b>${a[2]}<span>${a[0]} 加入</span></li>`).join('');
 const adds=$$('#adds li');
 function group(p){let n=44;adds.forEach((e,i)=>{const k=calm?1:clamp((p-.05-i*.17)/.16);n+=k>=1;e.style.opacity=k;e.style.transform=`translateX(${(1-ease(k))*70}px)`});const g=$('#gn');if(g.textContent!=n)g.textContent=n}
-$('#pals').innerHTML=[['單字狂人','對戰中',1684],['柚子','在線上',1406],['阿光','在房間等待',1250]].map(f=>`<li>${av(f[0])}<div>${f[0]}<br><span class="${f[1]==='對戰中'?'':'on'}">${f[1]}</span></div><b>${f[2]}</b></li>`).join('');
+$('#pals').innerHTML=[['單字狂人','對戰中',1684],['柚子','在線上',1342],['阿光','在房間等待',1250]].map(f=>`<li>${av(f[0])}<div>${f[0]}<br><span class="${f[1]==='對戰中'?'':'on'}">${f[1]}</span></div><b>${f[2]}</b></li>`).join('');
 
 const LB=[['單字狂人',1684],['背書的熊',1612],['柚子',1522],['早八倖存者',1431],['圖書館常客',1310]];
-$('#ladder').innerHTML=LB.map(r=>`<li><em></em>${av(r[0])}${r[0]}<b>${r[1]}</b></li>`).join('')+`<li class="me"><em></em>${av('捲捲')}捲捲（您）<b></b></li>`;
+$('#ladder').innerHTML=LB.map(r=>`<li><em></em>${av(r[0])}${r[0]}<b>${r[1]}</b></li>`).join('')+`<li class="me"><em></em>${av('HowWeiChi')}HowWeiChi（您）<b></b></li>`;
 const lad=$$('#ladder li'),pos=lad.map((_,i)=>i);let lt=0;
 function ladder(p){
   const me=calm?1540:Math.round(mix(1208,1702,ease(clamp((p-.06)/.8)))),v=[...LB.map(r=>r[1]),me];
@@ -78,7 +78,7 @@ function ladder(p){
 /* ---- 間隔複習：答對一次往右一格 ---- */
 const DAYS=[1,2,4,7,15,30],set=(e,t)=>{if(e.textContent!=t)e.textContent=t},num=n=>Math.round(n).toLocaleString('en');
 $('#steps').innerHTML=DAYS.map(d=>`<li><i style="height:${8+d/30*92}%"></i><b>${d} 天</b></li>`).join('');const days=$$('#steps li');
-function daily(p){const n=Math.min(5,Math.floor(p*6));days.forEach((e,i)=>e.className=i<n?'done':i===n?'now':'');set($('#srsmsg'),n?`答對 ${n} 次，${DAYS[n]} 天後再複習`:'第一次學，1 天後複習')}
+function daily(p){const n=Math.min(5,Math.floor(p*6));days.forEach((e,i)=>e.className=i<n?'done':i===n?'now':'');set($('#srsmsg'),n?`答對 ${n} 次，${DAYS[n]} 天後再複習`:'首次學習，1 天後複習')}
 /* 片語、三步驟 */
 function phrase(p){$('#phs mark').classList.toggle('lit',p>.3);$('#phr').classList.toggle('on',p>.55)}
 function tri(id,p){const n=p<=0?-1:Math.min(2,Math.floor(p*3));$$(`#${id} .tri li`).forEach((e,i)=>{e.classList.toggle('on',i<=n);e.classList.toggle('now',i===n&&p<1)})}
@@ -101,7 +101,7 @@ function exam(p){let s=0;exs.forEach(([i,b],k)=>{const n=Math.round(EX[k][1]*eas
 function why(p){$('.why').classList.toggle('lit',p>.35);$('#wm').classList.toggle('on',p>.6)}
 /* 連續天數：3、7、30 天各升一級（和 App 的徽章等級相同） */
 $('#cal').innerHTML='<i></i>'.repeat(30);const cal=$$('#cal i');
-function habit(p){const n=Math.round(30*p);cal.forEach((e,i)=>{e.classList.toggle('on',i<n);e.classList.toggle('up',i<n&&[2,6,29].includes(i))});set($('#cn'),n);set($('#cm'),n<3?'連續 3 天，拿到第 1 級徽章':n<7?'拿到第 1 級徽章':n<30?'升到第 2 級徽章':'升到第 3 級徽章')}
+function habit(p){const n=Math.round(30*p);cal.forEach((e,i)=>{e.classList.toggle('on',i<n);e.classList.toggle('up',i<n&&[2,6,29].includes(i))});set($('#cn'),n);set($('#cm'),n<3?'連續 3 天，可獲得第 1 級徽章':n<7?'已獲得第 1 級徽章':n<30?'已升至第 2 級徽章':'已升至第 3 級徽章')}
 /* 主題色：自己輪流換，也可以點 */
 const TH=[['phoenix','鳳凰紅','#a3162e'],['amber','琥珀','#b0661a'],['pine','松針','#2f6b4f'],['ink','墨藍','#24407a'],['plum','梅子','#7a2c5c'],['graphite','石墨','#3b3a38'],['action','天空藍','#0066cc']];
 $('#swt').innerHTML=TH.map(t=>`<button type="button"><i style="--c:${t[2]}"></i>${t[1]}</button>`).join('');const sws=$$('#swt button');let th=-1,thand=null;

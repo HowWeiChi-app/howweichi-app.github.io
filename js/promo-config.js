@@ -4,7 +4,7 @@ window.PROMO_CONFIG = {
   "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxdnhmdW5kcWplZ2p2ZWlmcXVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0NTQ3MDcsImV4cCI6MjExMDAzMDcwN30.6kO5cU9P_fvC4uOwGS40hEBXwC3ZSlTpq-5hwvsCtto",
   "turnstileSiteKey": "0x4AAAAAAGKYoTfmlvtd3URV",
   "appleAppId": {
-    "juango": "",
+    "juango": "6842293590",
     "bango": ""
   },
   "likes": 100,

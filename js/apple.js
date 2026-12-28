@@ -180,7 +180,7 @@
   const re = /^#(\d{6})\/?$/;
   let items = null, box = null, lastFocus = null;
   const load = () => items ? Promise.resolve(items) : fetch('/js/updates.json').then(r => r.json()).then(d => (items = d.items || []));
-  const close = () => { if (box) { box.remove(); box = null; document.documentElement.style.overflow = ''; if (lastFocus) lastFocus.focus(); } };
+  const close = () => { if (box) { box.remove(); box = null; document.documentElement.style.overflow = ''; if (lastFocus && lastFocus !== document.body) lastFocus.focus({ preventScroll: true, focusVisible: false }); } };
   const css = () => { if (!document.querySelector('link[href*="news.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/news.css'; document.head.append(l); } };
   const open = async id => {
     const list = await load(), it = list.find(x => x.id === id);
@@ -199,6 +199,7 @@
     lastFocus = document.activeElement;
     box = document.createElement('div');
     box.className = 'ax-art';
+    box.tabIndex = -1;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', it.title);
     box.innerHTML = '<div class="ax-art__bar"><button type="button" class="ax-art__x">關閉</button></div>';
     box.append(art);
@@ -206,7 +207,7 @@
     document.body.append(box);
     document.documentElement.style.overflow = 'hidden';
     document.title = it.title + '｜最新消息';
-    box.querySelector('.ax-art__x').focus();
+    box.focus({ preventScroll: true });  // 焦點放在視窗本身，按鈕不會一打開就有外框
   };
   const baseTitle = document.title;
   const route = () => { const m = re.exec(location.hash); if (m) open(m[1]); else { close(); document.title = baseTitle; } };
@@ -215,14 +216,14 @@
   route();
 })();
 
-// 下載連結依裝置導向：iPhone／iPad 直接前往 App Store，Android 直接開啟申請表單
+// 下載連結依裝置導向：iPhone／iPad 直接前往 App Store，Android 前往加入測試的步驟
 (() => {
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const android = /Android/.test(ua);
   if (!ios && !android) return;
-  document.querySelectorAll('a[href="/download/juango/"]').forEach(a => {
+  document.querySelectorAll('a[href="/download/juango/"], a[data-get]').forEach(a => {
     if (/Android|iPhone/.test(a.textContent)) return;
-    a.setAttribute('href', ios ? 'https://apps.apple.com/us/app/%E6%8D%B2%E5%AD%97-juango/id6842293590' : '/download/juango/#get');
+    a.setAttribute('href', ios ? 'https://apps.apple.com/tw/app/%E6%8D%B2%E5%AD%97-juango/id6842293590' : '/download/juango/#get');
   });
 })();
