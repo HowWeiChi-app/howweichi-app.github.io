@@ -50,4 +50,6 @@
 #dates .in,#notice .in,#ask .in{align-items:center}#notice h2,#dates h2{font-size:clamp(34px,min(4.3vw,9vh),72px)}#notice .picked b{flex:none}#notice .picked small{display:block;margin-top:4px}
 @media(max-width:760px){.roles,.rds,.qs,.apx{grid-template-columns:minmax(0,1fr)}.qs,.gitb dl{grid-template-columns:minmax(0,1fr)}#ms{grid-template-columns:1fr 1fr}#bars{gap:2px;height:150px}.pg{width:92%}:is(#ui,#wengo,#notice) .duo{height:440px}#ui .p1{height:430px}#ui .p2{height:360px;top:40px}}
 @media(max-height:760px) and (min-width:761px){.qs li{padding:18px 26px}.syl{font-size:84px!important}#rd li{padding:8px 20px}.gitb dl{gap:8px 20px}.box.fb{padding:14px 20px}}
-PLACE
+PLACE{}
+/* 最後一頁：版面照舊，只把 QR code 放大給台下掃 */
+@media(min-width:761px){#get .in{max-width:none;width:calc(100% - 96px);grid-template-columns:max-content minmax(0,1fr);column-gap:24px}#get .duo{width:100%;max-width:660px;justify-self:center}#get .qrs{flex-wrap:nowrap;width:max-content}#get .qrs a{flex:none}#get .qrs img{width:min(32vh,20vw)}}
