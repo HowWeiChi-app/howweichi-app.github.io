@@ -1,0 +1,8 @@
+/* 集問 WenGo 頁的配色：跟校板頁同一套做法（apple.css 的 pg-bango 規則），主色換成首頁卡片的梅子紫 */
+body.pg-wengo { --tone: #7a2c5c; --tone-deep: #561d40; --tone-soft: #f1d9e7; }
+html body.pg-wengo[class] main .ax-wine { --canvas: var(--tone); --tint: var(--tone); --butter: var(--tone-deep); --blush: var(--tone-deep); --stone: var(--tone-deep); --gray: var(--tone-soft); --muted: var(--tone-soft); --acc: var(--tone-deep); --acc-hover: var(--tone-deep); --r: var(--tone-deep); background: var(--tone); }
+html body.pg-wengo[class] main :is(.ax-hero.ax-wine) { background: var(--tone); }
+html body.pg-wengo[class] main .ax-white { --link: var(--tone); --acc: var(--tone); --acc-hover: var(--tone-deep); --r: var(--tone); }
+html body.pg-wengo[class] main .ax-black { --link: var(--tone-soft); --acc: var(--tone); --r: var(--tone); }
+html body.pg-wengo[class] .ax-wine .ax-cta a:first-child { color: var(--tone); }
+html body.pg-wengo[class] .ax-wine .ax-eyebrow { color: var(--tone-soft) !important; }

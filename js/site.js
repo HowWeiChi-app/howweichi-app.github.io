@@ -150,7 +150,7 @@
         menu.classList.add('is-open');
       } else {
         menu.classList.remove('is-open');
-        timer = setTimeout(() => { menu.open = false; menu.classList.remove('is-closing'); }, still ? 0 : 500);
+        timer = setTimeout(() => { menu.open = false; menu.classList.remove('is-closing'); }, still ? 0 : 420);
       }
     };
     button.addEventListener('click', ev => { ev.preventDefault(); setOpen(!menu.classList.contains('is-open')); });

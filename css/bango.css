@@ -1,13 +1,13 @@
-/* 校板 BanGo 介紹頁。顏色取自 App 圖示的藍灰 #586A82，其餘是同色系深淺。導覽列和頁尾維持全站樣式。
+/* 校板 BanGo 介紹頁。主色是 App 介面的松針綠 #2F6B4F（簡報式版面的顏色在 jd-apps.css），其餘是同色系深淺。導覽列和頁尾維持全站樣式。
    重新指定全站的 --y、--k、--r，頁面裡的卡片和示意圖就會一起換色。 */
-.pg-bango { background: #f7f9fc; }
+.pg-bango { background: #f6faf7; }
 .pg-bango main, .pg-bango .subnav {
-  --y: #b9c7da; --k: #35404e; --r: #586a82;
-  --canvas: #f7f9fc; --tint: #eaeff6; --butter: #e3e9f1; --blush: #d6dfeb; --stone: #d9dfe8; --pill: #dfe6ef;
-  --ink: #232a35; --ink-80: #404956; --gray: #6b7787; --muted: #55606f; --hairline: #d6dde7; --link: #4a5b73;
+  --y: #c3dccd; --k: #1f3a2c; --r: #2f6b4f;
+  --canvas: #f6faf7; --tint: #e9f2ec; --butter: #e1ece5; --blush: #d3e5da; --stone: #d8e3dc; --pill: #dcebe2;
+  --ink: #1f2a24; --ink-80: #3c4a42; --gray: #67776d; --muted: #536159; --hairline: #d3e0d8; --link: #2f6b4f;
   color: var(--ink);
 }
-.pg-bango .subnav { background: rgba(247, 249, 252, .86); border-bottom-color: rgba(35, 42, 53, .12); }
+.pg-bango .subnav { background: rgba(246, 250, 247, .86); border-bottom-color: rgba(31, 42, 36, .12); }
 /* 標題底色 = App 圖示裡公告單的藍灰 */
 .pg-bango .heroband { background: #586a82; color: #fff; }
 .pg-bango .heroband h1::after { background: #d9e0e9; }

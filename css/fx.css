@@ -1,0 +1,17 @@
+/* 首頁、校板、集問的標題逐行揭字＋手機跟著游標轉（js/fx.js）
+   揭字的動法、時間和曲線都跟捲字頁（apple.css 的 main.jd .ln）一樣，全站同一套。
+   沒有 JS、或系統設定減少動態時，標題照常顯示、手機不轉 */
+
+html.fx-on .fx-ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+html.fx-on .fx-ln > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  html.fx-on .fx-ln > span { transform: translateY(112%) rotate(2.5deg); transform-origin: 0 100%; transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+  html.fx-on .fx-ln + .fx-ln > span { transition-delay: .09s; }
+  html.fx-on .fx-ln + .fx-ln + .fx-ln > span { transition-delay: .18s; }
+  html.fx-on .fx-go .fx-ln > span { transform: none; }
+}
+
+/* 手機跟著游標轉：只在有滑鼠的裝置 */
+html.fx-tilt .fx-tilt-box { perspective: 1400px; }
+html.fx-tilt .fx-tilt-box .device { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--tx, 0px), var(--ty, 0px), 0); }
+@media (prefers-reduced-motion: reduce) { html.fx-tilt .fx-tilt-box .device { transform: none; } }

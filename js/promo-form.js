@@ -44,6 +44,9 @@
 
   // ---------------------------------------------------------------- 狀態：答案暫存在 sessionStorage，重新整理不會不見
   let a = {}, i = 0, resume = 0, file = null, editing = false, busy = false, remaining = null;
+  // 活動開始前一律當作關著：後端讀不到（網路、CORS）時也不會露出可填的表單
+  const early = () => !!C.startsAt && Date.now() < Date.parse(C.startsAt);
+  if (early()) remaining = 0;
   try {
     const s = JSON.parse(sessionStorage.getItem(KEY));
     if (s && s.a) { a = s.a; i = Math.min(Math.max(+s.i || 0, 0), indexOf('review')); delete a.proofName; }
@@ -352,6 +355,12 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
     if (left) left.textContent = remaining ? `還剩 ${fmt(remaining)} 名。` : C.startsAt && Date.now() < Date.parse(C.startsAt) ? `${C.startLabel || ''}開始。` : '活動已結束。';
     if (QUESTIONS[i].type === 'welcome' || remaining === 0) { if (remaining === 0) i = 0; stage.replaceChildren(); render(); }
   }).catch(() => {
+    if (early()) {
+      remaining = 0; i = 0;
+      if (left) left.textContent = `${C.startLabel || ''}開始。`;
+      stage.replaceChildren(); render();
+      return;
+    }
     remaining = undefined;
     const p = stage.querySelector('.tf__left');
     if (p) p.textContent = '';

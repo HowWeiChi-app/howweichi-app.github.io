@@ -52,7 +52,8 @@
   });
 
   const walls = [...document.querySelectorAll('.ax-wall')];
-  if (walls.length && !still) {
+  // 支援捲動時間軸的瀏覽器由 CSS 算視差（apple.css 的 wallpar），這裡只給舊瀏覽器用
+  if (walls.length && !still && !CSS.supports('animation-timeline: view()')) {
     const move = () => walls.forEach(w => {
       const r = w.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;

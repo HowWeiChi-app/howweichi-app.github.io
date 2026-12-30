@@ -1,0 +1,89 @@
+/* 校板、集問介紹頁：沿用捲字頁的簡報式版面（apple.css 的 main.jd），這裡只換成各自 App 的主色，加上兩頁自己的示範框。
+   校板 = App 的松針綠，集問 = 梅子紫。要在 apple.css 之後載入。 */
+html body.pg-bango main.jd .jp { --a: #2f6b4f; --a-deep: #1f4a36; --a-soft: #d8ebe0; --a-wash: #eef6f1; }
+html body.pg-wengo main.jd .jp { --a: #7a2c5c; --a-deep: #561d40; --a-soft: #f1d9e7; --a-wash: #faf0f5; }
+
+html body:is(.pg-bango, .pg-wengo) main.jd .first .s { background: linear-gradient(180deg, #fff 30%, var(--a-wash)); }
+html body:is(.pg-bango, .pg-wengo) main.jd .red { background: var(--a); color: #fff; }
+html body:is(.pg-bango, .pg-wengo) main.jd .tint { background: var(--a-wash); }
+html body:is(.pg-bango, .pg-wengo) main.jd .dot { background: var(--a); }
+html body:is(.pg-bango, .pg-wengo) main.jd .go { background: var(--a); }
+html body:is(.pg-bango, .pg-wengo) main.jd .go.alt { background: #fff; color: #111; }
+html body:is(.pg-bango, .pg-wengo) main.jd .red .go { background: #fff; color: var(--a); }
+html body:is(.pg-bango, .pg-wengo) main.jd .red .box { color: #111; }
+html body:is(.pg-bango, .pg-wengo) main.jd .tag { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--a-soft); color: var(--a-deep); font-size: 14px; font-weight: 700; line-height: 1.5; }
+
+/* 示範框共用：一行一行出現 */
+html body:is(.pg-bango, .pg-wengo) main.jd :is(.seq > *, .todo, .unit, .chips, .blind > *) { transition: opacity .45s, transform .5s cubic-bezier(.16, 1, .3, 1); }
+html body:is(.pg-bango, .pg-wengo) main.jd [data-demo] .off { opacity: 0; transform: translateY(12px); }
+html body:is(.pg-bango, .pg-wengo) main.jd .demo-cap { margin-top: 12px; color: var(--mute); font-size: 13px; }
+
+/* 校板：公告 → 待辦 */
+html body.pg-bango main.jd .ntc { padding: 14px 18px; border-radius: 18px; background: var(--bg); font-size: 16px; line-height: 1.6; }
+html body.pg-bango main.jd .ntc b { display: block; margin-bottom: 4px; font-size: 18px; }
+html body.pg-bango main.jd .ntc mark { padding: 1px 2px; border-radius: 6px; background: none; color: inherit; transition: background .4s, color .4s, box-shadow .4s; }
+html body.pg-bango main.jd .ntc mark.lit { background: var(--a); color: #fff; box-shadow: 0 0 0 3px var(--a); }
+html body.pg-bango main.jd .todo { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; margin-top: 12px; padding: 14px 18px; border-radius: 18px; background: var(--a-wash); box-shadow: inset 0 0 0 1.5px var(--a-soft); }
+html body.pg-bango main.jd .todo .day { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 56px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--a); color: var(--a); font-size: 12px; font-weight: 700; line-height: 1.1; }
+html body.pg-bango main.jd .todo .day b { font: 800 24px/1 var(--font-display); }
+html body.pg-bango main.jd .todo strong { font-size: 18px; line-height: 1.35; }
+html body.pg-bango main.jd .todo span { color: var(--a); font-size: 14px; font-weight: 700; }
+html body.pg-bango main.jd .todo .add { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 6px 16px; border-radius: 99px; background: var(--a); color: #fff; font-size: 14px; font-weight: 700; transition: background .3s; }
+html body.pg-bango main.jd .todo .add.ok { background: var(--a-deep); }
+
+/* 校板：直接問 */
+html body.pg-bango main.jd .chat { display: grid; gap: 10px; }
+html body.pg-bango main.jd .chat .q { justify-self: end; width: fit-content; max-width: 80%; padding: 10px 16px; border-radius: 20px 20px 6px 20px; background: var(--a); color: #fff; font-weight: 600; }
+html body.pg-bango main.jd .chat .a { max-width: 92%; padding: 12px 16px; border-radius: 20px 20px 20px 6px; background: var(--bg); line-height: 1.6; }
+html body.pg-bango main.jd .chat .src { display: flex; flex-wrap: wrap; gap: 6px; }
+html body.pg-bango main.jd .chat .src span { padding: 4px 12px; border-radius: 99px; background: var(--a-soft); color: var(--a-deep); font-size: 13px; font-weight: 700; }
+
+/* 校板：只留下有關的公告 */
+html body.pg-bango main.jd .feed { display: grid; gap: 8px; }
+html body.pg-bango main.jd .feed .fsw { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-weight: 700; }
+html body.pg-bango main.jd .feed .fsw i { position: relative; width: 52px; height: 32px; border-radius: 99px; background: #d7d9d4; transition: background .3s; }
+html body.pg-bango main.jd .feed .fsw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px #0003; transition: transform .3s; }
+html body.pg-bango main.jd .feed.on .fsw i { background: var(--a); }
+html body.pg-bango main.jd .feed.on .fsw i::after { transform: translateX(20px); }
+html body.pg-bango main.jd .feed li { display: flex; gap: 12px; align-items: baseline; padding: 10px 16px; border-radius: 16px; background: var(--bg); transition: opacity .4s, background .4s; }
+html body.pg-bango main.jd .feed li b { flex: none; min-width: 4.5em; color: var(--a); font-size: 14px; }
+html body.pg-bango main.jd .feed.on li.noise { opacity: .22; }
+
+/* 集問：單元與卡關類型 */
+html body.pg-wengo main.jd .qtext { font-size: 18px; font-weight: 600; line-height: 1.55; }
+html body.pg-wengo main.jd .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+html body.pg-wengo main.jd .chips span { padding: 6px 14px; border-radius: 99px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 15px; font-weight: 700; transition: background .35s, color .35s, box-shadow .35s; }
+html body.pg-wengo main.jd .chips span.lit { background: var(--a); color: #fff; box-shadow: none; }
+html body.pg-wengo main.jd .unit { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--a); font-weight: 700; }
+
+/* 集問：遮蔽 */
+html body.pg-wengo main.jd .paper2 { padding: 16px 20px; border-radius: 14px; background: #fffdf6; box-shadow: inset 0 0 0 1px #0001; font-size: 16px; line-height: 1.7; }
+html body.pg-wengo main.jd .paper2 .row { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed #0002; }
+html body.pg-wengo main.jd .paper2 .pi { position: relative; }
+html body.pg-wengo main.jd .paper2 .pi::after { content: ""; position: absolute; left: -3px; right: -3px; top: 2px; bottom: 2px; border-radius: 3px; background: #111; transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+html body.pg-wengo main.jd .paper2 .pi.on::after { transform: none; }
+html body.pg-wengo main.jd .paper2 .qq { font-weight: 600; }
+
+/* 集問：類似題 */
+html body.pg-wengo main.jd .sim { display: grid; gap: 8px; }
+html body.pg-wengo main.jd .sim li { display: grid; gap: 4px; padding: 12px 16px; border-radius: 16px; background: var(--bg); }
+html body.pg-wengo main.jd .sim li b { font-size: 16px; line-height: 1.5; }
+html body.pg-wengo main.jd .sim li span { color: var(--a); font-size: 14px; font-weight: 700; }
+
+/* 集問：課堂時間分配 */
+html body.pg-wengo main.jd .plan50 { display: flex; height: 44px; overflow: hidden; border-radius: 14px; background: var(--bg); }
+html body.pg-wengo main.jd .plan50 i { display: grid; place-items: center; width: 0; color: #fff; font-size: 14px; font-style: normal; font-weight: 700; white-space: nowrap; transition: width .8s cubic-bezier(.16, 1, .3, 1); }
+html body.pg-wengo main.jd .plan50 i:nth-child(1) { background: var(--a); }
+html body.pg-wengo main.jd .plan50 i:nth-child(2) { background: var(--a-deep); }
+html body.pg-wengo main.jd .plan50 i:nth-child(3) { background: #b2789b; }
+html body.pg-wengo main.jd .blind { display: grid; gap: 8px; margin-top: 14px; }
+html body.pg-wengo main.jd .blind li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-radius: 14px; background: var(--bg); font-weight: 600; }
+html body.pg-wengo main.jd .blind li span { color: var(--a); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  html body:is(.pg-bango, .pg-wengo) main.jd .box { font-size: 15px; }
+  html body.pg-bango main.jd .todo strong { font-size: 16px; }
+}
+@media (prefers-color-scheme: dark) {
+  html body:is(.pg-bango, .pg-wengo) main.jd .box { color: #111; }
+}

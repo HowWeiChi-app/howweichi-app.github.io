@@ -102,11 +102,14 @@ a:active, button:active, summary:active, [role="button"]:active, [role="radio"]:
 .gnav .gnav__sheet a { flex: none; width: 100%; min-height: 46px; color: var(--k); font: 600 28px/1.15 var(--font-display); opacity: 1; }
 .gnav__sheet a:first-child { margin-top: 56px; }
 .gnav__sheet a:last-child { margin-bottom: 240px; }
-.js .gnav__sheet { visibility: hidden; height: 44px; overflow: hidden; background: var(--k); transition: height .4s var(--menu-ease) .08s, background .4s var(--menu-ease) .08s, visibility 0s .48s; }
-/* iPhone Safari 的 innerHeight 不含底部工具列那一區：面板多伸 200px 蓋到畫面最底 */
-.js .is-open .gnav__sheet { visibility: visible; height: calc(var(--menu-h, 100vh) + 200px); overflow-y: auto; background: var(--y); transition: height .4s var(--menu-ease), background .4s var(--menu-ease), visibility 0s; }
-.js .gnav .gnav__sheet a { opacity: 0; translate: 0 -8px; transition: opacity min(.16s + (7 - var(--i, 0)) * 20ms, .24s) var(--menu-ease), translate min(.16s + (7 - var(--i, 0)) * 20ms, .24s) var(--menu-ease); }
-.js .gnav .is-open .gnav__sheet a { opacity: 1; translate: 0 0; transition: opacity .24s var(--menu-ease), translate .24s var(--menu-ease); transition-delay: calc(.2s + var(--i, 0) * 20ms); }
+.js .gnav__sheet { visibility: hidden; height: calc(var(--menu-h, 100vh) + 200px); overflow-y: auto; clip-path: inset(0 0 calc(100% - 44px) 0); transition: clip-path .34s var(--menu-ease) .06s, visibility 0s .4s; }
+/* 面板高度一開始就固定（iPhone Safari 的 innerHeight 不含底部工具列，多伸 200px），用 clip-path 從導覽列往下拉開、收合時往上捲回：只重畫面板，不重新排版整頁 */
+.js .is-open .gnav__sheet { visibility: visible; clip-path: inset(0); transition: clip-path .4s var(--menu-ease), visibility 0s; }
+.js .gnav .gnav__sheet a { opacity: 0; translate: 0 -8px; transition: opacity .16s var(--menu-ease), translate .16s var(--menu-ease); }
+.js .gnav .is-open .gnav__sheet a { opacity: 1; translate: 0 0; transition: opacity .24s var(--menu-ease), translate .24s var(--menu-ease); transition-delay: calc(.12s + var(--i, 0) * 20ms); }
+/* 收合動畫播完前，導覽列維持展開時的顏色，不要先跳回去 */
+.gnav:has(.is-closing) { color: var(--k); }
+.gnav:has(.is-closing) .gnav__logo { opacity: 0 !important; visibility: hidden; }
 .gnav__sheet a:nth-child(2) { --i: 1; } .gnav__sheet a:nth-child(3) { --i: 2; } .gnav__sheet a:nth-child(4) { --i: 3; } .gnav__sheet a:nth-child(5) { --i: 4; } .gnav__sheet a:nth-child(6) { --i: 5; } .gnav__sheet a:nth-child(7) { --i: 6; }
 .subnav { position: sticky; top: 0; z-index: 15; height: 52px; background: rgba(255, 253, 246, .86); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(38, 36, 33, .12); }
 .subnav__in { display: flex; align-items: center; gap: 24px; width: min(87.5%, 1260px); height: 100%; margin: auto; }

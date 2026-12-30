@@ -45,6 +45,13 @@ const shot = d => `${TH[Math.max(0, th)][0]}-${d ? 'dark' : 'light'}-system`, SH
 JG.url = n => n === 'theme' ? `${SH}${shot()}.webp` : n === 'theme2' ? `${SH}${shot(1)}.webp` : `img/${n}.webp`;
 const theme = i => { if (i === th) return; th = i; $('#theme').style.setProperty('--a', TH[i][2]); sws.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $$('#theme .stage').forEach(s => s.querySelector('img').src = JG.url(s.dataset.scr)); };
 sws.forEach((b, i) => b.onclick = () => { pick = i; theme(i); });
+// 換配色前先把 14 張圖下載並解碼好（離這段還有一個半畫面就開始，一張解碼完再載下一張），播放時才不會邊換邊卡
+const warm = [];
+new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+  const urls = TH.flatMap(t => ['light', 'dark'].map(d => `${SH}${t[0]}-${d}-system.webp`));
+  const next = () => { const u = urls.shift(); if (!u) return; const im = new Image(); warm.push(im); im.src = u; (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(next); };
+  next();
+}, { rootMargin: '150% 0px' }).observe($('#theme'));
 const themes = p => { if (p <= 0) pick = null; theme(pick ?? (calm ? 0 : Math.min(7, Math.floor(p * 8)) % 7)); };
 
 const S = JG.secs = $$('.jp').map(el => ({ el, s: el.querySelector('.s'), time: 0, cover: 0, top: 0 })); let vh = innerHeight;
