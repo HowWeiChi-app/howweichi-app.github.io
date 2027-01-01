@@ -315,6 +315,12 @@ html body .device.device--iphone::before { content: ""; display: block; position
 html body .device.device--iphone::after { content: ""; position: absolute; z-index: 3; inset: 0; clip-path: none; border-radius: 0; box-shadow: none; pointer-events: none; background: url(../img/device/iphone.svg?v=3) center / 100% 100% no-repeat; }
 html body .device.device--iphone > img { position: absolute; z-index: 1; top: 1.71%; left: 4.2%; width: 91.37%; height: 96.47%; object-fit: cover; clip-path: none; border-radius: 15.5% / 7.1%; background: #000; }
 html body .device.device--iphone > :is(.dv-cam, .dv-b, .dv-z, .dv-rim) { display: none !important; }
+/* Android 外框（tools/home-build/android_frame.py 產生） */
+html body .device.device--android { aspect-ratio: 793 / 1636; border-radius: 0; background: none; box-shadow: none; filter: none; }
+html body .device.device--android::before { content: ""; display: block; position: absolute; z-index: 0; inset: 0 .76%; border-radius: 10.4% / 4.9%; box-shadow: 0 22px 34px -6px rgba(0, 0, 0, .3); pointer-events: none; background: none; }
+html body .device.device--android::after { content: ""; position: absolute; z-index: 3; inset: 0; border-radius: 0; box-shadow: none; pointer-events: none; background: url(../img/device/android.svg?v=1) center / 100% 100% no-repeat; }
+html body .device.device--android > img { position: absolute; z-index: 1; top: 1.366%; left: 3.695%; width: 92.61%; height: 97.27%; object-fit: cover; border-radius: 7.2% / 3.32%; background: #000; }
+html body .device.device--android > :is(.dv-cam, .dv-b, .dv-z, .dv-rim) { display: none !important; }
 .ax-wall__ph { position: relative; display: block; width: 100%; aspect-ratio: 440 / 906; filter: none; }
 .ax-wall__ph::before { content: ""; position: absolute; z-index: 0; inset: 0 .7%; border-radius: 19.5% / 9.9%; box-shadow: 0 24px 36px -6px rgba(0, 0, 0, .55); }
 .ax-wall__ph::after { content: ""; position: absolute; inset: 0; background: url(../img/device/iphone.svg?v=3) center / 100% 100% no-repeat; }
