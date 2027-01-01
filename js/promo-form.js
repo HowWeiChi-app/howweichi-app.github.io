@@ -13,27 +13,27 @@
 
   const QUESTIONS = [
     { id: 'welcome', type: 'welcome' },
-    { id: 'email', type: 'email', title: '您的 Email 是？', hint: '審核通過後，我們會把啟用連結寄到這裡。建議填捲字登入用的 Email。', required: true,
-      validate: v => P.checkEmail(v) || (P.appliedEmail(v) ? '這個 Email 已經申請過了，同一個人只能申請一次。' : '') },
-    { id: 'post', type: 'url', title: '貼文連結', hint: '任何平台的公開貼文都可以，限動不算。在貼文按「分享 › 複製連結」再貼上。', required: true,
+    { id: 'email', type: 'email', title: '您的 Email 是？', hint: '審核通過後，啟用連結將寄送至此信箱。建議填寫您登入捲字所用的 Email。', required: true,
+      validate: v => P.checkEmail(v) || (P.appliedEmail(v) ? '此 Email 已提出申請，每人僅能申請一次。' : '') },
+    { id: 'post', type: 'url', title: '貼文的連結是？', hint: '任何平台的公開貼文皆可，限時動態不列入。請使用貼文的「分享 › 複製連結」取得連結後貼上。', required: true,
       validate: v => {
         const r = P.parsePost(v);
         if (r.error) return r.error;
-        return P.appliedPost(r.url) ? '這篇貼文已經申請過了，同一篇只能申請一次。' : '';
+        return P.appliedPost(r.url) ? '此貼文已提出申請，同一篇貼文僅能申請一次。' : '';
       } },
-    { id: 'platform', type: 'choice', title: '貼文發在哪裡？', hint: '已依連結預先選取，如有錯誤請自行更改。', required: true,
+    { id: 'platform', type: 'choice', title: '貼文發布於哪個平台？', hint: '已依連結預先選取，如有錯誤請自行更改。', required: true,
       options: P.PLATFORMS },
-    { id: 'likes', type: 'number', title: '這篇貼文目前有幾個讚？', hint: '照貼文上顯示的數字填，沒有就填 0。', required: true, validate: v => P.checkCount(v) },
-    { id: 'views', type: 'number', title: '目前有幾次瀏覽？', hint: `可於貼文的洞察報告或後台查看。${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽，達成其中一項即可。`, required: true,
-      validate: (v, a) => P.checkCount(v) || (P.reached(a.likes, v) ? '' : `還沒達到門檻（${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽），達到後再來申請。`) },
-    { id: 'app', type: 'choice', title: '想要哪個 App 的 Pro？', hint: '送的是這個 App 的 Pro 一年。', required: true,
+    { id: 'likes', type: 'number', title: '貼文目前的讚數是？', hint: '請依貼文顯示的數字填寫；若無，請填 0。', required: true, validate: v => P.checkCount(v) },
+    { id: 'views', type: 'number', title: '貼文目前的瀏覽數是？', hint: `可於貼文的洞察報告或後台查看；若無法取得，請填 0。${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽，達成其中一項即可。`, required: true,
+      validate: (v, a) => P.checkCount(v) || (P.reached(a.likes, v) ? '' : `尚未達到門檻（${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽），請於達標後再申請。`) },
+    { id: 'app', type: 'choice', title: '您希望獲得哪個 App 的 Pro？', hint: '將贈送所選 App 的一年期 Pro。', required: true,
       options: [['juango', '捲字 JuanGo']] },
-    { id: 'device', type: 'choice', title: '您使用哪一種手機？', hint: '方便我們提供對應的說明。iPhone 和 Android 都能用。', required: true,
+    { id: 'device', type: 'choice', title: '您使用哪一種手機？', hint: '供我們提供對應的說明。iPhone 與 Android 皆適用。', required: true,
       options: [['ios', 'iPhone'], ['android', 'Android']] },
-    { id: 'agree', type: 'checkbox', title: '最後，請確認內容。', hint: '審核時我們會打開連結確認。', required: true,
-      label: '我的貼文是公開的一般貼文、內文有官網連結；IG 和 Threads 有標記 @howweichi.co，其他平台有提到 HowWeiChi、捲字，而且我已閱讀<a href="../promo-terms/" target="_blank">活動辦法</a>。',
-      validate: v => (v === true ? '' : '請先勾選，確認貼文符合規則。') },
-    { id: 'proof', type: 'file', title: '洞察報告截圖', hint: '選填。若他人無法查看瀏覽數，建議附上截圖以利審核。僅接受 5MB 以內的 JPG、PNG 或 HEIC。', required: false,
+    { id: 'agree', type: 'checkbox', title: '請確認以下事項。', hint: '審核時，我們將開啟連結確認貼文內容。', required: true,
+      label: '我確認貼文為公開的一般貼文，且內文附有官網連結；Instagram 與 Threads 貼文已標記 @howweichi.co，其他平台的貼文已提及捲字。我已閱讀並同意<a href="../promo-terms/" target="_blank">活動辦法</a>。',
+      validate: v => (v === true ? '' : '請勾選以確認貼文符合規定。') },
+    { id: 'proof', type: 'file', title: '洞察報告截圖', hint: '若他人無法查看瀏覽數，建議附上截圖以利審核。僅接受 5MB 以內的 JPG、PNG 或 HEIC。', required: false,
       validate: (_, a, f) => P.checkProof(f) },
     { id: 'review', type: 'review', title: '確認您的申請。', hint: '確認無誤後即可送出；如需更改，請點選「修改」。' },
     { id: 'done', type: 'done' },
@@ -81,21 +81,21 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
       const soon = over && C.startsAt && Date.now() < Date.parse(C.startsAt);
       el.setAttribute('aria-label', '活動說明');
       el.innerHTML = soon
-        ? `<h2 class="tf__title tf__title--lg">活動還沒開始。</h2><p class="tf__hint">${esc(C.startLabel || '')}開放申請，開始時會在 <a href="${esc(C.instagram)}">Instagram</a> 公告。</p>`
+        ? `<h2 class="tf__title tf__title--lg">活動尚未開始。</h2><p class="tf__hint">${esc(C.startLabel || '')}開放申請，屆時將於 <a href="${esc(C.instagram)}">Instagram</a> 公告。</p>`
         : over
-        ? `<h2 class="tf__title tf__title--lg">活動已結束。</h2><p class="tf__hint">名額都送完了，謝謝大家幫忙介紹。之後有新活動會在 <a href="${esc(C.instagram)}">Instagram</a> 公告。</p>`
-        : `<h2 class="tf__title tf__title--lg">發一篇文，免費用一年。</h2>
-<ul class="tf__rules"><li>在任何平台發一則<b>公開的一般貼文</b>，限動不算</li><li>內文附上官網連結；IG 和 Threads 標記 <b>@howweichi.co</b>，其他平台提到捲字</li>
-<li>同一篇達到 <b>${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽</b></li><li>大約 1 分鐘填完，審核通過後寄啟用連結</li></ul>
-<p class="tf__left" aria-live="polite">${remaining == null ? '讀取剩餘名額…' : `還剩 <b>${fmt(remaining)}</b> 名`}</p>
+        ? `<h2 class="tf__title tf__title--lg">已停止受理申請。</h2><p class="tf__hint">名額已滿或活動期間已結束，感謝您的支持。後續活動將於 <a href="${esc(C.instagram)}">Instagram</a> 公告。</p>`
+        : `<h2 class="tf__title tf__title--lg">發布貼文，免費使用一年。</h2>
+<ul class="tf__rules"><li>於任何平台發布一則<b>公開的一般貼文</b>，限時動態不列入</li><li>內文附上官網連結；Instagram 與 Threads 請標記 <b>@howweichi.co</b>，其他平台請提及捲字</li>
+<li>同一篇貼文達到 <b>${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽</b></li><li>填寫約需 1 分鐘，審核通過後將寄送啟用連結</li></ul>
+<p class="tf__left" aria-live="polite">${remaining == null ? '正在讀取剩餘名額…' : `剩餘 <b>${fmt(remaining)}</b> 名`}</p>
 <div class="tf__act"><button class="btn btn--lg tf__ok" type="button" data-start>${resume > 0 ? '繼續填寫' : '開始'}</button>${enter}</div>`;
       return el;
     }
     if (q.type === 'done') {
       el.setAttribute('aria-label', '申請完成');
-      el.innerHTML = `<div class="tf__check" aria-hidden="true">✓</div><h2 class="tf__title tf__title--lg" tabindex="-1">收到了！</h2>
-<p class="tf__hint">審核通過後，我們會在 ${C.reviewDays || 3} 天內寄啟用連結到 <b>${esc(a.email)}</b>。審核完成前請不要刪文，也不要把帳號改成私人。</p>
-<p class="tf__hint"><a href="../promo-terms/">活動辦法</a>・<a href="../pro/">看看 Pro 有什麼</a></p>`;
+      el.innerHTML = `<div class="tf__check" aria-hidden="true">✓</div><h2 class="tf__title tf__title--lg" tabindex="-1">已收到您的申請。</h2>
+<p class="tf__hint">審核約需 ${C.reviewDays || 3} 天。通過後，啟用連結將寄送至 <b>${esc(a.email)}</b>。審核完成前，請勿刪除貼文或將帳號設為私人。</p>
+<p class="tf__hint"><a href="../promo-terms/">活動辦法</a>・<a href="../pro/">了解 Pro 功能</a></p>`;
       return el;
     }
     el.setAttribute('aria-labelledby', `tf-t-${q.id}`);
@@ -117,8 +117,8 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
       field = `<label class="tf__chk"><input type="checkbox" id="tf-in-${q.id}" ${a[q.id] ? 'checked' : ''} aria-describedby="tf-e-${q.id}"><span>${q.label}</span></label>${err}
 <div class="tf__act"><button class="btn tf__ok" type="button" data-next>確定</button>${enter}</div>`;
     } else if (q.type === 'file') {
-      field = `<div class="tf__file"><label class="tf__pick"><input type="file" id="tf-in-proof" accept=".jpg,.jpeg,.png,.heic,.heif,image/jpeg,image/png,image/heic,image/heif" aria-describedby="tf-h-proof tf-e-proof"><span>${file ? '換一張' : '選擇圖片'}</span></label>
-<span class="tf__fname">${file ? esc(file.name) : '還沒選擇'}</span>${file ? '<button class="tlink tlink--sm" type="button" data-clear>移除</button>' : ''}</div>${err}
+      field = `<div class="tf__file"><label class="tf__pick"><input type="file" id="tf-in-proof" accept=".jpg,.jpeg,.png,.heic,.heif,image/jpeg,image/png,image/heic,image/heif" aria-describedby="tf-h-proof tf-e-proof"><span>${file ? '更換圖片' : '選擇圖片'}</span></label>
+<span class="tf__fname">${file ? esc(file.name) : '尚未選擇'}</span>${file ? '<button class="tlink tlink--sm" type="button" data-clear>移除</button>' : ''}</div>${err}
 <div class="tf__act"><button class="btn tf__ok" type="button" data-next>${file ? '確定' : '略過'}</button>${enter}</div>`;
     } else if (q.type === 'review') {
       field = `<dl class="tf__review">${ASK.map(x => `<div><dt>${LABELS[x.id]}</dt><dd>${esc(show(x))}</dd>
@@ -133,7 +133,7 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
     const v = a[q.id];
     if (q.type === 'choice') return (q.options.find(o => o[0] === v) || [, '—'])[1];
     if (q.type === 'checkbox') return v ? '已確認' : '—';
-    if (q.type === 'file') return file ? file.name : '沒有附上';
+    if (q.type === 'file') return file ? file.name : '未附上';
     if (q.id === 'post') return a.postUrl || v || '—';
     if (q.type === 'number') return v === undefined || v === '' ? '—' : fmt(P.num(v));
     return v || '—';
@@ -198,7 +198,7 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
   }
   function check(q) {
     const v = a[q.id];
-    if (q.required && q.type === 'choice' && !v) return '請選一個。';
+    if (q.required && q.type === 'choice' && !v) return '請選擇一個選項。';
     if (q.validate) return q.validate(v, a, file);
     return '';
   }
@@ -352,7 +352,7 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
   P.api.stats().then(s => {
     remaining = Math.max(0, +s.remaining || 0);
     if (s.open === false) remaining = 0;
-    if (left) left.textContent = remaining ? `還剩 ${fmt(remaining)} 名。` : C.startsAt && Date.now() < Date.parse(C.startsAt) ? `${C.startLabel || ''}開始。` : '活動已結束。';
+    if (left) left.textContent = remaining ? `剩餘 ${fmt(remaining)} 名。` : C.startsAt && Date.now() < Date.parse(C.startsAt) ? `${C.startLabel || ''}開始。` : '已停止受理申請。';
     if (QUESTIONS[i].type === 'welcome' || remaining === 0) { if (remaining === 0) i = 0; stage.replaceChildren(); render(); }
   }).catch(() => {
     if (early()) {

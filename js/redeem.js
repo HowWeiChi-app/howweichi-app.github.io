@@ -24,34 +24,34 @@
 
   function error(code, msg) {
     const extra = code === 'network' || code === 'invalid' || code === 'server'
-      ? `<p>請用 ${contact} 告訴我們，我們會另外處理。</p>` : code === 'expired'
-      ? `<p>啟用連結在寄出後 30 天內有效。如果還沒啟用，請用 ${contact} 聯絡我們。</p>` : '';
+      ? `<p>請透過 ${contact} 聯絡我們，我們將協助處理。</p>` : code === 'expired'
+      ? `<p>啟用連結在寄出後 30 天內有效。若您尚未啟用，請透過 ${contact} 聯絡我們。</p>` : '';
     lead.textContent = '';
-    set(`<div class="rd__err" role="alert"><h2>${esc(msg || P.MESSAGES[code] || '出了一點問題。')}</h2>${extra}</div>`);
+    set(`<div class="rd__err" role="alert"><h2>${esc(msg || P.MESSAGES[code] || '發生錯誤，請稍後再試。')}</h2>${extra}</div>`);
   }
 
   function fresh() {
-    lead.innerHTML = `這是 <b>${esc(APPS[app] || APPS.juango)} Pro</b> 的免費一年。填入您在捲字登入所用的 Email，Pro 會直接開通至該帳號。`;
-    set(`<h2 class="rd__h">您在捲字登入的 Email 是？</h2>
+    lead.innerHTML = `您獲得一年期的 <b>${esc(APPS[app] || APPS.juango)} Pro</b>。請填寫您登入捲字所用的 Email，Pro 將直接開通至該帳號。`;
+    set(`<h2 class="rd__h">您登入捲字所用的 Email 是？</h2>
 <input class="tf__in rd__in" id="rd-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
   enterkeyhint="go" placeholder="name@example.com" value="${esc(email)}" aria-label="捲字登入的 Email" aria-describedby="rd-err">
 <p class="rd__err-inline" id="rd-err" role="alert" hidden></p>
 <button class="btn btn--lg" type="button" data-claim>啟用免費一年</button>
-<ol class="rd__steps"><li>還沒登入過的話，先在 App 裡用這個 Email 登入，再回來按一次。</li>
-<li>iPhone 和 Android 都適用，不需要兌換碼。</li>
-<li>一年後自動結束，不會轉成付費訂閱，也不會扣款。</li></ol>`, '#rd-email');
+<ol class="rd__steps"><li>若您尚未登入過捲字，請先於 App 內以此 Email 登入，再返回本頁啟用。</li>
+<li>iPhone 與 Android 皆適用，不需要兌換碼。</li>
+<li>一年期滿後自動結束，不會轉為付費訂閱，也不會扣款。</li></ol>`, '#rd-email');
   }
 
   function granted(r) {
     app = r.app || app;
     const until = day(r.expires_at);
     lead.innerHTML = `<b>${esc(APPS[app] || APPS.juango)} Pro</b> 免費一年。`;
-    set(`<h2 class="rd__h">${r.already ? '這個連結已經開通過了。' : '開通好了！'}</h2>
+    set(`<h2 class="rd__h">${r.already ? '此連結已完成開通。' : '開通完成。'}</h2>
 ${r.email ? `<p>已開通至 <b>${esc(r.email)}</b> 的捲字帳號。</p>` : ''}
-${until ? `<p>活動送的 Pro 到 <b>${until}</b>，之後自動結束，不會扣款。</p>` : ''}
-<ol class="rd__steps"><li>回到 App 就能用 Pro。沒有馬上出現的話，把 App 完全關掉再打開。</li>
-<li>如果帳號原本就有更久的 Pro（例如付費訂閱），到期日以較晚的為準；付費訂閱照常續訂，不想續訂請自行到商店取消。</li>
-<li>換手機時，登入同一個帳號即可。</li></ol>`);
+${until ? `<p>活動贈送的 Pro 有效至 <b>${until}</b>，期滿後自動結束，不會扣款。</p>` : ''}
+<ol class="rd__steps"><li>返回 App 即可使用 Pro。若未立即顯示，請完全關閉 App 後重新開啟。</li>
+<li>若帳號原有的 Pro 到期日較晚，以較晚者為準。付費訂閱仍會照常續訂；若不想續訂，請自行至 App Store 或 Google Play 取消。</li>
+<li>更換手機時，登入同一個帳號即可。</li></ol>`);
   }
 
   async function submit(b) {

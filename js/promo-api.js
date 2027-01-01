@@ -8,39 +8,54 @@
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function checkEmail(v) {
     v = String(v || '').trim();
-    if (!v) return '請填 Email。';
-    if (!EMAIL.test(v) || v.length > 254) return '這個 Email 的格式不對，請再檢查一次。';
+    if (!v) return '請填寫 Email。';
+    if (!EMAIL.test(v) || v.length > 254) return 'Email 格式不正確，請重新確認。';
     return '';
   }
-  // 回傳 { url, platform } 或 { error }。任何平台的公開貼文都收；Instagram 只收 /p/、/reel/，Threads 只收 /post/，其他平台擋掉首頁和限動
+  // 回傳 { url, platform } 或 { error }。任何平台的公開貼文都收；規則和 supabase/functions/_shared/rules.ts 的 parsePost 要一起改
   function parsePost(raw) {
     let s = String(raw || '').trim();
     if (!s) return { error: '請貼上貼文連結。' };
-    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    // 連同分享文字一起貼上的（小紅書、TikTok 常見），只取裡面的網址
+    const found = s.match(/https?:\/\/[^\s<>"'，。、！？（）「」【】]+/i);
+    s = found ? found[0] : 'https://' + s;
+    if (s.length > 2000) return { error: '連結過長，請貼上較短的貼文連結。' };
     let u;
-    try { u = new URL(s); } catch { return { error: '這不是網址，請從貼文的「分享 › 複製連結」貼上。' }; }
+    const BAD = '網址格式不正確，請使用貼文的「分享 › 複製連結」取得連結後貼上。';
+    const STORY = '這是限時動態的連結，限時動態不列入。請發布一般貼文後再申請。';
+    try { u = new URL(s); } catch { return { error: BAD }; }
     const host = u.hostname.toLowerCase().replace(/^(www|m)\./, '');
     const path = u.pathname.replace(/\/+$/, '');
     if (host === 'instagram.com' || host === 'instagr.am') {
-      if (/^\/stories\//i.test(path) || /^\/s\//i.test(path)) return { error: '這是限時動態的連結，限動不算。請發一則一般貼文再來申請。' };
-      const m = path.match(/^\/(?:[\w.]+\/)?(p|reel)\/([\w-]{5,})$/i);
-      if (!m) return { error: '這不是一般貼文的連結。請在貼文按「分享 › 複製連結」，網址會有 /p/ 或 /reel/。' };
-      return { url: `https://www.instagram.com/${m[1].toLowerCase()}/${m[2]}/`, platform: 'instagram' };
+      if (/^\/(stories|s)\//i.test(path)) return { error: STORY };
+      // App 分享的短網址，代碼跟貼文代碼不同，要照原樣留著
+      const share = path.match(/^\/share\/(?:(p|reel)\/)?([\w-]{5,})$/i);
+      if (share) return { url: `https://www.instagram.com/share/${share[1] ? share[1].toLowerCase() + '/' : ''}${share[2]}`, platform: 'instagram' };
+      const m = path.match(/^\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]{5,})(?:\/.*)?$/i);
+      if (!m) return { error: '這不是一般貼文的連結。請使用貼文的「分享 › 複製連結」，網址應包含 /p/ 或 /reel/。' };
+      return { url: `https://www.instagram.com/${/^reel/i.test(m[1]) ? 'reel' : m[1].toLowerCase()}/${m[2]}/`, platform: 'instagram' };
     }
     if (host === 'threads.net' || host === 'threads.com') {
-      const m = path.match(/^\/@([\w.]+)\/post\/([\w-]{5,})$/i);
-      if (!m) return { error: '這不是 Threads 貼文的連結。請在貼文按「分享 › 複製連結」，網址會有 /post/。' };
+      const short = path.match(/^\/t\/([\w-]{5,})$/i);
+      if (short) return { url: `https://www.threads.com/t/${short[1]}`, platform: 'threads' };
+      const m = path.match(/^\/@([\w.]+)\/post\/([\w-]{5,})(?:\/.*)?$/i);
+      if (!m) return { error: '這不是 Threads 貼文的連結。請使用貼文的「分享 › 複製連結」，網址應包含 /post/。' };
       return { url: `https://www.threads.com/@${m[1]}/post/${m[2]}`, platform: 'threads' };
     }
-    // 其他平台：任何公開貼文的 https 網址都收，平台從網域猜，猜不到算「其他」
-    if (!/^https?:$/.test(u.protocol) || !host.includes('.') || u.username || u.password) return { error: '這不是網址，請從貼文的「分享 › 複製連結」貼上。' };
-    if (host.endsWith('github.io') || host === 'howweichi.me' || host.endsWith('.howweichi.me')) return { error: '這是官網的連結，請貼上您所發布貼文的連結。' };
-    if (!path || path === '/') return { error: '這是網站首頁，請貼上那一篇貼文的連結。' };
-    if (/\/stor(y|ies)\b/i.test(path)) return { error: '這是限時動態的連結，限動不算。請發一則一般貼文再來申請。' };
-    const qs = new URLSearchParams(u.search);
-    for (const k of [...qs.keys()]) if (/^(utm_|fbclid|igsh|si$|s$|t$|feature|share|ref|mibextid|xsec_|app_)/i.test(k)) qs.delete(k);
+    // 其他平台：任何公開貼文的網址都收，平台從網域猜，猜不到算「其他」
+    if (!/^https?:$/.test(u.protocol) || !host.includes('.') || u.username || u.password) return { error: BAD };
+    if (host === 'howweichi-app.github.io' || host === 'howweichi.me' || host.endsWith('.howweichi.me')) return { error: '這是官網的連結，請貼上您所發布貼文的連結。' };
+    if (!path || path === '/') return { error: '這是網站首頁的連結，請貼上該篇貼文的連結。' };
+    const platform = guessPlatform(host);
+    // 只有 /stories/ 是限動；Facebook 的 story.php 是一般貼文
+    if (platform === 'facebook' && /^\/stories\//i.test(path)) return { error: STORY };
+    // 去掉追蹤參數。小紅書的 xsec_token 沒有就打不開，要留著；s、t 只在 X、YouTube、TikTok 是追蹤或時間
+    const qs = new URLSearchParams(u.search), st = ['x', 'youtube', 'tiktok'].includes(platform);
+    for (const k of [...qs.keys()]) if (/^(utm_|fbclid$|igsh|si$|feature$|share_|ref$|mibextid$|app_)/i.test(k) || (st && /^[st]$/i.test(k))) qs.delete(k);
     const search = qs.toString();
-    return { url: `https://${u.hostname.toLowerCase()}${path}${search ? '?' + search : ''}`, platform: guessPlatform(host) };
+    const url = `https://${u.hostname.toLowerCase()}${path}${search ? '?' + search : ''}`;
+    if (url.length > 300) return { error: '連結過長，請貼上較短的貼文連結。' };
+    return { url, platform };
   }
   // 表單「貼文發在哪裡？」的選項，Edge Function 也要收同一份清單
   const PLATFORMS = [['instagram', 'Instagram'], ['threads', 'Threads'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'],
@@ -54,8 +69,8 @@
   }
   function checkCount(v) {
     const s = String(v ?? '').replace(/[,\s]/g, '');
-    if (s === '') return '請填數字，沒有就填 0。';
-    if (!/^\d{1,9}$/.test(s)) return '請只填數字。';
+    if (s === '') return '請填寫數字；若無，請填 0。';
+    if (!/^\d{1,9}$/.test(s)) return '僅能填寫數字。';
     return '';
   }
   const num = v => parseInt(String(v ?? '').replace(/[,\s]/g, ''), 10) || 0;
@@ -64,8 +79,8 @@
   function checkProof(file) {
     if (!file) return '';
     const ext = (file.name.split('.').pop() || '').toLowerCase();
-    if (!PROOF_TYPES.includes(file.type) && !['jpg', 'jpeg', 'png', 'heic', 'heif'].includes(ext)) return '只收 JPG、PNG 或 HEIC 圖片。';
-    if (file.size > 5 * 1024 * 1024) return '圖片要在 5MB 以內。';
+    if (!PROOF_TYPES.includes(file.type) && !['jpg', 'jpeg', 'png', 'heic', 'heif'].includes(ext)) return '僅接受 JPG、PNG 或 HEIC 圖片。';
+    if (file.size > 5 * 1024 * 1024) return '圖片大小須在 5MB 以內。';
     return '';
   }
 
@@ -87,7 +102,7 @@
     clearTimeout(timer);
     if (!waiting) return;
     if (token) waiting.resolve(token);
-    else waiting.reject(new Error(`沒有通過機器人檢查，請重新整理再試一次。（${why}）`));
+    else waiting.reject(new Error(`未通過真人驗證，請重新整理頁面後再試。（${why}）`));
     waiting = null;
   }
   // 一直沒有回應就放棄，表單不會停在「送出中」
@@ -113,7 +128,7 @@
       (function ready() {
         if (window.turnstile) return go();
         const wait = Date.now() - start;
-        if (wait > 25000) return reject(new Error('驗證服務載入失敗，請確認網路後重新整理再試一次。'));
+        if (wait > 25000) return reject(new Error('驗證服務載入失敗，請確認網路連線並重新整理頁面後再試。'));
         // 網路不穩時第一次可能沒載到：再載一次
         if (wait > 8000 && !again) {
           again = true;
@@ -154,17 +169,17 @@
     constructor(code, message, field) { super(message); this.code = code; this.field = field; }
   }
   const MESSAGES = {
-    duplicate: '已經申請過了。同一個 Email 或同一篇貼文只能申請一次。',
-    closed: '活動已結束，感謝您的參與。',
-    rate: '送出太多次了，請一個小時後再試。',
-    invalid: '有欄位不符合規則，請回去檢查。',
-    bot: '沒有通過機器人檢查，請重新整理再試一次。',
-    expired: '這個啟用連結已經過期了（寄出後 30 天內有效）。',
-    redeemed: '這個連結已經用過了。',
-    no_account: '找不到用這個 Email 登入的捲字帳號。請先在 App 裡用這個 Email 登入，再回來按一次。',
-    used_account: '這個捲字帳號已經領過這次活動的 Pro 了。',
-    not_found: '找不到這個啟用連結，請確認網址跟信裡的一樣。',
-    network: '連不上伺服器，請確認網路後再試一次。',
+    duplicate: '此 Email 或貼文已提出申請。同一個 Email、同一篇貼文僅能申請一次。',
+    closed: '本活動已停止受理申請（名額已滿或活動期間已結束），感謝您的支持。',
+    rate: '嘗試次數過多，請於一小時後再試。',
+    invalid: '部分欄位不符合規定，請返回檢查。',
+    bot: '未通過真人驗證，請重新整理頁面後再試。',
+    expired: '此啟用連結已過期（寄出後 30 天內有效）。',
+    redeemed: '此連結已使用。',
+    no_account: '查無以此 Email 登入的捲字帳號。請先於 App 內以此 Email 登入，再返回本頁啟用。',
+    used_account: '此捲字帳號已領取過本活動的 Pro。',
+    not_found: '查無此啟用連結，請確認網址與信件中的連結相同。',
+    network: '無法連線至伺服器，請確認網路連線後再試。',
   };
   async function call(name, body) {
     if (preview) return mock(name, body);
@@ -197,7 +212,7 @@
           prepareToken();   // 上傳截圖時先拿好下一個
           const r = await fetch(up.upload_url, { method: 'PUT', headers: { 'Content-Type': file.type || 'image/heic', 'x-upsert': 'false' }, body: file })
             .catch(() => null);
-          if (!r || !r.ok) throw new ApiError('network', '截圖上傳失敗，請再試一次，或回去略過截圖。');
+          if (!r || !r.ok) throw new ApiError('network', '截圖上傳失敗，請再試一次，或返回並略過截圖。');
         }
         body.proof_path = up.path;
       }
