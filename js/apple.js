@@ -180,7 +180,7 @@
 (() => {
   const re = /^#(\d{6})\/?$/;
   let items = null, box = null, lastFocus = null;
-  const load = () => items ? Promise.resolve(items) : fetch('/js/updates.json').then(r => r.json()).then(d => (items = d.items || []));
+  const load = () => items ? Promise.resolve(items) : fetch('/js/updates.json', { cache: 'no-cache' }).then(r => r.json()).then(d => (items = d.items || []));
   const close = () => { if (box) { box.remove(); box = null; document.documentElement.style.overflow = ''; if (lastFocus && lastFocus !== document.body) lastFocus.focus({ preventScroll: true, focusVisible: false }); } };
   const css = () => { if (!document.querySelector('link[href*="news.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/news.css'; document.head.append(l); } };
   const open = async id => {
