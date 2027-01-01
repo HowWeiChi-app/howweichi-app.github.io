@@ -247,6 +247,10 @@ html body[class] main .ax-tile.ax-plum { background: #7a2c5c; color: #fff; }
 .ax-wine .ax-cta a:hover { background: #f6e6e8; border-color: #f6e6e8; }
 .ax-wine .ax-cta a + a { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
 .ax-wine .ax-cta a + a:hover { background: rgba(255,255,255,.14); color: #fff; border-color: #fff; }
+/* 兩個商店的下載按鈕同一個樣式 */
+.ax-cta a[href*="play.google.com"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.ax-hero .ax-cta a[href*="play.google.com"], .ax-wine .ax-cta a[href*="play.google.com"] { background: #fff; border-color: #fff; color: #a3162e; }
+.ax-hero .ax-cta a[href*="play.google.com"]:hover, .ax-wine .ax-cta a[href*="play.google.com"]:hover { background: #f6e6e8; border-color: #f6e6e8; color: #a3162e; }
 .ax-slate .ax-cta a, .ax-rose2 .ax-cta a { background: #fff; border-color: #fff; color: #1d1d1f; }
 
 @media (max-width: 900px) {
