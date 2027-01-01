@@ -13,7 +13,7 @@
 
   const QUESTIONS = [
     { id: 'welcome', type: 'welcome' },
-    { id: 'email', type: 'email', title: '您的 Email 是？', hint: '審核通過後，我們會把啟用連結寄到這裡。', required: true,
+    { id: 'email', type: 'email', title: '您的 Email 是？', hint: '審核通過後，我們會把啟用連結寄到這裡。建議填捲字登入用的 Email。', required: true,
       validate: v => P.checkEmail(v) || (P.appliedEmail(v) ? '這個 Email 已經申請過了，同一個人只能申請一次。' : '') },
     { id: 'post', type: 'url', title: '貼文連結', hint: '任何平台的公開貼文都可以，限動不算。在貼文按「分享 › 複製連結」再貼上。', required: true,
       validate: v => {
@@ -28,7 +28,7 @@
       validate: (v, a) => P.checkCount(v) || (P.reached(a.likes, v) ? '' : `還沒達到門檻（${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽），達到後再來申請。`) },
     { id: 'app', type: 'choice', title: '想要哪個 App 的 Pro？', hint: '送的是這個 App 的 Pro 一年。', required: true,
       options: [['juango', '捲字 JuanGo']] },
-    { id: 'device', type: 'choice', title: '您使用哪一種手機？', hint: '兌換碼要對應手機的商店。', required: true,
+    { id: 'device', type: 'choice', title: '您使用哪一種手機？', hint: '方便我們提供對應的說明。iPhone 和 Android 都能用。', required: true,
       options: [['ios', 'iPhone'], ['android', 'Android']] },
     { id: 'agree', type: 'checkbox', title: '最後，請確認內容。', hint: '審核時我們會打開連結確認。', required: true,
       label: '我的貼文是公開的一般貼文、內文有官網連結；IG 和 Threads 有標記 @howweichi.co，其他平台有提到 HowWeiChi、捲字，而且我已閱讀<a href="../promo-terms/" target="_blank">活動辦法</a>。',

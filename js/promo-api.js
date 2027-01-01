@@ -160,8 +160,9 @@
     invalid: '有欄位不符合規則，請回去檢查。',
     bot: '沒有通過機器人檢查，請重新整理再試一次。',
     expired: '這個啟用連結已經過期了（寄出後 30 天內有效）。',
-    redeemed: '這個連結的代碼已經兌換過了。',
-    sold_out: '這個平台的兌換碼發完了。',
+    redeemed: '這個連結已經用過了。',
+    no_account: '找不到用這個 Email 登入的捲字帳號。請先在 App 裡用這個 Email 登入，再回來按一次。',
+    used_account: '這個捲字帳號已經領過這次活動的 Pro 了。',
     not_found: '找不到這個啟用連結，請確認網址跟信裡的一樣。',
     network: '連不上伺服器，請確認網路後再試一次。',
   };
@@ -205,7 +206,8 @@
       remember(body.email, body.post_url);
       return out;
     },
-    claim: (token, platform, peek = false) => call('promo-claim', { token, platform, peek }),
+    // peek：只看狀態（{ status: 'fresh', email } 或已開通的 { status: 'granted', expires_at }）；不是 peek 就用 email 直接開 Pro
+    claim: (token, email, peek = false) => call('promo-claim', peek ? { token, peek } : { token, email }),
   };
 
   // ---------------------------------------------------------------- 預覽模式的假後端（行為照規格，重新驗證所有欄位）
@@ -239,19 +241,20 @@
       return { ok: true };
     }
     if (name === 'promo-claim') {
-      // 測試用 token：demo（正常）、expired、redeemed、soldout、其他都當成找不到
+      // 測試用 token：demo（正常；Email 含 nobody 當作沒有帳號、含 used 當作已經領過）、expired、granted、其他都當成找不到
       const t = body.token;
       if (t === 'expired') fail('expired');
-      if (t === 'redeemed') fail('redeemed');
-      if (t !== 'demo' && t !== 'soldout') fail('not_found');
-      const issued = db.issued && db.issued[t];
-      if (issued) return { ...issued, already: true };
-      if (body.peek) return { status: 'fresh', app: 'juango' };
-      if (t === 'soldout') fail('sold_out');
-      const code = (body.platform === 'ios' ? 'JG' : 'GP') + Math.random().toString(36).slice(2, 12).toUpperCase();
-      db.issued = { ...(db.issued || {}), [t]: { status: 'issued', app: 'juango', platform: body.platform, code } };
+      if (t !== 'demo' && t !== 'granted') fail('not_found');
+      const year = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d.toISOString(); };
+      const done = t === 'granted' ? { status: 'granted', app: 'juango', expires_at: year() } : db.granted && db.granted[t];
+      if (done) return { ...done, already: true };
+      if (body.peek) return { status: 'fresh', app: 'juango', email: 'student@example.com' };
+      if (checkEmail(body.email)) fail('invalid', 'email');
+      if (/nobody/i.test(body.email)) fail('no_account', 'email');
+      if (/used/i.test(body.email)) fail('used_account', 'email');
+      db.granted = { ...(db.granted || {}), [t]: { status: 'granted', app: 'juango', expires_at: year(), email: body.email.trim().toLowerCase() } };
       save(db);
-      return { ...db.issued[t], already: false };
+      return { ...db.granted[t], already: false };
     }
     fail('invalid');
   }

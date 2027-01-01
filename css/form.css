@@ -153,6 +153,7 @@ button.btn:disabled { opacity: .55; cursor: default; }
 .rd__err p { margin-top: 10px; color: var(--ink-80); }
 .rd__err a { text-decoration: underline; text-underline-offset: 3px; }
 .rd__err-inline { color: var(--r); }
+.rd__body .rd__in { margin-top: 8px; max-width: 460px; }
 .rd__wait { color: var(--muted); }
 .seg--light button { border-color: var(--hairline); color: var(--ink); font-size: 16px; }
 .seg--light button[aria-pressed="true"] { border-color: var(--k); background: var(--k); color: var(--y); }
