@@ -217,7 +217,7 @@
   route();
 })();
 
-// 下載連結依裝置導向：iPhone／iPad 直接前往 App Store，Android 前往加入測試的步驟
+// 下載連結依裝置導向：iPhone／iPad 直接前往 App Store，Android 前往 Google Play
 (() => {
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -225,6 +225,6 @@
   if (!ios && !android) return;
   document.querySelectorAll('a[href="/download/juango/"], a[data-get]').forEach(a => {
     if (/Android|iPhone/.test(a.textContent)) return;
-    a.setAttribute('href', ios ? 'https://apps.apple.com/tw/app/%E6%8D%B2%E5%AD%97-juango/id6842293590' : '/download/juango/#get');
+    a.setAttribute('href', ios ? 'https://apps.apple.com/tw/app/%E6%8D%B2%E5%AD%97-juango/id6842293590' : 'https://play.google.com/store/apps/details?id=me.howweichi.juango');
   });
 })();

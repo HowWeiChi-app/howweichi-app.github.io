@@ -10,7 +10,7 @@ HowWeiChi 開發者官網介紹捲字 JuanGo 和校板 BanGo，並提供下載�
 | `juango/` | 捲字 JuanGo 介紹頁 |
 | `bango/` | 校板 BanGo 介紹頁 |
 | `wengo/` | 集問 WenGo 介紹頁（開發中，noindex、不在 sitemap，和校板頁一樣） |
-| `download/juango/` | 捲字測試版下載引導（一次一題，發一次性下載連結） |
+| `download/juango/` | 捲字 Android 版下載頁，連到 Google Play |
 | `download/bango/` | 校板測試版下載引導，和捲字共用 `js/beta-form.js` |
 | `pro/` | Pro 方案介紹（不賣訂閱，付款都在 App 裡） |
 | `privacy/`、`terms/`、`support/` | 隱私權政策、服務條款、支援和刪除帳號說明（商店審核用） |
