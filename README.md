@@ -23,5 +23,5 @@ HowWeiChi 開發者官網介紹捲字 JuanGo 和校板 BanGo，並提供下載�
 | `js/updates.json` | 最新消息頁的資料（首頁不再列消息）；改完要執行 `python3 tools/news.py` |
 | `img/og/` | 社群分享預覽圖（1200×630，由上一層的 `tools/og_images.swift` 產生） |
 | `css/` | 網站樣式 |
-| `js/` | 卡片列、輪播和裝置篩選。`beta-form.js`、`beta-api.js` 是舊的測試版申請表單，目前沒有頁面載入，已停用 |
+| `js/` | 卡片列、輪播和裝置篩選 |
 | `img/` | 圖示和 App 畫面 |
