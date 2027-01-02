@@ -142,24 +142,38 @@
 .art-app, .art-tile { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 50%; aspect-ratio: 1; border-radius: 23%; box-shadow: 0 10px 28px rgba(38, 36, 33, .18); }
 .art-app { width: auto; }
 .art-tile { display: grid; place-items: center; background: var(--r); color: #fff; }
+.art-tile--ink { background: #2b2824; color: #fff; }
+.art-tile--gold { background: #f5c518; color: #2b2824; }
+.art-tile--white { background: #fffdf6; color: var(--r); }
 .art-tile svg { width: 56%; height: 56%; }
 .art-chip { position: absolute; display: inline-flex; align-items: center; gap: 1.6cqw; padding: 1.8cqw 3cqw 1.8cqw 2.4cqw; border-radius: 99px; background: var(--sf); color: var(--ink); box-shadow: 0 4px 14px rgba(38, 36, 33, .14); white-space: nowrap; }
 .art-chip svg { width: 4.6cqw; height: 4.6cqw; color: var(--r); flex: none; }
 .art-chip b { font: 700 4.2cqw/1 var(--font-display); letter-spacing: -.01em; }
-.art > .art-chip:nth-of-type(1) { right: 6%; top: 13%; rotate: 5deg; }
-.art > .art-chip:nth-of-type(2) { right: 58%; bottom: 16%; rotate: -4deg; }
-.art > .art-chip:nth-of-type(3) { right: 9%; bottom: 20%; rotate: -2deg; }
+.art > .art-chip:nth-child(4) { right: 6%; top: 13%; rotate: 5deg; }
+.art > .art-chip:nth-child(5) { right: 58%; bottom: 16%; rotate: -4deg; }
+.art > .art-chip:nth-child(6) { right: 9%; bottom: 20%; rotate: -2deg; }
 .nr-hero.nr-cover--art .art-app, .nr-hero.nr-cover--art .art-tile { height: min(44%, 220px); }
 .nr-hero.nr-cover--art .art-chip { padding: min(1.4cqw, 12px) min(2.4cqw, 22px) min(1.4cqw, 12px) min(1.9cqw, 18px); gap: min(1.2cqw, 10px); }
 .nr-hero.nr-cover--art .art-chip b { font-size: min(3.2cqw, 28px); }
 .nr-hero.nr-cover--art .art-chip svg { width: min(3.4cqw, 30px); height: min(3.4cqw, 30px); }
+/* 左右交錯：標籤換到另一邊，主圖示稍微偏移 */
+.art--flip .art-o1 { left: auto; right: -14cqw; }
+.art--flip .art-o2 { right: auto; left: -10cqw; }
+.art--flip > .art-chip:nth-child(4) { right: auto; left: 6%; rotate: -5deg; }
+.art--flip > .art-chip:nth-child(5) { right: auto; left: 58%; rotate: 4deg; }
+.art--flip > .art-chip:nth-child(6) { right: auto; left: 9%; rotate: 2deg; }
+.art--flip > .art-tile, .art--flip > .art-app { rotate: 4deg; }
+.art:not(.art--flip) > .art-tile { rotate: -4deg; }
 /* 縮圖很小（手機列表、相關消息）時只留標籤的圖示 */
 @container (max-width: 260px) {
   .art-chip { padding: 0; width: 17cqw; height: 17cqw; justify-content: center; }
   .art-chip b { display: none; }
   .art-chip svg { width: 9cqw; height: 9cqw; }
   .art-app, .art-tile { height: 46%; }
-  .art > .art-chip:nth-of-type(1) { right: 12%; top: 10%; }
-  .art > .art-chip:nth-of-type(2) { right: auto; left: 12%; bottom: 12%; }
-  .art > .art-chip:nth-of-type(3) { right: 12%; bottom: 14%; }
+  .art > .art-chip:nth-child(4) { right: 12%; top: 10%; }
+  .art > .art-chip:nth-child(5) { right: auto; left: 12%; bottom: 12%; }
+  .art > .art-chip:nth-child(6) { right: 12%; bottom: 14%; }
+  .art--flip > .art-chip:nth-child(4) { left: 12%; top: 10%; }
+  .art--flip > .art-chip:nth-child(5) { left: auto; right: 12%; bottom: 12%; }
+  .art--flip > .art-chip:nth-child(6) { left: 12%; bottom: 14%; }
 }
