@@ -1,4 +1,4 @@
-// 聯絡我們表單（/contact/）。版面和操作跟下載表單（beta-form.js）一樣：一次一題，Enter 下一題，單選題可以按字母鍵。
+// 聯絡我們表單（/contact/）。版面和操作沿用舊的測試版申請表單：一次一題，Enter 下一題，單選題可以按字母鍵。
 // 要先載入 promo-config.js 和 promo-api.js（共用 functionsUrl、anonKey、Turnstile）。
 // 選項和檢查規則改這裡的話，supabase/functions/_shared/contact-rules.ts 也要一起改。
 (() => {

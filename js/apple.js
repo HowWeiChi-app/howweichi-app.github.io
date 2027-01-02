@@ -176,7 +176,7 @@
   addEventListener('load', go, { once: true });
 })();
 
-// 文章以 /#六位數編號/ 開啟：在原頁面上方顯示內文，不離開目前頁面
+// 文章網址是 /YYYY/MM/DD/<slug>/；點卡片時改以 #六位數編號/ 在原頁面上方顯示內文，不離開目前頁面（沒有 JS 時照常開文章頁）
 (() => {
   const re = /^#(\d{6})\/?$/;
   let items = null, box = null, lastFocus = null;
@@ -187,7 +187,7 @@
     const list = await load(), it = list.find(x => x.id === id);
     if (!it) return;
     css();
-    const url = new URL('/news/' + it.slug + '/', location.origin);
+    const url = new URL(it.href, location.origin);
     const html = await fetch(url).then(r => r.text());
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const art = doc.querySelector('.nr-article');
@@ -213,6 +213,18 @@
   const baseTitle = document.title;
   const route = () => { const m = re.exec(location.hash); if (m) open(m[1]); else { close(); document.title = baseTitle; } };
   addEventListener('hashchange', route);
+  const art = /^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/;
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !art.test(u.pathname) || u.pathname === location.pathname) return;
+    e.preventDefault();
+    load().then(list => {
+      const it = list.find(x => x.href === u.pathname);
+      if (it) location.hash = it.id + '/'; else location.href = u.href;
+    }, () => { location.href = u.href; });
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && box) { history.pushState(null, '', location.pathname + location.search); close(); document.title = baseTitle; } });
   route();
 })();
