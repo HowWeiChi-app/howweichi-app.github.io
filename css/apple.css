@@ -748,7 +748,8 @@ html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .plans>li,html body:is(.pg-
 html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .bank{grid-template-columns:1fr 1fr;gap:10px}
 html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .bank li,html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .bank li:nth-child(-n+2){grid-column:auto;padding:16px 18px;border-radius:22px;font-size:16px}
 html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .bank b{font-size:36px}
-html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .get li{flex-wrap:wrap}
+html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .get li{flex-direction:column;align-items:stretch;gap:14px}
+html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .get .go{width:100%}
 html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd #steps{gap:6px}
 html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd #steps b{font-size:13px}
 html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd #phr{flex-wrap:wrap;gap:0 16px}
