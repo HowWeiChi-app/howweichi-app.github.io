@@ -45,8 +45,8 @@
 <li><b>雅思、托福、中文解釋與音標</b>：整理自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（作者 skywind3000），MIT 授權，並轉換為繁體中文（臺灣用語）。</li>
 <li><b>例句和翻譯</b>：多數事先以 Apple Intelligence 產生，少數由支援的 iPhone 於手機上補充。</li>
 <li><b>相似字詞</b>：由字典中中文意思相同的單字，與 Apple 英文詞向量找出的相近單字整理而成。</li>
-</ul>
-<p>大考詞彙、分級與考古題永久免費，不受任何付費限制；捲字 Pro 收取的是 App 功能的費用。內容可能有誤，可於單字頁自行修改，亦歡迎<a href="/contact/">告訴我們</a>。</p></section><section id="packages"><h2>開源套件</h2><p>iPhone 版捲字僅使用 Apple 系統框架，未使用第三方套件。Android 版以 Flutter 製作，直接使用的套件如下；其相依套件亦會一併打包。</p><ul>
+<li><b>片語辨識模型（iPhone）</b>：HWC Chunker 基於 MiniLM-L6 模型，由 HowWeiChi 後訓練，於手機上離線執行。</li> </ul>
+<p>大考詞彙、分級與考古題永久免費，不受任何付費限制；捲字 Pro 收取的是 App 功能的費用。內容可能有誤，可於單字頁自行修改，亦歡迎<a href="/contact/">告訴我們</a>。</p></section><section id="packages"><h2>開源套件</h2><p>iPhone 版捲字除 RevenueCat（記錄購買狀態）外，僅使用 Apple 系統框架。Android 版以 Flutter 製作，直接使用的套件如下；其相依套件亦會一併打包。</p><ul>
 <li><b>捲字</b>：Flutter、material_ui、http、shared_preferences、url_launcher、share_plus（BSD-3-Clause）</li>
 <li><b>僅限捲字</b>：path_provider、flutter_local_notifications、flutter_secure_storage、qr（BSD-3-Clause）；timezone（BSD-2-Clause）；app_links（Apache-2.0）；flutter_tts、file_picker、image、pdfx、google_mlkit_text_recognition、google_mlkit_document_scanner（MIT）。後兩個底下的 <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">Google ML Kit</a> 依 Google 的條款。</li>
 
