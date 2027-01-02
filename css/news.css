@@ -134,3 +134,32 @@
 @media (prefers-reduced-motion: reduce) { .nr-card { transition: none; } }
 
 .nr-tags { display: flex; align-items: center; gap: 8px; }
+/* 排版封面：中間是 App 圖示或主題圖示，旁邊疊幾張標籤，背景兩個圓 */
+.nr-cover--art .art { position: absolute; inset: 0; }
+.art-o { position: absolute; border-radius: 50%; background: var(--sf); opacity: .75; }
+.art-o1 { width: 62cqw; aspect-ratio: 1; left: -14cqw; top: -26cqw; }
+.art-o2 { width: 40cqw; aspect-ratio: 1; right: -10cqw; bottom: -18cqw; opacity: .55; }
+.art-app, .art-tile { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 50%; aspect-ratio: 1; border-radius: 23%; box-shadow: 0 10px 28px rgba(38, 36, 33, .18); }
+.art-app { width: auto; }
+.art-tile { display: grid; place-items: center; background: var(--r); color: #fff; }
+.art-tile svg { width: 56%; height: 56%; }
+.art-chip { position: absolute; display: inline-flex; align-items: center; gap: 1.6cqw; padding: 1.8cqw 3cqw 1.8cqw 2.4cqw; border-radius: 99px; background: var(--sf); color: var(--ink); box-shadow: 0 4px 14px rgba(38, 36, 33, .14); white-space: nowrap; }
+.art-chip svg { width: 4.6cqw; height: 4.6cqw; color: var(--r); flex: none; }
+.art-chip b { font: 700 4.2cqw/1 var(--font-display); letter-spacing: -.01em; }
+.art > .art-chip:nth-of-type(1) { right: 6%; top: 13%; rotate: 5deg; }
+.art > .art-chip:nth-of-type(2) { right: 58%; bottom: 16%; rotate: -4deg; }
+.art > .art-chip:nth-of-type(3) { right: 9%; bottom: 20%; rotate: -2deg; }
+.nr-hero.nr-cover--art .art-app, .nr-hero.nr-cover--art .art-tile { height: min(44%, 220px); }
+.nr-hero.nr-cover--art .art-chip { padding: min(1.4cqw, 12px) min(2.4cqw, 22px) min(1.4cqw, 12px) min(1.9cqw, 18px); gap: min(1.2cqw, 10px); }
+.nr-hero.nr-cover--art .art-chip b { font-size: min(3.2cqw, 28px); }
+.nr-hero.nr-cover--art .art-chip svg { width: min(3.4cqw, 30px); height: min(3.4cqw, 30px); }
+/* 縮圖很小（手機列表、相關消息）時只留標籤的圖示 */
+@container (max-width: 260px) {
+  .art-chip { padding: 0; width: 17cqw; height: 17cqw; justify-content: center; }
+  .art-chip b { display: none; }
+  .art-chip svg { width: 9cqw; height: 9cqw; }
+  .art-app, .art-tile { height: 46%; }
+  .art > .art-chip:nth-of-type(1) { right: 12%; top: 10%; }
+  .art > .art-chip:nth-of-type(2) { right: auto; left: 12%; bottom: 12%; }
+  .art > .art-chip:nth-of-type(3) { right: 12%; bottom: 14%; }
+}
