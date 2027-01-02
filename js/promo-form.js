@@ -84,7 +84,7 @@ ${P.api.preview ? '<p class="tf__preview">預覽模式：後端尚未接上，�
         ? `<h2 class="tf__title tf__title--lg">活動尚未開始。</h2><p class="tf__hint">${esc(C.startLabel || '')}開放申請，屆時將於 <a href="${esc(C.instagram)}">Instagram</a> 公告。</p>`
         : over
         ? `<h2 class="tf__title tf__title--lg">已停止受理申請。</h2><p class="tf__hint">名額已滿或活動期間已結束，感謝您的支持。後續活動將於 <a href="${esc(C.instagram)}">Instagram</a> 公告。</p>`
-        : `<h2 class="tf__title tf__title--lg">發布貼文，免費使用一年。</h2>
+        : `<h2 class="tf__title tf__title--lg"><span class="nb">發布貼文，</span><span class="nb">免費使用一年。</span></h2>
 <ul class="tf__rules"><li>於任何平台發布一則<b>公開的一般貼文</b>，限時動態不列入</li><li>內文附上官網連結；Instagram 與 Threads 請標記 <b>@howweichi.co</b>，其他平台請提及捲字</li>
 <li>同一篇貼文達到 <b>${fmt(likesMin)} 個讚或 ${fmt(viewsMin)} 次瀏覽</b></li><li>填寫約需 1 分鐘，審核通過後將寄送啟用連結</li></ul>
 <p class="tf__left" aria-live="polite">${remaining == null ? '正在讀取剩餘名額…' : `剩餘 <b>${fmt(remaining)}</b> 名`}</p>

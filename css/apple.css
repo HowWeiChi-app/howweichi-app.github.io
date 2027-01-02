@@ -796,3 +796,13 @@ html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd>.sec{position:relative;z-in
 
 /* 手機版照一般網頁往下排：投影片式的堆疊會把手機截圖切一半、留下空白 */
 @media (max-width:760px){html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .s{position:relative;top:auto;min-height:0;border-radius:0;box-shadow:none}}
+
+/* 手機上三顆按鈕（首頁捲字）不要排成一行一顆、一行兩顆：直排、同寬 */
+@media (max-width: 480px) {
+  .ax-cta:has(> a:nth-child(3)) { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .ax-cta:has(> a:nth-child(3)) a { justify-content: center; }
+}
+/* 捲字頁首屏兩顆商店按鈕：手機上換行時同寬，不要一寬一窄 */
+@media (max-width: 480px) {
+  html body:is(.pg-juango,.pg-bango,.pg-wengo) main.jd .acts:has(> .go + .go) { display: grid; grid-template-columns: minmax(0, 260px); }
+}

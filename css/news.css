@@ -134,3 +134,37 @@
 @media (prefers-reduced-motion: reduce) { .nr-card { transition: none; } }
 
 .nr-tags { display: flex; align-items: center; gap: 8px; }
+/* 排版封面：主圖示＝更新了什麼，旁邊小圖示補充內容，下面小標＝哪個 App 或官網 */
+.art { position: absolute; inset: 0; }
+.art-o { position: absolute; border-radius: 50%; background: var(--sf); aspect-ratio: 1; }
+.art-o1 { width: 62cqw; left: -14cqw; top: -26cqw; opacity: .75; }
+.art-o2 { width: 40cqw; right: -10cqw; bottom: -18cqw; opacity: .55; }
+.art-tile { position: absolute; left: 50%; top: 42%; translate: -50% -50%; rotate: -4deg; display: grid; place-items: center; height: 48%; aspect-ratio: 1; border-radius: 23%; background: #a3162e; color: #fff; box-shadow: 0 10px 28px rgba(38, 36, 33, .18); }
+.art-tile--ink { background: #2b2824; }
+.art-tile--gold { background: #f5c518; color: #2b2824; }
+.art-tile--white { background: #fffdf6; color: #a3162e; }
+.art-tile svg { width: 58%; height: 58%; }
+.art-dot { position: absolute; display: grid; place-items: center; width: clamp(24px, 13cqw, 84px); aspect-ratio: 1; border-radius: 50%; background: #fffdf6; color: #a3162e; box-shadow: 0 4px 14px rgba(38, 36, 33, .14); }
+.art-dot svg { width: 54%; height: 54%; }
+.art-dot1 { right: 17%; top: 12%; rotate: 6deg; }
+.art-dot2 { left: 17%; top: 46%; rotate: -6deg; }
+.art-label { position: absolute; left: 50%; bottom: 7%; translate: -50% 0; width: max-content; display: inline-flex; align-items: center; gap: .4em; padding: .35em .8em .35em .4em; border-radius: 99px; background: #fffdf6; color: #2b2824; font: 700 clamp(12px, 4.4cqw, 22px)/1.2 var(--font-display); white-space: nowrap; box-shadow: 0 2px 10px rgba(38, 36, 33, .12); }
+.art-label img { width: 1.6em; height: 1.6em; border-radius: 24%; }
+/* 左右交錯 */
+.art--flip .art-o1 { left: auto; right: -14cqw; }
+.art--flip .art-o2 { right: auto; left: -10cqw; }
+.art--flip .art-tile { rotate: 4deg; }
+.art--flip .art-dot1 { right: auto; left: 17%; rotate: -6deg; }
+.art--flip .art-dot2 { left: auto; right: 17%; rotate: 6deg; }
+@media (prefers-color-scheme: dark) { .art-o { background: #fff; opacity: .07; } }
+/* 手機列表與相關消息的小縮圖 */
+@container (max-width: 260px) {
+  .art-tile { height: auto; width: min(56cqw, 76px); }
+  .art-dot1 { right: 8%; top: 7%; }
+  .art-dot2 { left: 8%; top: 52%; }
+  .art--flip .art-dot1 { left: 8%; }
+  .art--flip .art-dot2 { right: 8%; }
+}
+.nr-grid--more .nr-card:not(.nr-card--lead) .art-tile { top: 37%; width: auto; height: 50%; }
+.nr-grid--more .nr-card:not(.nr-card--lead) .art-dot2 { top: 42%; }
+.nr-grid--more .nr-card:not(.nr-card--lead) .art-label { bottom: 6%; }
